@@ -250,34 +250,57 @@
         }
         .field .field-wrap { position: relative; }
 
-        /* ===== Intro overlay ===== */
+        /* ===== Intro overlay: title-card frame ===== */
         #introOverlay {
             position: fixed; inset: 0; z-index: 70;
             background: #16130f;
-            display: flex; align-items: center; justify-content: center;
-            cursor: pointer;
+            background-image:
+                radial-gradient(circle at 50% 50%, rgba(228, 87, 46, 0.10), transparent 62%),
+                linear-gradient(rgba(250, 247, 239, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(250, 247, 239, 0.05) 1px, transparent 1px);
+            background-size: 100% 100%, 44px 44px, 44px 44px;
+            display: flex; cursor: pointer;
         }
-        #introOverlay .intro-stack { text-align: center; color: #faf7ef; }
-        .intro-eyebrow {
-            font-family: 'JetBrains Mono', monospace; font-size: 0.6rem;
-            letter-spacing: 0.3em; text-transform: uppercase; color: rgba(250, 247, 239, 0.5);
-            margin-top: 1.2rem; opacity: 0; animation: introFade 0.5s ease-out 0.15s forwards;
+        #introOverlay .intro-frame {
+            position: relative; width: 100%; height: 100%;
+            display: flex; flex-direction: column; align-items: stretch; justify-content: space-between;
+            padding: 1.5rem 2rem;
+        }
+        .intro-corner { position: absolute; width: 48px; height: 48px; border: 1.5px solid rgba(250, 247, 239, 0.28); }
+        .intro-corner.tl { top: 18px; left: 18px; border-right: none; border-bottom: none; }
+        .intro-corner.tr { top: 18px; right: 18px; border-left: none; border-bottom: none; }
+        .intro-corner.bl { bottom: 18px; left: 18px; border-right: none; border-top: none; }
+        .intro-corner.br { bottom: 18px; right: 18px; border-left: none; border-top: none; }
+
+        .intro-row {
+            display: flex; justify-content: space-between; align-items: center;
+            font-family: 'JetBrains Mono', monospace; font-size: 0.58rem;
+            letter-spacing: 0.22em; text-transform: uppercase; color: rgba(250, 247, 239, 0.48);
+            padding: 0 0.4rem;
+        }
+        .intro-row b { color: var(--accent-amber); font-weight: 600; }
+
+        .intro-center {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            display: flex; flex-direction: column; align-items: center; gap: 1.1rem;
+            text-align: center; color: #faf7ef;
         }
         .intro-logo {
-            width: clamp(160px, 24vw, 220px); height: auto;
-            border-radius: 22px;
+            width: clamp(150px, 22vw, 215px); height: auto;
+            border-radius: 20px;
             border: 1.5px solid rgba(250, 247, 239, 0.16);
             box-shadow: 0 0 90px rgba(228, 87, 46, 0.45), 0 30px 60px rgba(0, 0, 0, 0.5);
             animation: introLogoIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
         }
-        #introOverlay .intro-rule {
-            width: 0; height: 2px; background: var(--accent); margin: 1.4rem auto;
-            animation: ruleGrow 0.6s ease-out 0.75s forwards;
+        .intro-rule {
+            width: 0; height: 2px; background: var(--accent);
+            animation: ruleGrow 0.6s ease-out 0.6s forwards;
         }
-        #introOverlay .intro-meta {
-            font-family: 'JetBrains Mono', monospace; font-size: 0.55rem;
-            letter-spacing: 0.24em; text-transform: uppercase; color: rgba(250, 247, 239, 0.45);
-            opacity: 0; animation: introFade 0.5s ease-out 0.85s forwards;
+        .intro-tagline {
+            font-family: 'JetBrains Mono', monospace; font-size: 0.58rem;
+            letter-spacing: 0.3em; text-transform: uppercase; color: rgba(250, 247, 239, 0.6);
+            opacity: 0; animation: introFade 0.5s ease-out 0.75s forwards;
+            white-space: nowrap;
         }
         #introOverlay.intro-done {
             animation: introWipe 0.55s cubic-bezier(0.76, 0, 0.24, 1) forwards;
@@ -375,11 +398,24 @@
 
     <!-- INTRO OVERLAY -->
     <div id="introOverlay" role="presentation" aria-hidden="true">
-        <div class="intro-stack">
-            <img src="assets/logo-full.png" alt="Digital Ace — AI-Powered Roadmaps" width="200" height="200" class="intro-logo" style="object-fit: cover;">
-            <div class="intro-eyebrow">KIET × MSE-1 — Project-Based Learning</div>
-            <div class="intro-rule"></div>
-            <div class="intro-meta">Ghaziabad, IN — 28.67°N · 77.44°E</div>
+        <div class="intro-frame">
+            <div class="intro-corner tl"></div>
+            <div class="intro-corner tr"></div>
+            <div class="intro-corner bl"></div>
+            <div class="intro-corner br"></div>
+            <div class="intro-row">
+                <span><b>KIET</b> × MSE-1</span>
+                <span>SECTION A</span>
+            </div>
+            <div class="intro-center">
+                <img src="assets/logo-full.png" alt="Digital Ace — AI-Powered Roadmaps" class="intro-logo" style="object-fit: cover;">
+                <div class="intro-rule"></div>
+                <div class="intro-tagline">KIET University × MSE-1 — Project-Based Learning</div>
+            </div>
+            <div class="intro-row">
+                <span>GHAZIABAD, IN</span>
+                <span>28.67°N · 77.44°E</span>
+            </div>
         </div>
     </div>
 
