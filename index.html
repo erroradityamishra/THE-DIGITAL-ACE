@@ -9,241 +9,352 @@
     <link rel="stylesheet" href="assets/tailwind.css">
     <link rel="stylesheet" href="assets/vendor/fontawesome/css/all.min.css">
     <style>
-        /* Inter variable font (OFL) — self-hosted for offline/contested-network robustness */
+        /* ===== DIGITAL ACE — editorial engineering design system ===== */
         @font-face {
-            font-family: 'Inter';
-            font-style: normal;
-            font-weight: 100 900;
-            font-display: swap;
+            font-family: 'Inter'; font-style: normal; font-weight: 100 900; font-display: swap;
             src: url('assets/fonts/InterVariable.woff2') format('woff2');
+        }
+        @font-face {
+            font-family: 'Fraunces'; font-style: normal; font-weight: 100 900; font-display: swap;
+            src: url('assets/fonts/fraunces-latin-wght-normal.woff2') format('woff2');
+        }
+        @font-face {
+            font-family: 'JetBrains Mono'; font-style: normal; font-weight: 100 800; font-display: swap;
+            src: url('assets/fonts/jetbrains-mono-latin-wght-normal.woff2') format('woff2');
         }
 
         :root {
-            --bg-primary: #f8fafc;
-            --bg-secondary: #ffffff;
-            --bg-tertiary: #f1f5f9;
-            --text-primary: #0f172a;
-            --text-secondary: #334155;
-            --text-muted: #64748b;
-            --border-color: #e2e8f0;
-            --accent-blue: #0ea5e9;
-            --accent-cyan: #06b6d4;
-            --accent-purple: #a855f7;
-            --accent-green: #10b981;
-            --accent-amber: #f59e0b;
-            --accent-red: #ef4444;
-            --accent-pink: #ec4899;
-            --glass-bg: rgba(255, 255, 255, 0.8);
-            --glass-border: rgba(148, 163, 184, 0.2);
+            --bg-primary: #faf7ef;
+            --bg-secondary: #fffdf6;
+            --bg-tertiary: #efeae0;
+            --text-primary: #16130f;
+            --text-secondary: #3f3a33;
+            --text-muted: #6f6a5e;
+            --border-color: #16130f;
+            --accent: #e4572e;
+            --accent-hover: #c94a26;
+            --accent-amber: #f2b33d;
+            --accent-blue: #e4572e;
+            --accent-cyan: #f2b33d;
+            --accent-purple: #2f4858;
+            --accent-green: #3a7d44;
+            --accent-red: #c0392b;
+            --accent-pink: #c4572e;
+            --glass-bg: #fffdf6;
+            --glass-border: #16130f;
+            --hard-shadow: 5px 5px 0 #16130f;
+            --hard-shadow-hover: 8px 8px 0 #16130f;
+            --grid-line: rgba(22, 19, 15, 0.055);
         }
 
         [data-theme="dark"] {
-            --bg-primary: #0f172a;
-            --bg-secondary: #1e293b;
-            --bg-tertiary: #334155;
-            --text-primary: #f8fafc;
-            --text-secondary: #e2e8f0;
-            --text-muted: #94a3b8;
-            --border-color: #334155;
-            --glass-bg: rgba(30, 41, 59, 0.8);
-            --glass-border: rgba(148, 163, 184, 0.15);
+            --bg-primary: #10151f;
+            --bg-secondary: #171e2b;
+            --bg-tertiary: #1f2733;
+            --text-primary: #e8e4d6;
+            --text-secondary: #c4bfb1;
+            --text-muted: #a09a8a;
+            --border-color: rgba(232, 228, 214, 0.28);
+            --accent: #ff6b3d;
+            --accent-hover: #ff8a5c;
+            --accent-amber: #f2b33d;
+            --accent-blue: #ff6b3d;
+            --accent-cyan: #f2b33d;
+            --accent-purple: #7fa3bd;
+            --accent-green: #6fbf73;
+            --accent-red: #e0684f;
+            --accent-pink: #ff8a5c;
+            --glass-bg: #171e2b;
+            --glass-border: rgba(232, 228, 214, 0.22);
+            --hard-shadow: 5px 5px 0 rgba(0, 0, 0, 0.55);
+            --hard-shadow-hover: 8px 8px 0 rgba(0, 0, 0, 0.55);
+            --grid-line: rgba(232, 228, 214, 0.045);
         }
 
         * { box-sizing: border-box; }
 
         body {
-            font-family: 'Inter', sans-serif;
+            font-family: 'Inter', system-ui, sans-serif;
             background-color: var(--bg-primary);
+            background-image:
+                linear-gradient(var(--grid-line) 1px, transparent 1px),
+                linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+            background-size: 44px 44px;
             color: var(--text-primary);
             overflow-x: hidden;
             transition: background-color 0.3s ease, color 0.3s ease;
         }
 
+        .font-display { font-family: 'Fraunces', serif; font-weight: 640; letter-spacing: -0.02em; }
+        .font-mono-x { font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.68rem; }
+
+        ::-webkit-scrollbar { width: 9px; height: 9px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 0; opacity: 0.4; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+        /* ===== Cards: spec-sheet, hard ink border, offset shadow ===== */
         .glass {
             background: var(--glass-bg);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid var(--glass-border);
+            border: 1.5px solid var(--glass-border);
+            box-shadow: var(--hard-shadow);
         }
-        
         .glass-card {
-            background: var(--bg-secondary);
-            border: 1px solid var(--border-color);
-            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+            background: var(--glass-bg);
+            border: 1.5px solid var(--glass-border);
+            border-radius: 2px !important;
+            box-shadow: var(--hard-shadow);
+            transition: transform 0.18s ease, box-shadow 0.18s ease;
         }
-
         .glass-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 12px 40px -12px rgba(14, 165, 233, 0.25);
-            border-color: var(--accent-blue);
+            transform: translate(-2px, -2px);
+            box-shadow: var(--hard-shadow-hover);
+            border-color: var(--border-color);
         }
 
-        ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: var(--bg-tertiary); }
-        ::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
-
-        .fade-in { animation: fadeIn 0.5s ease-in-out; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-
-        .slide-in-left { animation: slideInLeft 0.6s ease-out; }
-        @keyframes slideInLeft { from { opacity: 0; transform: translateX(-30px); } to { opacity: 1; transform: translateX(0); } }
-
-        .slide-in-right { animation: slideInRight 0.6s ease-out; }
-        @keyframes slideInRight { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: translateX(0); } }
-
-        .scale-in { animation: scaleIn 0.5s ease-out; }
-        @keyframes scaleIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
-
-        .typing-indicator span {
-            display: inline-block; width: 6px; height: 6px; background-color: var(--text-muted);
-            border-radius: 50%; margin: 0 2px; animation: typing 1.4s infinite both;
+        /* ===== Section headings: editorial serif on grid paper ===== */
+        .view-section h2, .view-section h3, .view-section h4 {
+            font-family: 'Fraunces', serif;
+            letter-spacing: -0.02em;
         }
-        .typing-indicator span:nth-child(1) { animation-delay: 0s; }
-        .typing-indicator span:nth-child(2) { animation-delay: 0.2s; }
-        .typing-indicator span:nth-child(3) { animation-delay: 0.4s; }
-        @keyframes typing { 0%, 80%, 100% { transform: scale(0); } 40% { transform: scale(1); } }
+        .view-section h2 { font-weight: 660; }
+        .view-section h3 { font-weight: 620; }
 
-        .hidden { display: none !important; }
-        
-        .metric-ring { transform: rotate(-90deg); transform-origin: center; }
-        .metric-ring-bg { fill: none; stroke: var(--border-color); stroke-width: 6; }
-        .metric-ring-progress { 
-            fill: none; stroke: url(#metricGradient); stroke-width: 6; 
-            stroke-linecap: round; stroke-dasharray: 283; stroke-dashoffset: 283;
-            transition: stroke-dashoffset 1s ease-out;
+        .gradient-text {
+            background: none;
+            -webkit-text-fill-color: var(--accent);
+            background-clip: border-box;
+            color: var(--accent);
+            font-style: italic;
+            font-family: 'Fraunces', serif;
+            font-weight: 780;
         }
 
-        .journey-step { position: relative; }
-        .journey-step::before {
-            content: ''; position: absolute; left: 24px; top: 60px; bottom: 0; width: 2px; 
-            background: linear-gradient(180deg, var(--accent-blue), transparent);
-        }
-        .journey-step:last-child::before { display: none; }
-
-        .pulse-glow { animation: pulseGlow 3s ease-in-out infinite; }
-        @keyframes pulseGlow { 0%, 100% { box-shadow: 0 0 20px rgba(14, 165, 233, 0.3); } 50% { box-shadow: 0 0 40px rgba(14, 165, 233, 0.5); } }
-
-        .gradient-text { background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple), var(--accent-cyan)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-        .gradient-border { position: relative; }
-        .gradient-border::before {
-            content: ''; position: absolute; inset: -1px; border-radius: inherit;
-            background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple), var(--accent-cyan)); z-index: -1;
-            opacity: 0; transition: opacity 0.3s;
-        }
-        .gradient-border:hover::before { opacity: 1; }
-
-        .skill-tag {
-            display: inline-flex; align-items: center; gap: 4px;
-            padding: 4px 10px; border-radius: 9999px; font-size: 12px; font-weight: 500;
-            background: var(--bg-tertiary); border: 1px solid var(--border-color);
-            color: var(--text-secondary); transition: all 0.2s;
-        }
-        .skill-tag:hover { background: var(--accent-blue); border-color: var(--accent-blue); color: white; }
-
-        .skill-tag.tech { background: rgba(14, 165, 233, 0.1); border-color: rgba(14, 165, 233, 0.3); color: var(--accent-blue); }
-        .skill-tag.ai { background: rgba(168, 85, 247, 0.1); border-color: rgba(168, 85, 247, 0.3); color: var(--accent-purple); }
-        .skill-tag.soft { background: rgba(16, 185, 129, 0.1); border-color: rgba(16, 185, 129, 0.3); color: var(--accent-green); }
-        .skill-tag.tech:hover { background: var(--accent-blue); color: white; }
-        .skill-tag.ai:hover { background: var(--accent-purple); color: white; }
-        .skill-tag.soft:hover { background: var(--accent-green); color: white; }
-
-        .bloom-badge {
-            display: inline-flex; align-items: center; gap: 6px;
-            padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 600;
-        }
-        .bloom-create { background: linear-gradient(135deg, var(--accent-purple), var(--accent-pink)); color: var(--bg-secondary); }
-        .bloom-evaluate { background: linear-gradient(135deg, var(--accent-amber), var(--accent-red)); color: var(--bg-secondary); }
-        .bloom-analyze { background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan)); color: var(--bg-secondary); }
-        .bloom-apply { background: linear-gradient(135deg, var(--accent-green), var(--accent-cyan)); color: var(--bg-secondary); }
-
-        .objective-card {
-            position: relative; overflow: hidden;
-            transition: all 0.3s ease;
-            border-left: 4px solid transparent;
-            border-image: linear-gradient(180deg, var(--accent-blue), var(--accent-purple)) 1;
+        /* ===== Mono labels ===== */
+        .brutal-label {
+            font-family: 'JetBrains Mono', monospace;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            font-size: 0.62rem;
+            color: var(--text-muted);
         }
 
-        .timeline-item { position: relative; padding-left: 32px; }
-        .timeline-item::before {
-            content: ''; position: absolute; left: 8px; top: 0; bottom: -8px; width: 2px;
-            background: linear-gradient(180deg, var(--accent-blue), var(--accent-cyan));
+        /* ===== Buttons ===== */
+        button, a.btn { font-family: 'Inter', sans-serif; }
+        .btn-ink {
+            display: inline-flex; align-items: center; gap: 0.6rem;
+            background: var(--accent); color: #fff8ee;
+            font-family: 'JetBrains Mono', monospace;
+            text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.72rem; font-weight: 700;
+            border: 1.5px solid var(--border-color);
+            border-radius: 2px;
+            padding: 0.85rem 1.6rem;
+            box-shadow: var(--hard-shadow);
+            transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+            cursor: pointer; text-decoration: none;
         }
-        .timeline-item::after {
-            content: attr(data-week); position: absolute; left: -40px; top: 0;
-            width: 32px; height: 32px; border-radius: 50%;
-            background: var(--bg-secondary); border: 2px solid var(--accent-blue);
+        .btn-ink:hover { background: var(--accent-hover); transform: translate(-2px, -2px); box-shadow: var(--hard-shadow-hover); }
+        .btn-ink:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--border-color); }
+
+        /* Tailwind pastels re-pointed to the ink/vermillion system */
+        .text-sky-500 { color: var(--accent) !important; }
+        .text-sky-700 { color: var(--accent-hover) !important; }
+        .text-sky-400 { color: var(--accent) !important; }
+        .text-purple-500, .text-purple-400 { color: var(--accent-purple) !important; }
+        .text-amber-500, .text-amber-400 { color: var(--accent-amber) !important; }
+        .bg-sky-500, .bg-sky-600 { background-color: var(--accent) !important; }
+        .bg-sky-600:hover { background-color: var(--accent-hover) !important; }
+        .border-sky-500, .border-cyan-400 { border-color: var(--accent) !important; }
+        .from-sky-500, .from-blue-500, .from-sky-600 { --tw-gradient-from: var(--accent) !important; --tw-gradient-from-position: 0% !important; }
+        .to-cyan-400, .to-cyan-300 { --tw-gradient-to: var(--accent-amber) !important; --tw-gradient-to-position: 100% !important; }
+        .shadow-sky-500\/25 { --tw-shadow-color: rgba(228, 87, 46, 0.35) !important; }
+        .ring-sky-500:focus, .focus\:ring-sky-500:focus { --tw-ring-color: var(--accent) !important; }
+        .border-slate-700, .border-slate-200 { border-color: var(--border-color) !important; }
+
+        /* ===== Login layout ===== */
+        .login-shell { min-height: 100vh; display: flex; }
+        .login-hero {
+            position: relative; overflow: hidden; flex: 1.15;
+            background: #16130f;
+            background-image:
+                linear-gradient(rgba(250, 247, 239, 0.07) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(250, 247, 239, 0.07) 1px, transparent 1px);
+            background-size: 32px 32px;
+            color: #faf7ef;
+            display: flex; flex-direction: column; justify-content: space-between;
+            padding: 2rem 3rem 2rem 3rem;
+        }
+        [data-theme="dark"] .login-hero { background-color: #0a0e16; }
+        .login-hero .corner {
+            position: absolute; width: 56px; height: 56px;
+            border: 1.5px solid rgba(250, 247, 239, 0.25);
+        }
+        .login-hero .corner.tl { top: 20px; left: 20px; border-right: none; border-bottom: none; }
+        .login-hero .corner.br { bottom: 20px; right: 20px; border-left: none; border-top: none; }
+        .hero-eyebrow {
+            font-family: 'JetBrains Mono', monospace; font-size: 0.62rem;
+            letter-spacing: 0.18em; text-transform: uppercase; color: rgba(250, 247, 239, 0.55);
+        }
+        .hero-display {
+            font-family: 'Fraunces', serif; font-weight: 780; font-style: normal;
+            font-size: clamp(3.4rem, 7.2vw, 6.2rem); line-height: 0.98;
+            letter-spacing: -0.03em; margin: 1.2rem 0;
+        }
+        .hero-display em {
+            font-style: italic; color: var(--accent);
+        }
+        .hero-sub {
+            font-family: 'JetBrains Mono', monospace; font-size: 0.66rem;
+            letter-spacing: 0.14em; text-transform: uppercase; color: rgba(250, 247, 239, 0.6);
+            max-width: 34ch; line-height: 1.9;
+        }
+        .hero-meta {
+            display: flex; gap: 2.5rem; flex-wrap: wrap;
+            font-family: 'JetBrains Mono', monospace; font-size: 0.58rem;
+            letter-spacing: 0.14em; text-transform: uppercase; color: rgba(250, 247, 239, 0.5);
+        }
+        .hero-meta b { color: var(--accent-amber); font-weight: 600; display: block; margin-bottom: 0.35rem; }
+        .hero-rule { width: 72px; height: 2px; background: var(--accent); margin: 1.4rem 0; }
+
+        .login-form-side {
+            flex: 1; display: flex; align-items: center; justify-content: center;
+            padding: 2rem; background-color: var(--bg-primary);
+            background-image:
+                linear-gradient(var(--grid-line) 1px, transparent 1px),
+                linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+            background-size: 44px 44px;
+        }
+        .login-card {
+            width: 100%; max-width: 420px;
+            background: var(--glass-bg); border: 1.5px solid var(--border-color);
+            border-radius: 2px; box-shadow: var(--hard-shadow-hover);
+            padding: 2.25rem 2.25rem 1.5rem;
+        }
+        .field { margin-bottom: 1.5rem; }
+        .field label {
+            display: block; font-family: 'JetBrains Mono', monospace; font-size: 0.6rem;
+            letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-muted);
+            margin-bottom: 0.4rem;
+        }
+        .field input {
+            width: 100%; background: transparent; border: none;
+            border-bottom: 1.5px solid var(--border-color);
+            padding: 0.6rem 0.2rem 0.6rem 1.6rem;
+            color: var(--text-primary); font-size: 0.95rem; border-radius: 0;
+        }
+        .field input:focus { outline: none; border-bottom-color: var(--accent); }
+        .field .field-icon {
+            position: absolute; left: 0; top: 50%; transform: translateY(-30%);
+            color: var(--text-muted); font-size: 0.85rem;
+        }
+        .field .field-wrap { position: relative; }
+
+        /* ===== Intro overlay ===== */
+        #introOverlay {
+            position: fixed; inset: 0; z-index: 70;
+            background: #16130f;
             display: flex; align-items: center; justify-content: center;
-            font-size: 12px; font-weight: 700; color: var(--accent-blue);
+            cursor: pointer;
         }
-
-        @media (max-width: 768px) {
-            .timeline-item::after { left: 0; top: -40px; transform: translateX(50%); }
-            .timeline-item { padding-left: 16px; }
-            .timeline-item::before { left: 0; }
+        #introOverlay .intro-stack { text-align: center; color: #faf7ef; }
+        #introOverlay .intro-eyebrow {
+            font-family: 'JetBrains Mono', monospace; font-size: 0.6rem;
+            letter-spacing: 0.3em; text-transform: uppercase; color: rgba(250, 247, 239, 0.5);
+            margin-bottom: 1.2rem; opacity: 0; animation: introFade 0.5s ease-out 0.1s forwards;
         }
-
-        .theme-toggle {
-            position: relative; width: 44px; height: 24px; border-radius: 12px;
-            background: var(--bg-tertiary); border: 1px solid var(--border-color);
-            cursor: pointer; transition: all 0.3s;
+        #introOverlay .intro-word {
+            font-family: 'Fraunces', serif; font-weight: 780;
+            font-size: clamp(3rem, 9vw, 6rem); line-height: 1; letter-spacing: -0.03em;
+            display: block;
         }
-        .theme-toggle::after {
-            content: ''; position: absolute; top: 2px; left: 2px; width: 18px; height: 18px;
-            border-radius: 50%; background: var(--accent-blue);
-            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        #introOverlay .intro-word .line { display: block; overflow: hidden; }
+        #introOverlay .intro-word .line span { display: block; transform: translateY(110%); animation: lineUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+        #introOverlay .intro-word .line:nth-child(1) span { animation-delay: 0.25s; }
+        #introOverlay .intro-word .line:nth-child(2) span { animation-delay: 0.4s; color: var(--accent); font-style: italic; padding-right: 0.08em; }
+        #introOverlay .intro-rule {
+            width: 0; height: 2px; background: var(--accent); margin: 1.4rem auto;
+            animation: ruleGrow 0.6s ease-out 0.75s forwards;
         }
-        .theme-toggle.active::after { transform: translateX(20px); }
-        .theme-toggle .sun-icon { position: absolute; left: 6px; top: 50%; transform: translateY(-50%); color: var(--accent-amber); font-size: 12px; opacity: 1; transition: opacity 0.3s; }
-        .theme-toggle .moon-icon { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); color: var(--accent-purple); font-size: 12px; opacity: 0.5; transition: opacity 0.3s; }
-        .theme-toggle.active .sun-icon { opacity: 0.5; }
-        .theme-toggle.active .moon-icon { opacity: 1; }
-
-        @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
+        #introOverlay .intro-meta {
+            font-family: 'JetBrains Mono', monospace; font-size: 0.55rem;
+            letter-spacing: 0.24em; text-transform: uppercase; color: rgba(250, 247, 239, 0.45);
+            opacity: 0; animation: introFade 0.5s ease-out 0.85s forwards;
         }
-        .stagger-1 { animation: fadeInUp 0.6s ease-out 0.1s both; }
-        .stagger-2 { animation: fadeInUp 0.6s ease-out 0.2s both; }
-        .stagger-3 { animation: fadeInUp 0.6s ease-out 0.3s both; }
-        .stagger-4 { animation: fadeInUp 0.6s ease-out 0.4s both; }
-        .stagger-5 { animation: fadeInUp 0.6s ease-out 0.5s both; }
-        .stagger-6 { animation: fadeInUp 0.6s ease-out 0.6s both; }
-
-        .login-bg { background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-tertiary) 100%); }
-
-        /* Skip link — visible only on keyboard focus */
-        .skip-link { position: absolute; left: -9999px; top: 0; z-index: 100; background: var(--accent-blue); color: #fff; padding: 10px 18px; border-radius: 0 0 8px 0; text-decoration: none; font-size: 14px; }
-        .skip-link:focus { left: 0; }
-
-        :focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 2px; }
-
-        /* Respect reduced-motion preferences */
+        #introOverlay.intro-done {
+            animation: introWipe 0.55s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+            pointer-events: none;
+        }
+        @keyframes lineUp { to { transform: translateY(0); } }
+        @keyframes ruleGrow { to { width: 96px; } }
+        @keyframes introFade { to { opacity: 1; } }
+        @keyframes introWipe { from { clip-path: inset(0 0 0 0); } to { clip-path: inset(0 0 100% 0); visibility: hidden; } }
         @media (prefers-reduced-motion: reduce) {
+            #introOverlay { display: none !important; }
             *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
         }
 
-        .demo-banner { background: rgba(245,158,11,0.15); border: 1px solid rgba(245,158,11,0.3); color: #92400e; }
-        [data-theme="dark"] .demo-banner { color: #fcd34d; }
-
-        /* Sidebar tab buttons — class-driven state, no inline styles rebuilt on every switch */
-        .tab-btn {
-            color: var(--text-muted); background: transparent;
-            transition: all 0.2s; border: 1px solid transparent;
+        /* ===== AI settings modal ===== */
+        .modal-backdrop {
+            position: fixed; inset: 0; z-index: 65;
+            background: rgba(9, 8, 6, 0.62); backdrop-filter: blur(3px);
+            display: flex; align-items: center; justify-content: center; padding: 1.25rem;
         }
-        .tab-btn.active {
-            color: var(--text-primary);
-            background: var(--accent-blue);
-            background-color: rgba(14, 165, 233, 0.15);
-            border: 1px solid var(--accent-blue);
-            border-color: rgba(14, 165, 233, 0.3);
+        .modal-backdrop[hidden] { display: none; }
+        .modal-card {
+            width: 100%; max-width: 480px; max-height: 92vh; overflow-y: auto;
+            background: var(--glass-bg); border: 1.5px solid var(--border-color);
+            border-radius: 2px; box-shadow: var(--hard-shadow-hover);
+            padding: 1.75rem;
         }
 
-        /* Journey connector — only where the step number sits on the left edge */
-        @media (max-width: 768px) {
-            .journey-step::before { left: 16px; top: 64px; }
-        }
+        /* ===== Journey, metrics, misc (re-skinned) ===== */
+        .journey-step::before { background: linear-gradient(180deg, var(--accent), transparent); }
+        @media (max-width: 768px) { .journey-step::before { left: 16px; top: 64px; } }
+        .metric-ring-progress { stroke: url(#metricGradient); }
+        .metric-ring-bg { stroke: var(--border-color); opacity: 0.35; }
+        .typing-indicator span { background-color: var(--accent); }
+        .fade-in { animation: fadeIn 0.5s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .slide-in-left { animation: slideInLeft 0.55s ease-out; }
+        @keyframes slideInLeft { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+        .slide-in-right { animation: slideInRight 0.55s ease-out; }
+        @keyframes slideInRight { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+        .stagger-1 { animation-delay: 0.06s; } .stagger-2 { animation-delay: 0.12s; }
+        .stagger-3 { animation-delay: 0.18s; } .stagger-4 { animation-delay: 0.24s; }
+        .stagger-5 { animation-delay: 0.3s; } .stagger-6 { animation-delay: 0.36s; }
+
+        .skill-tag { border-radius: 2px !important; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.6rem !important; border: 1.5px solid var(--border-color) !important; }
+        .skill-tag.tech { background: rgba(228, 87, 46, 0.12); color: var(--accent) !important; border-color: var(--accent) !important; }
+        .skill-tag.ai { background: rgba(47, 72, 88, 0.15); color: var(--accent-purple) !important; border-color: var(--accent-purple) !important; }
+        .skill-tag.soft { background: rgba(58, 125, 68, 0.15); color: var(--accent-green) !important; border-color: var(--accent-green) !important; }
+        .skill-tag:hover { background: var(--accent) !important; border-color: var(--accent) !important; color: #fff8ee !important; }
+
+        .bloom-create { background: linear-gradient(135deg, var(--accent), var(--accent-pink)); color: #fff8ee; border: 1.5px solid var(--border-color); }
+        .bloom-evaluate { background: linear-gradient(135deg, var(--accent-amber), #d97b29); color: #16130f; border: 1.5px solid var(--border-color); }
+        .bloom-analyze { background: linear-gradient(135deg, var(--accent-purple), var(--accent-blue)); color: #fff8ee; border: 1.5px solid var(--border-color); }
+        .bloom-apply { background: linear-gradient(135deg, var(--accent-green), #1f4d2e); color: #fff8ee; border: 1.5px solid var(--border-color); }
+
+        .timeline-item::before { background: linear-gradient(180deg, var(--accent), transparent); }
+        .timeline-item::after { background: var(--bg-secondary); border-color: var(--accent); color: var(--accent); font-family: 'JetBrains Mono', monospace; }
+
+        .tab-btn { color: var(--text-muted); background: transparent; transition: all 0.15s; border: 1.5px solid transparent; border-radius: 2px !important; }
+        .tab-btn:hover { color: var(--text-primary); background: var(--bg-tertiary); }
+        .tab-btn.active { color: var(--text-primary); background: var(--bg-secondary); border: 1.5px solid var(--border-color); box-shadow: 3px 3px 0 var(--border-color); }
+        [data-theme="dark"] .tab-btn.active { background: var(--bg-tertiary); }
+
+        .theme-toggle { width: 48px; height: 26px; border-radius: 2px !important; background: var(--bg-tertiary) !important; border: 1.5px solid var(--border-color) !important; }
+        .theme-toggle::after { border-radius: 1px !important; background: var(--accent) !important; }
+        .theme-toggle.active::after { transform: translateX(22px); }
+
+        /* Sidebar user block & avatar */
+        .sidebar-avatar { background: var(--bg-tertiary) !important; border-color: var(--accent) !important; }
+
+        /* ===== Focus & a11y ===== */
+        .skip-link { position: absolute; left: -9999px; top: 0; z-index: 100; background: var(--accent); color: #fff8ee; padding: 10px 18px; border-radius: 0 0 2px 0; text-decoration: none; font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; }
+        .skip-link:focus { left: 0; }
+        :focus-visible { outline: 2.5px solid var(--accent); outline-offset: 2px; }
+
+        .hidden { display: none !important; }
 
         @media print {
             .no-print { display: none !important; }
@@ -252,53 +363,69 @@
             .gradient-text { background: none; color: #000; -webkit-text-fill-color: #000; }
             a { color: #000; text-decoration: underline; }
         }
+
+        @media (max-width: 900px) {
+            .login-hero { display: none; }
+            .login-shell { min-height: 100vh; }
+        }
     </style>
 
 </head>
 <body class="h-screen flex flex-col md:flex-row" data-theme="light">
     <a href="#main-content" class="skip-link">Skip to main content</a>
 
+    <!-- INTRO OVERLAY -->
+    <div id="introOverlay" role="presentation" aria-hidden="true">
+        <div class="intro-stack">
+            <div class="intro-eyebrow">KIET × MSE-1 — Project-Based Learning</div>
+            <div class="intro-word"><span class="line"><span>Digital</span></span><span class="line"><span>Ace.</span></span></div>
+            <div class="intro-rule"></div>
+            <div class="intro-meta">Ghaziabad, IN — 28.67°N · 77.44°E</div>
+        </div>
+    </div>
+
     <!-- LOGIN SCREEN -->
-    <div id="loginScreen" class="login-bg no-print fixed inset-0 z-50 flex items-center justify-center">
-        <div class="glass p-10 rounded-2xl shadow-2xl w-full max-w-md mx-4 fade-in relative overflow-hidden">
-            <div class="absolute -top-20 -right-20 w-40 h-40 bg-sky-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20"></div>
-            <div class="absolute -bottom-20 -left-20 w-40 h-40 bg-purple-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20"></div>
-            
-            <div class="text-center mb-8 relative z-10">
-                <div class="w-16 h-16 bg-gradient-to-br from-sky-500 to-cyan-400 rounded-xl flex items-center justify-center mx-auto mb-4 shadow-lg shadow-sky-500/30 pulse-glow">
-                    <i class="fa-solid fa-graduation-cap text-3xl text-white"></i>
-                </div>
-                <h1 class="text-3xl font-bold gradient-text">Digital Ace</h1>
-                <p class="mt-2 text-sm" style="color: var(--text-muted);">AI-Powered Student Support & Learning Companion</p>
-                <p class="mt-1 text-xs" style="color: var(--text-muted);">KIET University | MSE-1 Project-Based Learning | Section A</p>
+    <div id="loginScreen" class="login-shell no-print">
+        <aside class="login-hero" aria-hidden="true">
+            <div class="corner tl"></div>
+            <div class="corner br"></div>
+            <div class="hero-eyebrow">KIET University × MSE-1 — Section A</div>
+            <div>
+                <h1 class="hero-display">Learn<br>like an<br><em>engineer.</em></h1>
+                <div class="hero-rule"></div>
+                <p class="hero-sub">AI-powered student support &amp; learning companion — scoped, built &amp; benchmarked by five students over four weeks.</p>
             </div>
-            
-            <form id="loginForm" class="space-y-5 relative z-10">
-                <div class="p-3 mb-4 rounded-lg text-center text-xs demo-banner">
-                    <i class="fa-solid fa-flask"></i> DEMO MODE — No real authentication. Any credentials work.
-                </div>
-                <div>
-                    <label class="block text-sm font-medium mb-1" style="color: var(--text-secondary);" for="email">Student ID / Email</label>
-                    <div class="relative">
-                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                            <i class="fa-solid fa-user" style="color: var(--text-muted);"></i>
+            <div class="hero-meta">
+                <div><b>05</b>Team members</div>
+                <div><b>07</b>Step journey</div>
+                <div><b>4.5/5</b>User rating</div>
+                <div><b>40%</b>Search time saved</div>
+            </div>
+        </aside>
+
+        <div class="login-form-side">
+            <div class="login-card">
+                <div class="brutal-label" style="color: var(--accent); margin-bottom: 0.9rem;">Access — 01 / 06</div>
+                <h2 class="font-display" style="font-size: 2rem; line-height: 1.05; margin-bottom: 1.6rem;">Digital Ace<br><em style="color: var(--accent);">sign in</em></h2>
+                <form id="loginForm">
+                    <div class="field">
+                        <label for="email">Student ID / Email</label>
+                        <div class="field-wrap">
+                            <i class="fa-solid fa-user field-icon"></i>
+                            <input type="text" id="email" required autocomplete="email" placeholder="2628mca0318">
                         </div>
-                        <input type="text" id="email" required autocomplete="email" class="w-full pl-10 pr-4 py-3 bg-slate-100 border border-slate-300 rounded-xl text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-transparent transition-all" placeholder="Enter student credentials">
                     </div>
-                </div>
-                <div>
-                    <label class="block text-sm font-medium mb-1" style="color: var(--text-secondary);" for="password">Password</label>
-                    <div class="relative">
-                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                            <i class="fa-solid fa-lock" style="color: var(--text-muted);"></i>
+                    <div class="field">
+                        <label for="password">Password</label>
+                        <div class="field-wrap">
+                            <i class="fa-solid fa-lock field-icon"></i>
+                            <input type="password" id="password" required autocomplete="current-password" placeholder="••••••••">
                         </div>
-                        <input type="password" id="password" required autocomplete="current-password" class="w-full pl-10 pr-4 py-3 bg-slate-100 border border-slate-300 rounded-xl text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-transparent transition-all" placeholder="••••••••">
                     </div>
-                </div>
-                <button type="submit" class="w-full py-3 px-4 bg-gradient-to-r from-sky-600 to-cyan-600 hover:from-sky-500 hover:to-cyan-500 text-white font-semibold rounded-xl shadow-lg shadow-sky-500/25 transition-all transform hover:scale-[1.02] active:scale-[0.98]">
-                    Enter Demo
-                </button>
-            </form>
+                    <button type="submit" class="btn-ink" style="width: 100%; justify-content: center;">Enter <i class="fa-solid fa-arrow-right"></i></button>
+                </form>
+                <p class="brutal-label" style="margin-top: 1.1rem; text-align: center; opacity: 0.75;">Local session — nothing leaves this device</p>
+            </div>
         </div>
     </div>
 
@@ -307,14 +434,10 @@
         
         <!-- SIDEBAR -->
         <nav class="no-print w-full md:w-72 glass border-r" style="border-color: var(--border-color);" aria-label="Main navigation">
-            <div class="p-6 flex items-center gap-3 border-b" style="border-color: var(--border-color);">
-                <div class="w-10 h-10 bg-gradient-to-br from-sky-500 to-cyan-400 rounded-lg flex items-center justify-center shadow-lg shadow-sky-500/20">
-                    <i class="fa-solid fa-graduation-cap text-xl text-white"></i>
-                </div>
-                <div>
-                    <h1 class="text-xl font-bold" style="color: var(--text-primary);">Digital Ace</h1>
-                    <p class="text-[10px] text-sky-500 font-mono uppercase tracking-wider">AI Companion</p>
-                </div>
+            <div class="p-6 border-b" style="border-color: var(--border-color);">
+                <div class="brutal-label" style="color: var(--accent);">KIET / MSE-1</div>
+                <h1 class="font-display" style="font-size: 1.75rem; line-height: 1.02; margin-top: 0.35rem; color: var(--text-primary);">Digital<br><em style="color: var(--accent);">Ace.</em></h1>
+                <p class="text-[10px] mt-2" style="color: var(--text-muted); font-family: 'JetBrains Mono', monospace; letter-spacing: 0.14em; text-transform: uppercase;">AI Companion — v5</p>
             </div>
 
             <div class="px-4 py-2 flex-grow flex flex-col gap-1 overflow-y-auto">
@@ -342,22 +465,27 @@
             </div>
 
             <div class="p-4 mt-auto border-t" style="border-color: var(--border-color);">
-                <div class="flex items-center justify-between mb-4">
-                    <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-full bg-slate-200 flex items-center justify-center border-2 border-sky-500">
-                            <i class="fa-solid fa-user text-slate-500"></i>
+                <div class="flex items-center justify-between mb-4 gap-2">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-10 h-10 rounded-full sidebar-avatar flex items-center justify-center border-2 flex-shrink-0" style="border-color: var(--accent);">
+                            <i class="fa-solid fa-user text-slate-500" style="color: var(--text-secondary);"></i>
                         </div>
-                        <div>
-                            <p class="text-sm font-semibold" style="color: var(--text-primary);">Student User</p>
-                            <p class="text-xs" style="color: var(--text-muted);">Computer Applications</p>
+                        <div class="min-w-0">
+                            <p class="text-sm font-semibold truncate" style="color: var(--text-primary);">Student User</p>
+                            <p class="text-xs leading-tight" style="color: var(--text-muted);">Computer Applications</p>
                         </div>
                     </div>
-                    <button type="button" onclick="toggleTheme()" id="themeToggle" aria-label="Toggle theme" class="theme-toggle" role="switch" aria-checked="false">
-                        <i class="fa-solid fa-sun sun-icon"></i>
-                        <i class="fa-solid fa-moon moon-icon"></i>
-                    </button>
+                    <div class="flex items-center gap-2 flex-shrink-0">
+                        <button type="button" onclick="openAiSettings()" id="openAiSettingsBtn" aria-label="Mentor API settings" class="theme-toggle" title="Live mentor — OpenRouter settings" style="display:flex;align-items:center;justify-content:center;width:34px;height:26px;">
+                            <i class="fa-solid fa-key" style="font-size: 0.7rem; color: var(--text-muted); position: static; transform: none;"></i>
+                        </button>
+                        <button type="button" onclick="toggleTheme()" id="themeToggle" aria-label="Toggle theme" class="theme-toggle" role="switch" aria-checked="false">
+                            <i class="fa-solid fa-sun sun-icon"></i>
+                            <i class="fa-solid fa-moon moon-icon"></i>
+                        </button>
+                    </div>
                 </div>
-                <button type="button" onclick="logout()" class="text-xs text-red-500 hover:text-red-600 flex items-center justify-center gap-1 w-full py-1.5 border border-red-300 rounded-lg hover:bg-red-50 transition-colors">
+                <button type="button" onclick="logout()" class="text-xs font-semibold uppercase tracking-widest flex items-center justify-center gap-2 w-full py-2 border rounded-none transition-all hover:bg-[var(--accent)] hover:text-[#fff8ee]" style="border-color: var(--border-color); color: var(--text-secondary); letter-spacing: 0.14em; border-width: 1.5px; border-radius: 2px !important; border-style: solid;">
                     <i class="fa-solid fa-right-from-bracket"></i> Logout
                 </button>
             </div>
@@ -482,7 +610,7 @@
             <div id="view-chat" class="view-section hidden h-full flex flex-col fade-in relative">
                 <div class="p-6 border-b glass z-10" style="border-color: var(--border-color);">
                     <h2 class="text-2xl font-bold" style="color: var(--text-primary);">Digital Ace Mentor</h2>
-                    <p class="text-sm text-sky-500">Scripted demo mentor | Ask about Python, the project journey, the tech stack, or the team</p>
+                    <p id="mentorMode" class="text-sm" style="color: var(--accent); font-family: 'JetBrains Mono', monospace; font-size: 0.66rem; letter-spacing: 0.1em; text-transform: uppercase;">Scripted mentor — tap the key icon for live AI</p>
                 </div>
                 
                 <div id="chat-container" class="flex-grow p-6 overflow-y-auto space-y-6 scroll-smooth pb-32">
@@ -813,8 +941,8 @@
                 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
                     <defs>
                         <linearGradient id="metricGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-                            <stop offset="0%" style="stop-color:#0ea5e9;stop-opacity:1" />
-                            <stop offset="100%" style="stop-color:#a855f7;stop-opacity:1" />
+                            <stop offset="0%" style="stop-color:#e4572e;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#f2b33d;stop-opacity:1" />
                         </linearGradient>
                     </defs>
                 </svg>
@@ -1281,6 +1409,29 @@
         </main>
     </div>
 
+    <!-- AI SETTINGS MODAL -->
+    <div id="aiSettings" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="aiSettingsTitle" hidden>
+        <div class="modal-card">
+            <div class="brutal-label" style="color: var(--accent); margin-bottom: 0.5rem;">Live Mentor — OpenRouter</div>
+            <h3 id="aiSettingsTitle" class="font-display" style="font-size: 1.5rem; line-height: 1.15; margin-bottom: 0.75rem;">Your key,<br><em style="color: var(--accent);">your quota.</em></h3>
+            <p class="text-sm" style="color: var(--text-secondary); margin-bottom: 1rem;">Paste your OpenRouter API key. It is stored <strong>only in this browser</strong> (localStorage), sent solely to openrouter.ai, and never committed to this repo — that's where leaked keys come from.</p>
+            <label class="brutal-label" for="openrouterKey" style="display: block; margin-bottom: 0.3rem;">API Key</label>
+            <input id="openrouterKey" type="password" autocomplete="off" spellcheck="false" class="w-full px-3 py-2 mb-3 rounded-none text-sm" style="border: 1.5px solid var(--border-color); background: var(--bg-tertiary); color: var(--text-primary); border-radius: 2px;" placeholder="sk-or-v1-…">
+            <label class="brutal-label" for="openrouterModel" style="display: block; margin-bottom: 0.3rem;">Model</label>
+            <input id="openrouterModel" type="text" autocomplete="off" spellcheck="false" class="w-full px-3 py-2 mb-3 text-sm" style="border: 1.5px solid var(--border-color); background: var(--bg-tertiary); color: var(--text-primary); border-radius: 2px;" value="meta-llama/llama-3.2-3b-instruct:free">
+            <div class="flex items-center justify-between mb-4 py-2 px-3" style="border: 1.5px dashed var(--border-color); border-radius: 2px;">
+                <span class="brutal-label" style="color: var(--text-muted);">Live calls used</span>
+                <span class="font-mono-x" style="color: var(--accent);"><span id="openrouterCalls">0</span> / 3</span>
+            </div>
+            <div class="flex gap-2 flex-wrap">
+                <button type="button" id="saveOpenrouterKey" class="btn-ink" style="padding: 0.55rem 1.1rem; font-size: 0.65rem;">Save</button>
+                <button type="button" id="clearOpenrouterKey" class="btn-ink" style="padding: 0.55rem 1.1rem; font-size: 0.65rem; background: transparent; color: var(--text-primary); border-color: var(--border-color);">Clear &amp; Reset</button>
+                <button type="button" id="closeAiSettings" class="btn-ink" style="padding: 0.55rem 1.1rem; font-size: 0.65rem; background: transparent; color: var(--text-muted); border-color: transparent; box-shadow: none;">Close</button>
+            </div>
+            <p class="brutal-label" style="margin-top: 1rem; opacity: 0.7; line-height: 1.8;">Get a key at openrouter.ai/keys — free models work. The 3-call quota protects your credits; scripted fallback stays one click away.</p>
+        </div>
+    </div>
+
     <!-- JAVASCRIPT -->
     <script>
         // --- THEME ---
@@ -1460,7 +1611,7 @@
             }
         });
 
-        chatForm.addEventListener('submit', function(e) {
+        chatForm.addEventListener('submit', async function(e) {
             e.preventDefault();
             const message = chatInput.value.trim();
             if (!message) return;
@@ -1472,12 +1623,10 @@
             const typingId = showTypingIndicator();
             scrollToBottom();
 
-            setTimeout(() => {
-                removeTypingIndicator(typingId);
-                const response = generateAIResponse(message);
-                appendMessage('bot', response);
-                scrollToBottom();
-            }, 1500);
+            const response = await askMentor(message);
+            removeTypingIndicator(typingId);
+            appendMessage('bot', response);
+            scrollToBottom();
         });
 
         function makeAvatar(sender) {
@@ -1572,8 +1721,110 @@
             return "Great question! As your Digital Ace companion, I suggest breaking that down into smaller tasks. You can ask me about Python, AI, the 7-step project journey, our tech stack, key features, team, test metrics, or the complete project guide with objectives and Bloom's taxonomy.";
         }
 
+        // shortcut: two-tier mentor — live OpenRouter call when a key is present and quota remains,
+        // scripted intents otherwise. Ceiling: no tool use, no RAG, single-turn only; upgrade path:
+        // server-side proxy holding the key + streaming + project-grounded retrieval (KIET corpus).
+        const OPENROUTER_QUOTA = 3;
+        const orKey = () => localStorage.getItem('da_or_key') || '';
+        const orModel = () => localStorage.getItem('da_or_model') || 'meta-llama/llama-3.2-3b-instruct:free';
+        const orUsed = () => +(localStorage.getItem('da_or_calls') || 0);
+
+        function refreshQuotaUI() {
+            const calls = document.getElementById('openrouterCalls');
+            if (calls) calls.textContent = String(orUsed());
+            const mode = document.getElementById('mentorMode');
+            if (mode) {
+                if (!orKey()) mode.textContent = 'Scripted mentor — tap the key icon for live AI';
+                else if (orUsed() >= OPENROUTER_QUOTA) mode.textContent = 'Key set — live quota used up, scripted fallback';
+                else mode.textContent = `Live — OpenRouter (${OPENROUTER_QUOTA - orUsed()} of ${OPENROUTER_QUOTA} calls left)`;
+            }
+        }
+
+        async function askMentor(message) {
+            const live = await askOpenRouter(message);
+            if (live) return live;
+            await new Promise(r => setTimeout(r, 900)); // scripted path keeps a human-feeling beat
+            return generateAIResponse(message);
+        }
+
+        async function askOpenRouter(message) {
+            if (!orKey()) return null;
+            if (orUsed() >= OPENROUTER_QUOTA) return null;
+            try {
+                const res = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': 'Bearer ' + orKey(),
+                        'HTTP-Referer': location.protocol === 'file:' ? 'https://localhost' : location.origin,
+                        'X-Title': 'Digital Ace',
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        model: orModel(),
+                        messages: [
+                            { role: 'system', content: 'You are Digital Ace, a concise mentor for Computer Applications students at KIET University working on the MSE-1 Digital Ace project. Answer in under 80 words. Never invent project facts; if unsure, say so.' },
+                            { role: 'user', content: message },
+                        ],
+                        max_tokens: 220,
+                    }),
+                });
+                if (!res.ok) return null; // 401 bad key / 429 quota — fall back, never leak the error to the page
+                const data = await res.json();
+                localStorage.setItem('da_or_calls', String(orUsed() + 1));
+                refreshQuotaUI();
+                return data && data.choices && data.choices[0] && data.choices[0].message
+                    ? String(data.choices[0].message.content || '').trim() || null
+                    : null;
+            } catch (err) {
+                console.warn('OpenRouter request failed; using scripted fallback.', err);
+                return null;
+            }
+        }
+
+        // --- AI SETTINGS MODAL ---
+        function openAiSettings() {
+            document.getElementById('openrouterKey').value = orKey();
+            document.getElementById('openrouterModel').value = orModel();
+            refreshQuotaUI();
+            document.getElementById('aiSettings').hidden = false;
+        }
+        function closeAiSettings() { document.getElementById('aiSettings').hidden = true; }
+        document.getElementById('closeAiSettings').addEventListener('click', closeAiSettings);
+        document.getElementById('saveOpenrouterKey').addEventListener('click', () => {
+            localStorage.setItem('da_or_key', document.getElementById('openrouterKey').value.trim());
+            localStorage.setItem('da_or_model', document.getElementById('openrouterModel').value.trim() || 'meta-llama/llama-3.2-3b-instruct:free');
+            refreshQuotaUI();
+            closeAiSettings();
+        });
+        document.getElementById('clearOpenrouterKey').addEventListener('click', () => {
+            localStorage.removeItem('da_or_key');
+            localStorage.removeItem('da_or_calls');
+            localStorage.removeItem('da_or_model');
+            document.getElementById('openrouterKey').value = '';
+            refreshQuotaUI();
+        });
+        document.getElementById('aiSettings').addEventListener('click', (e) => { if (e.target.id === 'aiSettings') closeAiSettings(); });
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAiSettings(); });
+
+        // --- INTRO OVERLAY (always skippable; removed from DOM when done) ---
+        (function initIntro() {
+            const overlay = document.getElementById('introOverlay');
+            if (!overlay) return;
+            let done = false;
+            const finish = () => {
+                if (done) return;
+                done = true;
+                overlay.classList.add('intro-done');
+                overlay.addEventListener('animationend', () => overlay.remove(), { once: true });
+            };
+            overlay.addEventListener('click', finish);
+            document.addEventListener('keydown', (e) => { if (e.key === 'Escape') finish(); }, { once: true });
+            setTimeout(finish, 2600); // hard stop — never traps the user behind it
+        })();
+
         // Init
         initTheme();
+        refreshQuotaUI();
     </script>
 </body>
 </html>

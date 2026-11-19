@@ -21,6 +21,9 @@ test('every element id the JS references exists in the markup', () => {
     // Metric rings and their value labels
     'metric1', 'metric2', 'metric3', 'metric4', 'metric5',
     'metric1-value', 'metric2-value', 'metric3-value', 'metric4-value', 'metric5-value',
+    // New: OpenRouter mentor + intro overlay
+    'introOverlay', 'aiSettings', 'openAiSettingsBtn', 'mentorMode',
+    'openrouterKey', 'openrouterModel', 'openrouterCalls', 'saveOpenrouterKey', 'clearOpenrouterKey', 'closeAiSettings',
   ];
   for (const id of ids) {
     assert.match(html, new RegExp(`id="${id}"`), `missing id="${id}"`);
@@ -32,19 +35,25 @@ test('no external CDN runtime dependencies remain', () => {
 });
 
 test('local assets exist and are referenced', () => {
-  for (const asset of ['assets/tailwind.css', 'assets/vendor/fontawesome/css/all.min.css', 'assets/fonts/InterVariable.woff2']) {
+  for (const asset of ['assets/tailwind.css', 'assets/vendor/fontawesome/css/all.min.css', 'assets/fonts/InterVariable.woff2', 'assets/fonts/fraunces-latin-wght-normal.woff2', 'assets/fonts/jetbrains-mono-latin-wght-normal.woff2']) {
     assert.ok(html.includes(asset), `index.html does not reference ${asset}`);
     readFileSync(join(root, asset)); // throws if missing
   }
 });
 
-test('login form requires both fields and has demo banner', () => {
+test('demo banner is gone; login requires both fields', () => {
+  assert.doesNotMatch(html, /DEMO MODE/i, 'demo banner still present — the user asked for it removed');
+  assert.doesNotMatch(html, /Enter Demo/, '"Enter Demo" button still present');
   assert.match(html, /<form id="loginForm"[\s\S]*?required[\s\S]*?required/);
-  assert.match(html, /DEMO MODE/);
 });
 
 test('metric circles carry data attributes used by the JS', () => {
   for (const id of ['metric1', 'metric2', 'metric3', 'metric4', 'metric5']) {
     assert.match(html, new RegExp(`id="${id}" data-target="\\d+"`), `metric circle ${id} missing data-target`);
   }
+});
+
+test('no API key committed to the repo', () => {
+  assert.doesNotMatch(html, /sk-or-v1-[a-zA-Z0-9]/, 'an OpenRouter key literal appears in index.html');
+  assert.doesNotMatch(html, /sk-[a-zA-Z0-9]{20,}/, 'an API key literal appears in index.html');
 });
