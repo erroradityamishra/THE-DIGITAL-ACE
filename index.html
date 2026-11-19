@@ -10,14 +10,10 @@
     <link rel="stylesheet" href="assets/vendor/fontawesome/css/all.min.css">
     <link rel="icon" type="image/png" href="assets/logo-mark.png">
     <style>
-        /* ===== DIGITAL ACE — editorial engineering design system ===== */
+        /* ===== DIGITAL ACE — soft premium design system (Cortex-inspired) ===== */
         @font-face {
             font-family: 'Inter'; font-style: normal; font-weight: 100 900; font-display: swap;
             src: url('assets/fonts/InterVariable.woff2') format('woff2');
-        }
-        @font-face {
-            font-family: 'Fraunces'; font-style: normal; font-weight: 100 900; font-display: swap;
-            src: url('assets/fonts/fraunces-latin-wght-normal.woff2') format('woff2');
         }
         @font-face {
             font-family: 'JetBrains Mono'; font-style: normal; font-weight: 100 800; font-display: swap;
@@ -25,51 +21,162 @@
         }
 
         :root {
-            --bg-primary: #faf7ef;
-            --bg-secondary: #fffdf6;
-            --bg-tertiary: #efeae0;
-            --text-primary: #16130f;
-            --text-secondary: #3f3a33;
-            --text-muted: #6f6a5e;
-            --border-color: #16130f;
-            --accent: #e4572e;
-            --accent-hover: #c94a26;
-            --accent-amber: #f2b33d;
-            --accent-blue: #e4572e;
-            --accent-cyan: #f2b33d;
-            --accent-purple: #2f4858;
-            --accent-green: #3a7d44;
-            --accent-red: #c0392b;
-            --accent-pink: #c4572e;
-            --glass-bg: #fffdf6;
-            --glass-border: #16130f;
-            --hard-shadow: 5px 5px 0 #16130f;
-            --hard-shadow-hover: 8px 8px 0 #16130f;
-            --grid-line: rgba(22, 19, 15, 0.055);
+            /* ===== Digital Ace Design System — Professional Educational Platform ===== */
+            /* Soft UI Evolution — Professional, accessible, soft colors, light-first */
+            
+            /* Color Palette — Light Theme (Primary) */
+            --color-primary: #4F46E5;
+            --color-primary-light: #818CF8;
+            --color-primary-dark: #3730A3;
+            --color-secondary: #818CF8;
+            --color-accent: #16A34A;
+            --color-accent-light: #22C55E;
+            --color-background: #EEF2FF;
+            --color-surface: #FFFFFF;
+            --color-surface-elevated: #F8FAFC;
+            --color-foreground: #1E1B4B;
+            --color-foreground-muted: #475569;
+            --color-border: #C7D2FE;
+            --color-border-strong: #818CF8;
+            --color-destructive: #DC2626;
+            --color-warning: #F59E0B;
+            --color-ring: #4F46E5;
+            
+            /* Legacy aliases for backward compatibility */
+            --bg-primary: var(--color-background);
+            --bg-secondary: var(--color-surface);
+            --bg-tertiary: var(--color-surface-elevated);
+            --text-primary: var(--color-foreground);
+            --text-secondary: var(--color-foreground-muted);
+            --text-muted: var(--color-foreground-muted);
+            --border-color: var(--color-border);
+            --accent: var(--color-primary);
+            --accent-hover: var(--color-primary-light);
+            --accent-soft: var(--color-accent-soft);
+            --accent-amber: #F59E0B;
+            --accent-blue: var(--color-primary);
+            --accent-cyan: #06B6D4;
+            --accent-purple: #8B5CF6;
+            --accent-green: var(--color-accent);
+            --accent-red: var(--color-destructive);
+            --accent-pink: #EC4899;
+            --glass-bg: var(--color-surface);
+            --glass-border: var(--color-border);
+            --card-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+            --card-shadow-hover: 0 12px 24px rgba(15, 23, 42, 0.1);
+            --grid-line: rgba(30, 27, 75, 0.04);
+            
+            /* Spacing Scale (8dp base) */
+            --space-1: 4px;
+            --space-2: 8px;
+            --space-3: 12px;
+            --space-4: 16px;
+            --space-5: 20px;
+            --space-6: 24px;
+            --space-8: 32px;
+            --space-10: 40px;
+            --space-12: 48px;
+            --space-16: 64px;
+            
+            /* Border Radius */
+            --radius-sm: 4px;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+            --radius-xl: 16px;
+            --radius-2xl: 20px;
+            --radius-full: 9999px;
+            
+            /* Shadows */
+            --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+            --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+            --shadow-lg: 0 12px 24px rgba(15, 23, 42, 0.1);
+            --shadow-xl: 0 20px 40px rgba(15, 23, 42, 0.12);
+            --shadow-focus: 0 0 0 3px #818CF8;
+            
+            /* Animations */
+            --duration-fast: 150ms;
+            --duration-normal: 200ms;
+            --duration-slow: 300ms;
+            --easing-standard: cubic-bezier(0.4, 0, 0.2, 1);
+            
+            /* Border Radius Scale */
+            --radius-sm: 4px;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+            --radius-xl: 16px;
+            --radius-2xl: 20px;
+            --radius-full: 9999px;
+
         }
 
         [data-theme="dark"] {
-            --bg-primary: #10151f;
-            --bg-secondary: #171e2b;
-            --bg-tertiary: #1f2733;
-            --text-primary: #e8e4d6;
-            --text-secondary: #c4bfb1;
-            --text-muted: #a09a8a;
-            --border-color: rgba(232, 228, 214, 0.28);
-            --accent: #ff6b3d;
-            --accent-hover: #ff8a5c;
-            --accent-amber: #f2b33d;
-            --accent-blue: #ff6b3d;
-            --accent-cyan: #f2b33d;
-            --accent-purple: #7fa3bd;
-            --accent-green: #6fbf73;
-            --accent-red: #e0684f;
-            --accent-pink: #ff8a5c;
-            --glass-bg: #171e2b;
-            --glass-border: rgba(232, 228, 214, 0.22);
-            --hard-shadow: 5px 5px 0 rgba(0, 0, 0, 0.55);
-            --hard-shadow-hover: 8px 8px 0 rgba(0, 0, 0, 0.55);
-            --grid-line: rgba(232, 228, 214, 0.045);
+            /* Dark Theme Overrides */
+            --color-background: #0F172A;
+            --color-surface: #1E1B4B;
+            --color-surface-elevated: #1E1B4B;
+            --color-foreground: #E0E7FF;
+            --color-foreground-muted: #A5B4FC;
+            --color-border: #312E81;
+            --color-primary: #818CF8;
+            --color-primary-light: #A5B4FC;
+            --color-primary-dark: #6366F1;
+            --color-accent: #4ADE80;
+            --color-accent-light: #6EE7B7;
+            
+            /* Legacy aliases */
+            --bg-primary: var(--color-background);
+            --bg-secondary: var(--color-surface);
+            --bg-tertiary: var(--color-surface-elevated);
+            --text-primary: var(--color-foreground);
+            --text-secondary: var(--color-foreground-muted);
+            --text-muted: var(--color-foreground-muted);
+            --border-color: var(--color-border);
+            --accent: var(--color-primary);
+            --accent-hover: var(--color-primary-light);
+            --accent-soft: rgba(129, 140, 248, 0.15);
+            --accent-amber: #FBBF24;
+            --accent-blue: #818CF8;
+            --accent-cyan: #22D3EE;
+            --accent-purple: #A78BFA;
+            --accent-green: #4ADE80;
+            --accent-red: #F87171;
+            --accent-pink: #F472B6;
+            --glass-bg: var(--color-surface);
+            --glass-border: var(--color-border);
+            --card-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
+            --card-shadow-hover: 0 20px 40px rgba(0, 0, 0, 0.4);
+            --grid-line: rgba(224, 231, 255, 0.035);
+            
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+            --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.3);
+            --shadow-lg: 0 12px 24px rgba(0, 0, 0, 0.4);
+            --shadow-xl: 0 20px 40px rgba(0, 0, 0, 0.5);
+            --shadow-focus: 0 0 0 3px #818CF8;
+            
+            --radius-sm: 4px;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+            --radius-xl: 16px;
+            --radius-2xl: 20px;
+            --radius-full: 9999px;
+            
+            --duration-fast: 150ms;
+            --duration-normal: 200ms;
+            --duration-slow: 300ms;
+            --easing-standard: cubic-bezier(0.4, 0, 0.2, 1);
+            
+            --radius-sm: 4px;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+            --radius-xl: 16px;
+            --radius-2xl: 20px;
+            --radius-full: 9999px;
+            
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+            --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.3);
+            --shadow-lg: 0 12px 24px rgba(0, 0, 0, 0.4);
+            --shadow-xl: 0 20px 40px rgba(0, 0, 0, 0.5);
+            --shadow-focus: 0 0 0 3px #818CF8;
         }
 
         * { box-sizing: border-box; }
@@ -78,60 +185,52 @@
             font-family: 'Inter', system-ui, sans-serif;
             background-color: var(--bg-primary);
             background-image:
-                linear-gradient(var(--grid-line) 1px, transparent 1px),
-                linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-            background-size: 44px 44px;
+                radial-gradient(1100px 500px at 70% -10%, rgba(255, 107, 44, 0.10), transparent 60%),
+                radial-gradient(800px 500px at -10% 30%, rgba(91, 110, 225, 0.08), transparent 55%);
             color: var(--text-primary);
             overflow-x: hidden;
             transition: background-color 0.3s ease, color 0.3s ease;
         }
 
-        .font-display { font-family: 'Fraunces', serif; font-weight: 640; letter-spacing: -0.02em; }
-        .font-mono-x { font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.68rem; }
-
         ::-webkit-scrollbar { width: 9px; height: 9px; }
         ::-webkit-scrollbar-track { background: transparent; }
-        ::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 0; opacity: 0.4; }
+        ::-webkit-scrollbar-thumb { background: rgba(128, 138, 156, 0.45); border-radius: 99px; }
         ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
 
-        /* ===== Cards: spec-sheet, hard ink border, offset shadow ===== */
+        /* ===== Cards: soft white, generous radius, whisper shadow ===== */
         .glass {
-            background: var(--glass-bg);
-            border: 1.5px solid var(--glass-border);
-            box-shadow: var(--hard-shadow);
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            box-shadow: var(--shadow-md);
+            border-radius: var(--radius-lg);
         }
         .glass-card {
-            background: var(--glass-bg);
-            border: 1.5px solid var(--glass-border);
-            border-radius: 2px !important;
-            box-shadow: var(--hard-shadow);
-            transition: transform 0.18s ease, box-shadow 0.18s ease;
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-lg) !important;
+            box-shadow: var(--shadow-md);
+            transition: transform var(--duration-normal) var(--easing-standard), box-shadow var(--duration-normal) var(--easing-standard);
         }
         .glass-card:hover {
-            transform: translate(-2px, -2px);
-            box-shadow: var(--hard-shadow-hover);
-            border-color: var(--border-color);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--color-border);
         }
 
-        /* ===== Section headings: editorial serif on grid paper ===== */
-        .view-section h2, .view-section h3, .view-section h4 {
-            font-family: 'Fraunces', serif;
-            letter-spacing: -0.02em;
-        }
-        .view-section h2 { font-weight: 660; }
-        .view-section h3 { font-weight: 620; }
+        h1, h2, h3, h4 { font-family: 'Inter', sans-serif; letter-spacing: -0.02em; }
+        .view-section h2 { font-weight: 700; }
+        .view-section h3 { font-weight: 650; }
 
         .gradient-text {
-            background: none;
-            -webkit-text-fill-color: var(--accent);
-            background-clip: border-box;
-            color: var(--accent);
-            font-style: italic;
-            font-family: 'Fraunces', serif;
-            font-weight: 780;
+            background: linear-gradient(120deg, var(--accent), #ff9a3c);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: transparent;
+            font-style: normal;
+            font-weight: 750;
         }
-
-        /* ===== Mono labels ===== */
+        .font-display { font-family: 'Inter', sans-serif; font-weight: 700; letter-spacing: -0.02em; }
         .brutal-label {
             font-family: 'JetBrains Mono', monospace;
             text-transform: uppercase;
@@ -141,121 +240,198 @@
         }
 
         /* ===== Buttons ===== */
-        button, a.btn { font-family: 'Inter', sans-serif; }
-        .btn-ink {
-            display: inline-flex; align-items: center; gap: 0.6rem;
-            background: var(--accent); color: #fff8ee;
-            font-family: 'JetBrains Mono', monospace;
-            text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.72rem; font-weight: 700;
-            border: 1.5px solid var(--border-color);
-            border-radius: 2px;
-            padding: 0.85rem 1.6rem;
-            box-shadow: var(--hard-shadow);
-            transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+        .btn-accent, .btn-assemble {
+            display: inline-flex; align-items: center; gap: 0.55rem;
+            background: var(--color-primary); color: #fff;
+            font-weight: 600; font-size: 0.8rem;
+            border: none; border-radius: var(--radius-md);
+            padding: 0.7rem 1.15rem;
+            transition: transform var(--duration-fast) var(--easing-standard), background var(--duration-fast) var(--easing-standard), box-shadow var(--duration-fast) var(--easing-standard);
             cursor: pointer; text-decoration: none;
+            box-shadow: var(--shadow-md);
         }
-        .btn-ink:hover { background: var(--accent-hover); transform: translate(-2px, -2px); box-shadow: var(--hard-shadow-hover); }
-        .btn-ink:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--border-color); }
+        .btn-accent:hover, .btn-assemble:hover { background: var(--color-primary-light); transform: translateY(-1px); box-shadow: var(--shadow-lg); }
+        .btn-accent:active, .btn-assemble:active { transform: translateY(1px); }
+        .btn-soft {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            background: var(--color-accent-soft); color: var(--color-accent);
+            font-weight: 600; font-size: 0.78rem; border: none; border-radius: var(--radius-md);
+            padding: 0.6rem 1rem; cursor: pointer; transition: all var(--duration-fast) var(--easing-standard);
+        }
+        .btn-soft:hover { background: #FFE0CC; }
 
-        /* Tailwind pastels re-pointed to the ink/vermillion system */
-        .text-sky-500 { color: var(--accent) !important; }
-        .text-sky-700 { color: var(--accent-hover) !important; }
-        .text-sky-400 { color: var(--accent) !important; }
-        .text-purple-500, .text-purple-400 { color: var(--accent-purple) !important; }
-        .text-amber-500, .text-amber-400 { color: var(--accent-amber) !important; }
-        .bg-sky-500, .bg-sky-600 { background-color: var(--accent) !important; }
-        .bg-sky-600:hover { background-color: var(--accent-hover) !important; }
-        .border-sky-500, .border-cyan-400 { border-color: var(--accent) !important; }
-        .from-sky-500, .from-blue-500, .from-sky-600 { --tw-gradient-from: var(--accent) !important; --tw-gradient-from-position: 0% !important; }
-        .to-cyan-400, .to-cyan-300 { --tw-gradient-to: var(--accent-amber) !important; --tw-gradient-to-position: 100% !important; }
-        .shadow-sky-500\/25 { --tw-shadow-color: rgba(228, 87, 46, 0.35) !important; }
-        .ring-sky-500:focus, .focus\:ring-sky-500:focus { --tw-ring-color: var(--accent) !important; }
-        .border-slate-700, .border-slate-200 { border-color: var(--border-color) !important; }
-
-        /* ===== Login layout ===== */
-        .login-shell { min-height: 100vh; display: flex; }
-        .login-hero {
-            position: relative; overflow: hidden; flex: 1.15;
-            background: #16130f;
-            background-image:
-                linear-gradient(rgba(250, 247, 239, 0.07) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(250, 247, 239, 0.07) 1px, transparent 1px);
-            background-size: 32px 32px;
-            color: #faf7ef;
-            display: flex; flex-direction: column; justify-content: space-between;
-            padding: 2rem 3rem 2rem 3rem;
+        .icon-btn {
+            width: 40px; height: 40px; border-radius: var(--radius-md);
+            background: var(--color-surface-elevated); border: 1px solid var(--color-border);
+            display: flex; align-items: center; justify-content: center;
+            color: var(--color-foreground-muted); cursor: pointer; transition: all var(--duration-fast) var(--easing-standard);
+            position: relative;
         }
-        [data-theme="dark"] .login-hero { background-color: #0a0e16; }
-        .login-hero .corner {
-            position: absolute; width: 56px; height: 56px;
-            border: 1.5px solid rgba(250, 247, 239, 0.25);
-        }
-        .login-hero .corner.tl { top: 20px; left: 20px; border-right: none; border-bottom: none; }
-        .login-hero .corner.br { bottom: 20px; right: 20px; border-left: none; border-top: none; }
-        .hero-eyebrow {
+        .icon-btn:hover { background: var(--color-surface-elevated); color: var(--color-foreground); border-color: var(--color-border-strong); }
+        .kbd {
             font-family: 'JetBrains Mono', monospace; font-size: 0.62rem;
-            letter-spacing: 0.18em; text-transform: uppercase; color: rgba(250, 247, 239, 0.55);
+            border: 1px solid var(--color-border); border-bottom-width: 2px;
+            border-radius: var(--radius-sm); padding: 0.1rem 0.4rem; color: var(--color-foreground-muted);
+            background: var(--color-surface-elevated);
         }
-        .hero-display {
-            font-family: 'Fraunces', serif; font-weight: 780; font-style: normal;
-            font-size: clamp(3.4rem, 7.2vw, 6.2rem); line-height: 0.98;
-            letter-spacing: -0.03em; margin: 1.2rem 0;
-        }
-        .hero-display em {
-            font-style: italic; color: var(--accent);
-        }
-        .hero-sub {
-            font-family: 'JetBrains Mono', monospace; font-size: 0.66rem;
-            letter-spacing: 0.14em; text-transform: uppercase; color: rgba(250, 247, 239, 0.6);
-            max-width: 34ch; line-height: 1.9;
-        }
-        .hero-meta {
-            display: flex; gap: 2.5rem; flex-wrap: wrap;
-            font-family: 'JetBrains Mono', monospace; font-size: 0.58rem;
-            letter-spacing: 0.14em; text-transform: uppercase; color: rgba(250, 247, 239, 0.5);
-        }
-        .hero-meta b { color: var(--accent-amber); font-weight: 600; display: block; margin-bottom: 0.35rem; }
-        .hero-rule { width: 72px; height: 2px; background: var(--accent); margin: 1.4rem 0; }
 
-        .login-form-side {
-            flex: 1; display: flex; align-items: center; justify-content: center;
-            padding: 2rem; background-color: var(--bg-primary);
-            background-image:
-                linear-gradient(var(--grid-line) 1px, transparent 1px),
-                linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-            background-size: 44px 44px;
-        }
-        .login-card {
-            width: 100%; max-width: 420px;
-            background: var(--glass-bg); border: 1.5px solid var(--border-color);
-            border-radius: 2px; box-shadow: var(--hard-shadow-hover);
-            padding: 2.25rem 2.25rem 1.5rem;
-        }
-        .field { margin-bottom: 1.5rem; }
-        .field label {
-            display: block; font-family: 'JetBrains Mono', monospace; font-size: 0.6rem;
+        /* ===== Sidebar ===== */
+        .side-section {
+            font-family: 'JetBrains Mono', monospace; font-size: 0.58rem;
             letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-muted);
-            margin-bottom: 0.4rem;
+            padding: 0 0.75rem; margin: 1.1rem 0 0.35rem;
         }
-        .field input {
-            width: 100%; background: transparent; border: none;
-            border-bottom: 1.5px solid var(--border-color);
-            padding: 0.6rem 0.2rem 0.6rem 1.6rem;
-            color: var(--text-primary); font-size: 0.95rem; border-radius: 0;
+        .side-item {
+            display: flex; align-items: center; gap: 0.7rem;
+            padding: 0.6rem 0.75rem; border-radius: 0.85rem;
+            color: var(--text-secondary); text-decoration: none;
+            border: none; background: transparent; width: 100%; text-align: left;
+            font-size: 0.86rem; font-weight: 500; cursor: pointer; transition: all 0.15s ease;
         }
-        .field input:focus { outline: none; border-bottom-color: var(--accent); }
-        .field .field-icon {
-            position: absolute; left: 0; top: 50%; transform: translateY(-30%);
-            color: var(--text-muted); font-size: 0.85rem;
+        .side-item:hover { background: var(--bg-tertiary); color: var(--text-primary); }
+        .side-item.active { background: var(--accent-soft); color: var(--accent); font-weight: 650; }
+        .side-item .side-badge {
+            margin-left: auto; background: var(--accent); color: #fff;
+            font-size: 0.6rem; font-weight: 700; border-radius: 99px;
+            padding: 0.15rem 0.5rem; letter-spacing: 0.02em;
         }
-        .field .field-wrap { position: relative; }
+        .side-item .side-badge.soft { background: var(--bg-tertiary); color: var(--text-muted); }
+
+        /* ===== Hero banner ===== */
+        .hero-banner {
+            position: relative; overflow: hidden;
+            background: linear-gradient(115deg, #ffffff 0%, #ffece1 48%, #ffd8bf 100%);
+            border: 1px solid #f6dcc8;
+            border-radius: 1.5rem;
+            padding: 1.75rem 2rem;
+        }
+        [data-theme="dark"] .hero-banner {
+            background: linear-gradient(115deg, #1a2230 0%, #2a2118 55%, #33221566 100%);
+            border-color: rgba(255, 255, 255, 0.08);
+        }
+        .hero-banner::after {
+            content: ''; position: absolute; width: 420px; height: 420px; border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 107, 44, 0.28), transparent 65%);
+            top: -180px; right: -120px; pointer-events: none;
+        }
+
+        /* ===== Course / resource tiles & cards ===== */
+        .tile { display: flex; align-items: center; justify-content: center; border-radius: 1rem; color: #fff; }
+        .tile-primary { background: linear-gradient(135deg, #4F46E5, #818CF8); }
+        .tile-secondary { background: linear-gradient(135deg, #818CF8, #A5B4FC); }
+        .tile-accent { background: linear-gradient(135deg, #16A34A, #22C55E); }
+        .tile-amber { background: linear-gradient(135deg, #F59E0B, #FBBF24); }
+        .tile-purple { background: linear-gradient(135deg, #8B5CF6, #A78BFA); }
+        .tile-cyan { background: linear-gradient(135deg, #06B6D4, #22D3EE); }
+
+        .course-card {
+            display: flex; gap: 1rem; align-items: center;
+            background: var(--color-surface); border: 1px solid var(--color-border);
+            border-radius: var(--radius-xl); padding: 0.9rem; box-shadow: var(--shadow-md);
+            transition: transform var(--duration-normal) var(--easing-standard), box-shadow var(--duration-normal) var(--easing-standard); text-decoration: none;
+        }
+        .course-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+
+        /* ===== Metrics rings ===== */
+        .metric-ring { transform: rotate(-90deg); transform-origin: center; }
+        .metric-ring-bg { fill: none; stroke: var(--color-border); stroke-width: 6; }
+        .metric-ring-progress {
+            fill: none; stroke: url(#metricGradient); stroke-width: 6;
+            stroke-linecap: round; stroke-dasharray: 283; stroke-dashoffset: 283;
+            transition: stroke-dashoffset 1s ease-out;
+        }
+
+        /* ===== Journey ===== */
+        .journey-step::before { background: linear-gradient(180deg, var(--color-primary), transparent); }
+        @media (max-width: 768px) { .journey-step::before { left: 16px; top: 64px; } }
+
+        .typing-indicator span {
+            display: inline-block; width: 6px; height: 6px; background-color: var(--color-primary);
+            border-radius: 50%; margin: 0 2px; animation: typing 1.4s infinite both;
+        }
+        .typing-indicator span:nth-child(1) { animation-delay: 0s; }
+        .typing-indicator span:nth-child(2) { animation-delay: 0.2s; }
+        .typing-indicator span:nth-child(3) { animation-delay: 0.4s; }
+        @keyframes typing { 0%, 80%, 100% { transform: scale(0); } 40% { transform: scale(1); } }
+
+        .fade-in { animation: fadeIn 0.45s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+        .slide-in-left { animation: fadeIn 0.5s ease-out; }
+        .slide-in-right { animation: fadeIn 0.5s ease-out; }
+
+        .skill-tag {
+            border-radius: var(--radius-full) !important;
+            font-family: 'JetBrains Mono', monospace; text-transform: uppercase;
+            letter-spacing: 0.08em; font-size: 0.58rem !important;
+            border: 1px solid var(--color-border) !important;
+            background: var(--color-surface-elevated) !important; color: var(--color-foreground-muted) !important;
+        }
+        .skill-tag.tech { background: #E7F0FF !important; color: var(--color-primary) !important; border-color: var(--color-primary-light) !important; }
+        .skill-tag.ai { background: #F3EAFF !important; color: var(--color-accent-purple) !important; border-color: #E3D1FF !important; }
+        .skill-tag.soft { background: #E9FBF0 !important; color: var(--color-accent) !important; border-color: #CDEEDE !important; }
+        [data-theme="dark"] .skill-tag { background: var(--color-surface-elevated) !important; color: var(--color-foreground-muted) !important; border-color: var(--color-border) !important; }
+        [data-theme="dark"] .skill-tag.tech { background: rgba(129, 140, 248, 0.16) !important; color: #8DB4FF !important; border-color: rgba(129, 140, 248, 0.3) !important; }
+        [data-theme="dark"] .skill-tag.ai { background: rgba(139, 92, 246, 0.18) !important; color: #C4A5FF !important; border-color: rgba(139, 92, 246, 0.32) !important; }
+        [data-theme="dark"] .skill-tag.soft { background: rgba(22, 163, 74, 0.18) !important; color: #7FE0A3 !important; border-color: rgba(22, 163, 74, 0.32) !important; }
+
+        .bloom-create { background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light)); color: #fff; }
+        .bloom-evaluate { background: linear-gradient(135deg, var(--color-warning), #FBBF24); color: #1E1B4B; }
+        .bloom-analyze { background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light)); color: #fff; }
+        .bloom-apply { background: linear-gradient(135deg, var(--color-accent), var(--color-accent-light)); color: #fff; }
+
+        .timeline-item::before { background: linear-gradient(180deg, var(--color-primary), transparent); }
+        .timeline-item::after { background: var(--color-surface); border-color: var(--color-primary); color: var(--color-primary); font-family: 'JetBrains Mono', monospace; }
+
+        .tab-btn { color: var(--color-foreground-muted); background: transparent; transition: all var(--duration-fast) var(--easing-standard); border: 1px solid transparent; }
+        .tab-btn:hover { color: var(--color-foreground); background: var(--color-surface-elevated); }
+        .tab-btn.active { color: var(--color-primary); background: var(--color-primary-light); background-color: rgba(129, 140, 248, 0.15); border: 1px solid var(--color-primary-light); }
+        [data-theme="dark"] .tab-btn.active { border-color: rgba(129, 140, 248, 0.3); }
+
+        .theme-toggle { width: 48px; height: 26px; border-radius: 99px !important; background: var(--color-surface-elevated) !important; border: 1px solid var(--color-border) !important; }
+        .theme-toggle::after { border-radius: 50% !important; background: var(--color-primary) !important; }
+        .theme-toggle.active::after { transform: translateX(22px); }
+
+        /* ===== CMD-K palette & bell panel ===== */
+        .cmd-menu {
+            position: absolute; top: calc(100% + 0.5rem); left: 0; right: 0; z-index: 60;
+            background: var(--bg-secondary); border: 1px solid var(--border-color);
+            border-radius: 1rem; box-shadow: var(--card-shadow-hover);
+            overflow: hidden; max-height: 19rem; overflow-y: auto;
+        }
+        .cmd-item {
+            display: flex; align-items: center; gap: 0.65rem; width: 100%;
+            padding: 0.6rem 0.8rem; background: transparent; border: none;
+            color: var(--text-secondary); font-size: 0.84rem; text-align: left; cursor: pointer;
+        }
+        .cmd-item:hover, .cmd-item.sel { background: var(--accent-soft); color: var(--accent); }
+        .cmd-item .kbd { margin-left: auto; }
+
+        .bell-panel {
+            position: absolute; top: calc(100% + 0.6rem); right: 0; z-index: 60; width: 20rem;
+            background: var(--bg-secondary); border: 1px solid var(--border-color);
+            border-radius: 1.1rem; box-shadow: var(--card-shadow-hover); overflow: hidden;
+        }
+        .bell-item { display: flex; gap: 0.65rem; padding: 0.7rem 0.85rem; border-bottom: 1px solid var(--border-color); }
+        .bell-item:last-child { border-bottom: none; }
+
+        .sidebar-avatar { background: var(--bg-tertiary) !important; border-color: var(--accent) !important; }
+
+        /* ===== Focus & a11y ===== */
+        .skip-link { position: absolute; left: -9999px; top: 0; z-index: 100; background: var(--accent); color: #fff; padding: 10px 18px; border-radius: 0 0 0.6rem 0; text-decoration: none; font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; }
+        .skip-link:focus { left: 0; }
+        :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+        .hidden { display: none !important; }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+        }
 
         /* ===== Intro overlay: title-card frame ===== */
         #introOverlay {
             position: fixed; inset: 0; z-index: 70;
             background: #16130f;
             background-image:
-                radial-gradient(circle at 50% 50%, rgba(228, 87, 46, 0.10), transparent 62%),
+                radial-gradient(circle at 50% 50%, rgba(255, 107, 44, 0.10), transparent 62%),
                 linear-gradient(rgba(250, 247, 239, 0.05) 1px, transparent 1px),
                 linear-gradient(90deg, rgba(250, 247, 239, 0.05) 1px, transparent 1px);
             background-size: 100% 100%, 44px 44px, 44px 44px;
@@ -278,7 +454,7 @@
             letter-spacing: 0.22em; text-transform: uppercase; color: rgba(250, 247, 239, 0.48);
             padding: 0 0.4rem;
         }
-        .intro-row b { color: var(--accent-amber); font-weight: 600; }
+        .intro-row b { color: var(--color-amber); font-weight: 600; }
 
         .intro-center {
             position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
@@ -289,11 +465,11 @@
             width: clamp(150px, 22vw, 215px); height: auto;
             border-radius: 20px;
             border: 1.5px solid rgba(250, 247, 239, 0.16);
-            box-shadow: 0 0 90px rgba(228, 87, 46, 0.45), 0 30px 60px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 0 90px rgba(255, 107, 44, 0.45), 0 30px 60px rgba(0, 0, 0, 0.5);
             animation: introLogoIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
         }
         .intro-rule {
-            width: 0; height: 2px; background: var(--accent);
+            width: 0; height: 2px; background: var(--color-primary);
             animation: ruleGrow 0.6s ease-out 0.6s forwards;
         }
         .intro-tagline {
@@ -302,81 +478,36 @@
             opacity: 0; animation: introFade 0.5s ease-out 0.75s forwards;
             white-space: nowrap;
         }
-        #introOverlay.intro-done {
-            animation: introWipe 0.55s cubic-bezier(0.76, 0, 0.24, 1) forwards;
-            pointer-events: none;
+
+        /* ===== Login (kept simple & centered, one-up on the reference) ===== */
+        .login-shell { min-height: 100vh; display: flex; }
+        .login-hero {
+            position: relative; overflow: hidden; flex: 1.15;
+            background: radial-gradient(1200px 600px at 20% -10%, rgba(79, 70, 229, 0.28), transparent 55%),
+                        linear-gradient(160deg, #16130f 0%, #1a2130 100%);
+            color: #fff; display: flex; flex-direction: column; justify-content: space-between;
+            padding: 2rem 2.5rem;
         }
-        @keyframes introLogoIn { from { opacity: 0; transform: scale(0.82) translateY(16px); } to { opacity: 1; transform: scale(1); } }
-        @keyframes ruleGrow { to { width: 96px; } }
-        @keyframes introFade { to { opacity: 1; } }
-        @keyframes introWipe { from { clip-path: inset(0 0 0 0); } to { clip-path: inset(0 0 100% 0); visibility: hidden; } }
-        @media (prefers-reduced-motion: reduce) {
-            #introOverlay { display: none !important; }
-            *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
-        }
+        .login-hero .corner { position: absolute; width: 46px; height: 46px; border: 1.5px solid rgba(255, 255, 255, 0.16); }
+        .login-hero .corner.tl { top: 18px; left: 18px; border-right: none; border-bottom: none; }
+        .login-hero .corner.br { bottom: 18px; right: 18px; border-left: none; border-top: none; }
+        .hero-eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255, 255, 255, 0.5); }
+        .hero-display { font-weight: 800; font-size: clamp(3rem, 6.6vw, 5.2rem); line-height: 1.0; letter-spacing: -0.035em; }
+        .hero-display em { font-style: italic; background: linear-gradient(120deg, #818CF8, #A5B4FC); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero-rule { width: 64px; height: 2px; background: var(--color-primary); margin: 1.3rem 0; }
+        .hero-sub { color: rgba(255, 255, 255, 0.55); font-size: 0.85rem; max-width: 38ch; line-height: 1.6; }
+        .hero-meta { display: flex; gap: 2rem; flex-wrap: wrap; font-size: 0.6rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255, 255, 255, 0.45); font-family: 'JetBrains Mono', monospace; }
+        .hero-meta b { color: var(--color-primary); display: block; font-size: 0.9rem; margin-bottom: 0.2rem; }
+        .login-form-side { flex: 1; display: flex; align-items: center; justify-content: center; padding: 2rem; }
+        .login-card { width: 100%; max-width: 420px; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-xl); box-shadow: var(--shadow-xl); padding: 2rem; }
+        .field { margin-bottom: 1.2rem; }
+        .field label { display: block; font-size: 0.72rem; font-weight: 600; color: var(--color-foreground-muted); margin-bottom: 0.35rem; }
+        .field input { width: 100%; background: var(--color-surface-elevated); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: 0.75rem 0.9rem 0.75rem 2.3rem; font-size: 0.9rem; color: var(--color-foreground); transition: all var(--duration-fast) var(--easing-standard); }
+        .field input:focus { outline: none; border-color: var(--color-primary); background: var(--color-surface); box-shadow: var(--shadow-focus); }
+        .field .field-wrap { position: relative; }
+        .field .field-icon { position: absolute; left: 0.85rem; top: 50%; transform: translateY(-50%); color: var(--color-foreground-muted); font-size: 0.85rem; }
 
-        /* ===== AI settings modal ===== */
-        .modal-backdrop {
-            position: fixed; inset: 0; z-index: 65;
-            background: rgba(9, 8, 6, 0.62); backdrop-filter: blur(3px);
-            display: flex; align-items: center; justify-content: center; padding: 1.25rem;
-        }
-        .modal-backdrop[hidden] { display: none; }
-        .modal-card {
-            width: 100%; max-width: 480px; max-height: 92vh; overflow-y: auto;
-            background: var(--glass-bg); border: 1.5px solid var(--border-color);
-            border-radius: 2px; box-shadow: var(--hard-shadow-hover);
-            padding: 1.75rem;
-        }
-
-        /* ===== Journey, metrics, misc (re-skinned) ===== */
-        .journey-step::before { background: linear-gradient(180deg, var(--accent), transparent); }
-        @media (max-width: 768px) { .journey-step::before { left: 16px; top: 64px; } }
-        .metric-ring-progress { stroke: url(#metricGradient); }
-        .metric-ring-bg { stroke: var(--border-color); opacity: 0.35; }
-        .typing-indicator span { background-color: var(--accent); }
-        .fade-in { animation: fadeIn 0.5s ease-in-out; }
-        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-        .slide-in-left { animation: slideInLeft 0.55s ease-out; }
-        @keyframes slideInLeft { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
-        .slide-in-right { animation: slideInRight 0.55s ease-out; }
-        @keyframes slideInRight { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
-        .stagger-1 { animation-delay: 0.06s; } .stagger-2 { animation-delay: 0.12s; }
-        .stagger-3 { animation-delay: 0.18s; } .stagger-4 { animation-delay: 0.24s; }
-        .stagger-5 { animation-delay: 0.3s; } .stagger-6 { animation-delay: 0.36s; }
-
-        .skill-tag { border-radius: 2px !important; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.6rem !important; border: 1.5px solid var(--border-color) !important; }
-        .skill-tag.tech { background: rgba(228, 87, 46, 0.12); color: var(--accent) !important; border-color: var(--accent) !important; }
-        .skill-tag.ai { background: rgba(47, 72, 88, 0.15); color: var(--accent-purple) !important; border-color: var(--accent-purple) !important; }
-        .skill-tag.soft { background: rgba(58, 125, 68, 0.15); color: var(--accent-green) !important; border-color: var(--accent-green) !important; }
-        .skill-tag:hover { background: var(--accent) !important; border-color: var(--accent) !important; color: #fff8ee !important; }
-
-        .bloom-create { background: linear-gradient(135deg, var(--accent), var(--accent-pink)); color: #fff8ee; border: 1.5px solid var(--border-color); }
-        .bloom-evaluate { background: linear-gradient(135deg, var(--accent-amber), #d97b29); color: #16130f; border: 1.5px solid var(--border-color); }
-        .bloom-analyze { background: linear-gradient(135deg, var(--accent-purple), var(--accent-blue)); color: #fff8ee; border: 1.5px solid var(--border-color); }
-        .bloom-apply { background: linear-gradient(135deg, var(--accent-green), #1f4d2e); color: #fff8ee; border: 1.5px solid var(--border-color); }
-
-        .timeline-item::before { background: linear-gradient(180deg, var(--accent), transparent); }
-        .timeline-item::after { background: var(--bg-secondary); border-color: var(--accent); color: var(--accent); font-family: 'JetBrains Mono', monospace; }
-
-        .tab-btn { color: var(--text-muted); background: transparent; transition: all 0.15s; border: 1.5px solid transparent; border-radius: 2px !important; }
-        .tab-btn:hover { color: var(--text-primary); background: var(--bg-tertiary); }
-        .tab-btn.active { color: var(--text-primary); background: var(--bg-secondary); border: 1.5px solid var(--border-color); box-shadow: 3px 3px 0 var(--border-color); }
-        [data-theme="dark"] .tab-btn.active { background: var(--bg-tertiary); }
-
-        .theme-toggle { width: 48px; height: 26px; border-radius: 2px !important; background: var(--bg-tertiary) !important; border: 1.5px solid var(--border-color) !important; }
-        .theme-toggle::after { border-radius: 1px !important; background: var(--accent) !important; }
-        .theme-toggle.active::after { transform: translateX(22px); }
-
-        /* Sidebar user block & avatar */
-        .sidebar-avatar { background: var(--bg-tertiary) !important; border-color: var(--accent) !important; }
-
-        /* ===== Focus & a11y ===== */
-        .skip-link { position: absolute; left: -9999px; top: 0; z-index: 100; background: var(--accent); color: #fff8ee; padding: 10px 18px; border-radius: 0 0 2px 0; text-decoration: none; font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; }
-        .skip-link:focus { left: 0; }
-        :focus-visible { outline: 2.5px solid var(--accent); outline-offset: 2px; }
-
-        .hidden { display: none !important; }
+        @media (max-width: 900px) { .login-hero { display: none; } }
 
         @media print {
             .no-print { display: none !important; }
@@ -384,11 +515,6 @@
             .glass-card { box-shadow: none; border: 1px solid #ccc; background: white; }
             .gradient-text { background: none; color: #000; -webkit-text-fill-color: #000; }
             a { color: #000; text-decoration: underline; }
-        }
-
-        @media (max-width: 900px) {
-            .login-hero { display: none; }
-            .login-shell { min-height: 100vh; }
         }
     </style>
 
@@ -458,7 +584,7 @@
                             <input type="password" id="password" required autocomplete="current-password" placeholder="••••••••">
                         </div>
                     </div>
-                    <button type="submit" class="btn-ink" style="width: 100%; justify-content: center;">Enter <i class="fa-solid fa-arrow-right"></i></button>
+                    <button type="submit" class="btn-accent" style="width: 100%; justify-content: center;">Enter <i class="fa-solid fa-arrow-right"></i></button>
                 </form>
                 <p class="brutal-label" style="margin-top: 1.1rem; text-align: center; opacity: 0.75;">Local session — nothing leaves this device</p>
             </div>
@@ -469,180 +595,201 @@
     <div id="mainApp" class="hidden w-full h-full flex flex-col md:flex-row">
         
         <!-- SIDEBAR -->
-        <nav class="no-print w-full md:w-72 glass border-r" style="border-color: var(--border-color);" aria-label="Main navigation">
-            <div class="p-6 border-b" style="border-color: var(--border-color);">
-                <div class="flex items-center gap-3">
-                    <img src="assets/logo-mark.png" alt="Digital Ace logo" width="52" height="48" style="border-radius: 8px; border: 1.5px solid var(--border-color); object-fit: cover; flex-shrink: 0;">
-                    <div>
-                        <div class="brutal-label" style="color: var(--accent);">KIET / MSE-1</div>
-                        <h1 class="font-display" style="font-size: 1.45rem; line-height: 1.02; margin-top: 0.15rem; color: var(--text-primary);">Digital<br><em style="color: var(--accent);">Ace.</em></h1>
-                        <p class="text-[10px] mt-1" style="color: var(--text-muted); font-family: 'JetBrains Mono', monospace; letter-spacing: 0.14em; text-transform: uppercase;">AI Companion — v5</p>
-                    </div>
+        <nav class="no-print w-full md:w-72 px-4 py-4 flex flex-col gap-1 overflow-y-auto" style="background: var(--bg-secondary); border-right: 1px solid var(--border-color);" aria-label="Main navigation">
+            <div class="flex items-center gap-2 px-2 pt-1 pb-3">
+                <img src="assets/logo-mark.png" alt="Digital Ace logo" width="40" height="37" style="border-radius: 10px; object-fit: cover; flex-shrink: 0;">
+                <div>
+                    <p class="font-bold leading-none" style="color: var(--text-primary); font-size: 1.05rem;">Digital Ace</p>
+                    <p class="brutal-label" style="margin-top: 3px;">KIET · MSE-1</p>
                 </div>
-            </div>
-
-            <div class="px-4 py-2 flex-grow flex flex-col gap-1 overflow-y-auto">
-                <button type="button" onclick="switchTab('dashboard')" id="btn-dashboard" aria-label="Dashboard" aria-current="page" class="tab-btn active w-full flex items-center gap-3 px-4 py-3 text-sm font-medium rounded-xl">
-                    <i class="fa-solid fa-house w-5"></i> Dashboard
-                </button>
-                <button type="button" onclick="switchTab('chat')" id="btn-chat" aria-label="AI Mentor" class="tab-btn w-full flex items-center gap-3 px-4 py-3 text-sm font-medium rounded-xl">
-                    <i class="fa-solid fa-robot w-5"></i> AI Mentor
-                </button>
-                <button type="button" onclick="switchTab('resources')" id="btn-resources" aria-label="Resources Vault" class="tab-btn w-full flex items-center gap-3 px-4 py-3 text-sm font-medium rounded-xl">
-                    <i class="fa-solid fa-book-bookmark w-5"></i> Resources
-                </button>
-                <button type="button" onclick="switchTab('journey')" id="btn-journey" aria-label="Project Journey" class="tab-btn w-full flex items-center gap-3 px-4 py-3 text-sm font-medium rounded-xl">
-                    <i class="fa-solid fa-map-location-dot w-5"></i> Journey
-                </button>
-                <button type="button" onclick="switchTab('metrics')" id="btn-metrics" aria-label="Metrics & Impact" class="tab-btn w-full flex items-center gap-3 px-4 py-3 text-sm font-medium rounded-xl">
-                    <i class="fa-solid fa-chart-line w-5"></i> Metrics
-                </button>
-                <button type="button" onclick="switchTab('guide')" id="btn-guide" aria-label="Project Guide" class="tab-btn w-full flex items-center gap-3 px-4 py-3 text-sm font-medium rounded-xl">
-                    <i class="fa-solid fa-book-open w-5"></i> Guide
-                </button>
-                <button type="button" onclick="switchTab('team')" id="btn-team" aria-label="Team" class="tab-btn w-full flex items-center gap-3 px-4 py-3 text-sm font-medium rounded-xl">
-                    <i class="fa-solid fa-users w-5"></i> Team
+                <button type="button" onclick="toggleTheme()" id="themeToggle" aria-label="Toggle theme" class="theme-toggle ml-auto" role="switch" aria-checked="false">
+                    <i class="fa-solid fa-sun sun-icon"></i>
+                    <i class="fa-solid fa-moon moon-icon"></i>
                 </button>
             </div>
 
-            <div class="p-4 mt-auto border-t" style="border-color: var(--border-color);">
-                <div class="flex items-center justify-between mb-4 gap-2">
-                    <div class="flex items-center gap-3 min-w-0">
-                        <div class="w-10 h-10 rounded-full sidebar-avatar flex items-center justify-center border-2 flex-shrink-0" style="border-color: var(--accent);">
-                            <i class="fa-solid fa-user text-slate-500" style="color: var(--text-secondary);"></i>
-                        </div>
-                        <div class="min-w-0">
-                            <p class="text-sm font-semibold truncate" style="color: var(--text-primary);">Student User</p>
-                            <p class="text-xs leading-tight" style="color: var(--text-muted);">Computer Applications</p>
-                        </div>
-                    </div>
-                    <div class="flex items-center gap-2 flex-shrink-0">
-                        <button type="button" onclick="openAiSettings()" id="openAiSettingsBtn" aria-label="Mentor API settings" class="theme-toggle" title="Live mentor — OpenRouter settings" style="display:flex;align-items:center;justify-content:center;width:34px;height:26px;">
-                            <i class="fa-solid fa-key" style="font-size: 0.7rem; color: var(--text-muted); position: static; transform: none;"></i>
-                        </button>
-                        <button type="button" onclick="toggleTheme()" id="themeToggle" aria-label="Toggle theme" class="theme-toggle" role="switch" aria-checked="false">
-                            <i class="fa-solid fa-sun sun-icon"></i>
-                            <i class="fa-solid fa-moon moon-icon"></i>
-                        </button>
-                    </div>
+            <div class="flex items-center gap-3 px-2 py-2.5 rounded-2xl" style="background: var(--bg-tertiary);">
+                <div class="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0" style="background: var(--accent); color: #fff; font-weight: 700; font-size: 0.9rem;">S</div>
+                <div class="min-w-0">
+                    <p class="text-sm font-semibold truncate" style="color: var(--text-primary);">Student User</p>
+                    <p class="text-[11px] truncate" style="color: var(--text-muted);">264…@kiet.ac.in</p>
                 </div>
-                <button type="button" onclick="logout()" class="text-xs font-semibold uppercase tracking-widest flex items-center justify-center gap-2 w-full py-2 border rounded-none transition-all hover:bg-[var(--accent)] hover:text-[#fff8ee]" style="border-color: var(--border-color); color: var(--text-secondary); letter-spacing: 0.14em; border-width: 1.5px; border-radius: 2px !important; border-style: solid;">
-                    <i class="fa-solid fa-right-from-bracket"></i> Logout
-                </button>
+                <i class="fa-solid fa-ellipsis-vertical ml-auto" style="color: var(--text-muted);"></i>
+            </div>
+
+            <p class="side-section">Main</p>
+            <button type="button" onclick="switchTab('dashboard')" id="btn-dashboard" aria-label="Dashboard" aria-current="page" class="tab-btn side-item active"><i class="fa-solid fa-house w-5"></i>Dashboard</button>
+            <button type="button" onclick="switchTab('chat')" id="btn-chat" aria-label="AI Mentor" class="tab-btn side-item"><i class="fa-solid fa-robot w-5"></i>AI Mentor<span class="side-badge">New</span></button>
+            <button type="button" onclick="switchTab('resources')" id="btn-resources" aria-label="Resources Vault" class="tab-btn side-item"><i class="fa-solid fa-book-bookmark w-5"></i>Resources</button>
+            <button type="button" onclick="switchTab('journey')" id="btn-journey" aria-label="Project Journey" class="tab-btn side-item"><i class="fa-solid fa-map-location-dot w-5"></i>Journey</button>
+
+            <p class="side-section">Insights</p>
+            <button type="button" onclick="switchTab('metrics')" id="btn-metrics" aria-label="Metrics & Impact" class="tab-btn side-item"><i class="fa-solid fa-chart-line w-5"></i>Metrics</button>
+            <button type="button" onclick="switchTab('guide')" id="btn-guide" aria-label="Project Guide" class="tab-btn side-item"><i class="fa-solid fa-book-open w-5"></i>Project Guide</button>
+            <button type="button" onclick="switchTab('team')" id="btn-team" aria-label="Team" class="tab-btn side-item"><i class="fa-solid fa-users w-5"></i>Team<span class="side-badge soft">5</span></button>
+
+            <div class="mt-auto px-1 pt-3 flex flex-col gap-1">
+                <div class="rounded-2xl p-3" style="background: linear-gradient(140deg, var(--accent-soft) 0%, transparent 130%); border: 1px solid #ffd9c2;">
+                    <div class="flex items-center gap-2 mb-1">
+                        <i class="fa-solid fa-wand-magic-sparkles" style="color: var(--accent);"></i>
+                        <p class="text-xs font-bold" style="color: var(--text-primary);">Need an AI overview?</p>
+                    </div>
+                    <p class="text-[11px] leading-snug mb-2" style="color: var(--text-secondary);">See your progress, tasks &amp; recommended actions — live from the mentor.</p>
+                    <button type="button" class="btn-soft" style="padding: 0.35rem 0.75rem; font-size: 0.68rem;" onclick="switchTab('chat')">Ask the mentor<i class="fa-solid fa-arrow-right" style="font-size: 0.58rem;"></i></button>
+                </div>
+                <button type="button" onclick="openAiSettings()" id="openAiSettingsBtn" class="side-item" style="font-size: 0.8rem;"><i class="fa-solid fa-gear w-5"></i>Settings</button>
+                <button type="button" onclick="logout()" class="side-item" style="font-size: 0.8rem; color: var(--text-muted);"><i class="fa-solid fa-right-from-bracket w-5"></i>Logout</button>
             </div>
         </nav>
 
         <!-- MAIN CONTENT -->
         <main id="main-content" tabindex="-1" class="flex-grow h-screen overflow-y-auto" style="background: var(--bg-primary);">
             
-            <!-- VIEW: DASHBOARD -->
-            <div id="view-dashboard" class="view-section p-6 md:p-10 fade-in">
-                <header class="mb-10 slide-in-left">
-                    <h2 class="text-3xl font-bold mb-2" style="color: var(--text-primary);">Welcome back, Student 👋</h2>
-                    <p style="color: var(--text-muted);">Your learning overview for today.</p>
-                </header>
-
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
-                    <div class="glass-card p-6 rounded-2xl slide-in-left" style="animation-delay: 100ms;">
-                        <div class="flex justify-between items-start mb-4">
-                            <div>
-                                <p class="text-sm" style="color: var(--text-muted);">Project Progress</p>
-                                <h3 class="text-2xl font-bold mt-1" style="color: var(--text-primary);">78%</h3>
-                            </div>
-                            <div class="w-10 h-10 rounded-full bg-sky-500/15 flex items-center justify-center text-sky-500">
-                                <i class="fa-solid fa-chart-line"></i>
-                            </div>
-                        </div>
-                        <div class="w-full bg-slate-200 rounded-full h-2">
-                            <div class="bg-gradient-to-r from-sky-500 to-cyan-400 h-2 rounded-full" style="width: 78%"></div>
-                        </div>
+            <!-- TOP BAR -->
+            <div class="no-print sticky top-0 z-30 flex items-center justify-between gap-4 px-6 md:px-10 py-3.5" style="background: color-mix(in srgb, var(--bg-primary) 84%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border-color);">
+                <div class="min-w-0">
+                    <h2 id="topbarTitle" class="text-base font-bold leading-tight" style="color: var(--text-primary);">Dashboard</h2>
+                    <p class="text-[11px]" style="color: var(--text-muted);">Welcome back, Student</p>
+                </div>
+                <div class="flex items-center gap-2 flex-shrink-0">
+                    <div class="relative">
+                        <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-xs" style="color: var(--text-muted);"></i>
+                        <input id="cmdkInput" type="text" autocomplete="off" aria-label="Search views and actions" placeholder="Search…" class="h-10 pl-10 pr-14 w-36 sm:w-48 md:w-64 rounded-full text-sm focus:outline-none" style="background: var(--bg-secondary); border: 1px solid var(--border-color); color: var(--text-primary);">
+                        <kbd class="kbd absolute right-3 top-1/2 -translate-y-1/2">⌘K</kbd>
+                        <div id="cmdkMenu" class="cmd-menu hidden" role="listbox" aria-label="Command results"></div>
                     </div>
-                    
-                    <div class="glass-card p-6 rounded-2xl slide-in-left" style="animation-delay: 200ms;">
-                        <div class="flex justify-between items-start mb-4">
-                            <div>
-                                <p class="text-sm" style="color: var(--text-muted);">Resources Mastered</p>
-                                <h3 class="text-2xl font-bold mt-1" style="color: var(--text-primary);">24</h3>
+                    <button type="button" id="msgBtn" class="icon-btn" aria-label="Open AI mentor chat"><i class="fa-regular fa-comment-dots"></i></button>
+                    <div class="relative">
+                        <button type="button" id="bellBtn" class="icon-btn" aria-label="Notifications"><i class="fa-regular fa-bell"></i><span id="bellBadge" class="absolute -top-1.5 -right-1.5 flex items-center justify-center w-5 h-5 rounded-full text-[10px] font-bold" style="background: var(--accent); color: #fff;">2</span></button>
+                        <div id="bellPanel" class="bell-panel hidden" role="status" aria-label="Notifications panel">
+                            <div class="px-4 pt-3 pb-2 flex items-center justify-between" style="border-bottom: 1px solid var(--border-color);">
+                                <p class="text-xs font-bold" style="color: var(--text-primary);">Notifications</p>
+                                <button type="button" id="bellClear" class="text-[10px] font-bold" style="color: var(--accent);">Mark all read</button>
                             </div>
-                            <div class="w-10 h-10 rounded-full bg-purple-500/15 flex items-center justify-center text-purple-500">
-                                <i class="fa-solid fa-book-open"></i>
+                            <div class="bell-item">
+                                <div class="tile tile-amber flex-shrink-0" style="width: 34px; height: 34px; border-radius: 0.65rem;"><i class="fa-solid fa-bolt text-xs"></i></div>
+                                <div><p class="text-xs font-semibold leading-snug" style="color: var(--text-primary);">85% found Digital Ace easy to use</p><p class="text-[10px] mt-0.5" style="color: var(--text-muted);">User testing · Metric 5</p></div>
                             </div>
-                        </div>
-                        <p class="text-xs text-green-500"><i class="fa-solid fa-arrow-trend-up"></i> +3 this week</p>
-                    </div>
-
-                    <div class="glass-card p-6 rounded-2xl slide-in-left" style="animation-delay: 300ms;">
-                        <div class="flex justify-between items-start mb-4">
-                            <div>
-                                <p class="text-sm" style="color: var(--text-muted);">AI Interactions</p>
-                                <h3 class="text-2xl font-bold mt-1" style="color: var(--text-primary);">112</h3>
+                            <div class="bell-item">
+                                <div class="tile tile-orange flex-shrink-0" style="width: 34px; height: 34px; border-radius: 0.65rem;"><i class="fa-solid fa-robot text-xs"></i></div>
+                                <div><p class="text-xs font-semibold leading-snug" style="color: var(--text-primary);">3 free OpenRouter mentor calls ready</p><p class="text-[10px] mt-0.5" style="color: var(--text-muted);">Tap the key icon to use them</p></div>
                             </div>
-                            <div class="w-10 h-10 rounded-full bg-amber-500/15 flex items-center justify-center text-amber-500">
-                                <i class="fa-solid fa-bolt"></i>
+                            <div class="bell-item">
+                                <div class="tile tile-blue flex-shrink-0" style="width: 34px; height: 34px; border-radius: 0.65rem;"><i class="fa-solid fa-book text-xs"></i></div>
+                                <div><p class="text-xs font-semibold leading-snug" style="color: var(--text-primary);">New: Python 3.11 Advanced Features</p><p class="text-[10px] mt-0.5" style="color: var(--text-muted);">Added to the Vault this week</p></div>
                             </div>
                         </div>
-                        <p class="text-xs" style="color: var(--text-muted);">40% reduction in search time</p>
                     </div>
                 </div>
+            </div>
 
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                    <div class="glass-card p-6 rounded-2xl slide-in-right" style="animation-delay: 200ms;">
-                        <h3 class="text-lg font-semibold mb-4 border-b pb-2" style="color: var(--text-primary); border-color: var(--border-color);">Smart Study Plan</h3>
-                        <ul class="space-y-4">
-                            <li class="flex items-center justify-between p-3 rounded-lg" style="background: var(--bg-tertiary); border: 1px solid var(--border-color);">
-                                <div class="flex items-center gap-3">
-                                    <div class="w-2 h-2 rounded-full bg-sky-500"></div>
-                                    <span style="color: var(--text-secondary);">Review Python 3.11 Decorators</span>
-                                </div>
-                                <span class="text-xs py-1 px-2 rounded-md" style="background: rgba(14,165,233,0.15); color: var(--accent-blue);">Pending</span>
+            <!-- VIEW: DASHBOARD -->
+            <div id="view-dashboard" class="view-section p-6 md:p-10 fade-in">
+
+                <!-- Hero banner -->
+                <div class="hero-banner mb-6 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                    <div class="relative z-10 max-w-lg">
+                        <p class="brutal-label" style="color: var(--accent); margin-bottom: 0.4rem;">MSE-1 · Section A</p>
+                        <h2 class="text-2xl md:text-3xl font-extrabold leading-[1.08]" style="color: var(--text-primary);">Find your next<br>course — <span style="color: var(--accent);">finish strong.</span></h2>
+                        <p class="text-sm mt-2" style="color: var(--text-secondary);">Explore the vault, ask the mentor, ship the journey — one focused path from empathise to MVP.</p>
+                        <button type="button" class="btn-accent mt-4" onclick="switchTab('resources')">Open the vault<i class="fa-solid fa-arrow-right" style="font-size: 0.7rem;"></i></button>
+                    </div>
+                    <img src="assets/logo-mark.png" alt="" width="150" height="139" class="hidden md:block flex-shrink-0" style="border-radius: 1.1rem; border: 1px solid rgba(0,0,0,0.08); box-shadow: 0 18px 40px rgba(255,107,44,0.30); position: relative; z-index: 1;">
+                </div>
+
+                <!-- Featured in the vault -->
+                <div class="flex items-center justify-between mb-3">
+                    <h3 class="text-base font-bold" style="color: var(--text-primary);">Featured in the vault</h3>
+                    <button type="button" class="text-xs font-bold flex items-center gap-1.5" style="color: var(--accent);" onclick="switchTab('resources')">View all<i class="fa-solid fa-arrow-right" style="font-size: 0.6rem;"></i></button>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
+                    <a class="course-card" href="https://platform.openai.com/docs/guides/prompt-engineering" target="_blank" rel="noopener noreferrer">
+                        <div class="tile tile-orange" style="width: 3.5rem; height: 3.5rem; flex-shrink: 0; border-radius: 0.9rem;"><i class="fa-solid fa-terminal"></i></div>
+                        <div class="min-w-0">
+                            <p class="text-[10px] font-bold uppercase tracking-wider" style="color: var(--text-muted);">Documentation</p>
+                            <p class="text-sm font-bold leading-snug" style="color: var(--text-primary);">Prompt Engineering Mastery</p>
+                            <p class="text-[11px]" style="color: var(--text-muted);">Zero-shot · few-shot</p>
+                        </div>
+                    </a>
+                    <a class="course-card" href="https://tensorflow.org/tutorials" target="_blank" rel="noopener noreferrer">
+                        <div class="tile tile-blue" style="width: 3.5rem; height: 3.5rem; flex-shrink: 0; border-radius: 0.9rem;"><i class="fa-solid fa-network-wired"></i></div>
+                        <div class="min-w-0">
+                            <p class="text-[10px] font-bold uppercase tracking-wider" style="color: var(--text-muted);">Video series</p>
+                            <p class="text-sm font-bold leading-snug" style="color: var(--text-primary);">TensorFlow Crash Course</p>
+                            <p class="text-[11px]" style="color: var(--text-muted);">Neural nets from scratch</p>
+                        </div>
+                    </a>
+                    <a class="course-card" href="https://docs.python.org/3/whatsnew/3.11.html" target="_blank" rel="noopener noreferrer">
+                        <div class="tile tile-amber" style="width: 3.5rem; height: 3.5rem; flex-shrink: 0; border-radius: 0.9rem;"><i class="fa-solid fa-code"></i></div>
+                        <div class="min-w-0">
+                            <p class="text-[10px] font-bold uppercase tracking-wider" style="color: var(--text-muted);">Tutorial</p>
+                            <p class="text-sm font-bold leading-snug" style="color: var(--text-primary);">Python 3.11 Advanced</p>
+                            <p class="text-[11px]" style="color: var(--text-muted);">Async · pattern matching</p>
+                        </div>
+                    </a>
+                    <a class="course-card" href="https://en.wikipedia.org/wiki/AI_safety" target="_blank" rel="noopener noreferrer">
+                        <div class="tile tile-green" style="width: 3.5rem; height: 3.5rem; flex-shrink: 0; border-radius: 0.9rem;"><i class="fa-solid fa-shield-halved"></i></div>
+                        <div class="min-w-0">
+                            <p class="text-[10px] font-bold uppercase tracking-wider" style="color: var(--text-muted);">Guide</p>
+                            <p class="text-sm font-bold leading-snug" style="color: var(--text-primary);">AI Safety &amp; Bias Auditing</p>
+                            <p class="text-[11px]" style="color: var(--text-muted);">Ethics &amp; red-teaming</p>
+                        </div>
+                    </a>
+                    <a class="course-card" href="https://www.promptingguide.ai/" target="_blank" rel="noopener noreferrer">
+                        <div class="tile tile-purple" style="width: 3.5rem; height: 3.5rem; flex-shrink: 0; border-radius: 0.9rem;"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                        <div class="min-w-0">
+                            <p class="text-[10px] font-bold uppercase tracking-wider" style="color: var(--text-muted);">Methodology</p>
+                            <p class="text-sm font-bold leading-snug" style="color: var(--text-primary);">The Art of Vibe Coding</p>
+                            <p class="text-[11px]" style="color: var(--text-muted);">AI-assisted development</p>
+                        </div>
+                    </a>
+                    <a class="course-card" href="https://www.mongodb.com/mern-stack" target="_blank" rel="noopener noreferrer">
+                        <div class="tile tile-cyan" style="width: 3.5rem; height: 3.5rem; flex-shrink: 0; border-radius: 0.9rem;"><i class="fa-solid fa-layer-group"></i></div>
+                        <div class="min-w-0">
+                            <p class="text-[10px] font-bold uppercase tracking-wider" style="color: var(--text-muted);">Stack</p>
+                            <p class="text-sm font-bold leading-snug" style="color: var(--text-primary);">MERN Stack Basics</p>
+                            <p class="text-[11px]" style="color: var(--text-muted);">React · Node · MongoDB</p>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Stats strip -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+                    <div class="glass-card p-4"><p class="text-[11px] mb-1" style="color: var(--text-muted);">Project progress</p><p class="text-2xl font-extrabold" style="color: var(--text-primary);">78%</p><div class="w-full h-1.5 rounded-full mt-2" style="background: var(--bg-tertiary);"><div class="h-1.5 rounded-full" style="width: 78%; background: var(--accent);"></div></div></div>
+                    <div class="glass-card p-4"><p class="text-[11px] mb-1" style="color: var(--text-muted);">Resources mastered</p><p class="text-2xl font-extrabold" style="color: var(--text-primary);">24</p><p class="text-[10px] font-semibold" style="color: var(--accent-green);">+3 this week</p></div>
+                    <div class="glass-card p-4"><p class="text-[11px] mb-1" style="color: var(--text-muted);">Mentor interactions</p><p class="text-2xl font-extrabold" style="color: var(--text-primary);">112</p><p class="text-[10px]" style="color: var(--text-muted);">40% less search time</p></div>
+                    <div class="glass-card p-4"><p class="text-[11px] mb-1" style="color: var(--text-muted);">User rating</p><p class="text-2xl font-extrabold" style="color: var(--text-primary);">4.5<span class="text-sm" style="color: var(--text-muted);">/5</span></p><p class="text-[10px]" style="color: var(--text-muted);">User testing · Metric 5</p></div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Study plan -->
+                    <div class="glass-card p-6">
+                        <h3 class="text-base font-bold mb-4" style="color: var(--text-primary);">Smart Study Plan</h3>
+                        <ul class="space-y-3">
+                            <li class="flex items-center justify-between gap-3 p-3 rounded-xl" style="background: var(--bg-tertiary);">
+                                <div class="flex items-center gap-3 min-w-0"><span class="w-2 h-2 rounded-full flex-shrink-0" style="background: var(--accent);"></span><span class="text-sm truncate" style="color: var(--text-secondary);">Review Python 3.11 Decorators</span></div>
+                                <span class="text-[10px] font-bold px-2 py-1 rounded-full flex-shrink-0" style="background: var(--accent-soft); color: var(--accent);">PENDING</span>
                             </li>
-                            <li class="flex items-center justify-between p-3 rounded-lg" style="background: var(--bg-tertiary); border: 1px solid var(--border-color);">
-                                <div class="flex items-center gap-3">
-                                    <div class="w-2 h-2 rounded-full bg-purple-500"></div>
-                                    <span style="color: var(--text-secondary);">Complete AI Bias & Safety Module</span>
-                                </div>
-                                <span class="text-xs py-1 px-2 rounded-md" style="background: rgba(168,85,247,0.15); color: var(--accent-purple);">In Progress</span>
+                            <li class="flex items-center justify-between gap-3 p-3 rounded-xl" style="background: var(--bg-tertiary);">
+                                <div class="flex items-center gap-3 min-w-0"><span class="w-2 h-2 rounded-full flex-shrink-0" style="background: var(--accent-purple);"></span><span class="text-sm truncate" style="color: var(--text-secondary);">Complete AI Safety &amp; Bias Module</span></div>
+                                <span class="text-[10px] font-bold px-2 py-1 rounded-full flex-shrink-0" style="background: #f3eaff; color: var(--accent-purple);">IN PROGRESS</span>
                             </li>
-                            <li class="flex items-center justify-between p-3 rounded-lg opacity-60" style="background: var(--bg-tertiary); border: 1px solid var(--border-color);">
-                                <div class="flex items-center gap-3">
-                                    <div class="w-2 h-2 rounded-full bg-green-500"></div>
-                                    <span class="line-through" style="color: var(--text-secondary);">Vibe Coding Basics</span>
-                                </div>
-                                <span class="text-xs py-1 px-2 rounded-md" style="background: rgba(16,185,129,0.15); color: var(--accent-green);">Done</span>
+                            <li class="flex items-center justify-between gap-3 p-3 rounded-xl opacity-70" style="background: var(--bg-tertiary);">
+                                <div class="flex items-center gap-3 min-w-0"><span class="w-2 h-2 rounded-full flex-shrink-0" style="background: var(--accent-green);"></span><span class="text-sm truncate line-through" style="color: var(--text-secondary);">Vibe Coding Basics</span></div>
+                                <span class="text-[10px] font-bold px-2 py-1 rounded-full flex-shrink-0" style="background: #e9fbf0; color: var(--accent-green);">DONE</span>
                             </li>
                         </ul>
                     </div>
 
-                    <div class="glass-card p-6 rounded-2xl slide-in-right gradient-border" style="animation-delay: 300ms; background: linear-gradient(135deg, var(--bg-secondary) 0%, rgba(14,165,233,0.05) 100%);">
-                        <div class="flex items-center gap-3 mb-4">
-                            <i class="fa-solid fa-wand-magic-sparkles text-sky-500"></i>
-                            <h3 class="text-lg font-semibold" style="color: var(--text-primary);">AI Suggestion</h3>
+                    <!-- AI suggestion -->
+                    <div class="glass-card p-6 flex flex-col">
+                        <div class="flex items-center gap-2 mb-3">
+                            <i class="fa-solid fa-wand-magic-sparkles" style="color: var(--accent);"></i>
+                            <h3 class="text-base font-bold" style="color: var(--text-primary);">AI Suggestion</h3>
                         </div>
-                        <p class="text-sm leading-relaxed mb-6" style="color: var(--text-secondary);">
-                            Scripted demo pick, not personalized: <strong style="color: var(--text-primary);">"Cloud Deployment with Vercel & Node.js"</strong> in Resources.
-                        </p>
-                        <button type="button" onclick="switchTab('resources')" class="px-5 py-2 bg-sky-600 hover:bg-sky-500 text-white text-sm font-medium rounded-lg transition-colors shadow-lg shadow-sky-500/20">
-                            View Recommendation
-                        </button>
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-10">
-                    <div class="glass-card p-4 rounded-xl text-center slide-in-left" style="animation-delay: 400ms;">
-                        <h4 class="text-2xl font-bold gradient-text">85%</h4>
-                        <p class="text-xs" style="color: var(--text-muted);">Found it easy to use</p>
-                    </div>
-                    <div class="glass-card p-4 rounded-xl text-center slide-in-left" style="animation-delay: 500ms;">
-                        <h4 class="text-2xl font-bold gradient-text">78%</h4>
-                        <p class="text-xs" style="color: var(--text-muted);">Tasks completed</p>
-                    </div>
-                    <div class="glass-card p-4 rounded-xl text-center slide-in-left" style="animation-delay: 600ms;">
-                        <h4 class="text-2xl font-bold gradient-text">40%</h4>
-                        <p class="text-xs" style="color: var(--text-muted);">Search time reduced</p>
-                    </div>
-                    <div class="glass-card p-4 rounded-xl text-center slide-in-left" style="animation-delay: 700ms;">
-                        <h4 class="text-2xl font-bold gradient-text">4.5/5</h4>
-                        <p class="text-xs" style="color: var(--text-muted);">Overall rating</p>
+                        <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">Scripted demo pick, not personalized: deploy <strong style="color: var(--text-primary);">"Cloud Deployment with Vercel &amp; Node.js"</strong> — the exact skill your next milestone needs.</p>
+                        <button type="button" class="btn-accent mt-4 self-start" onclick="switchTab('resources')">View recommendation<i class="fa-solid fa-arrow-right" style="font-size: 0.7rem;"></i></button>
                     </div>
                 </div>
             </div>
@@ -1468,9 +1615,9 @@
                 <span class="font-mono-x" style="color: var(--accent);"><span id="openrouterCalls">0</span> / 3</span>
             </div>
             <div class="flex gap-2 flex-wrap">
-                <button type="button" id="saveOpenrouterKey" class="btn-ink" style="padding: 0.55rem 1.1rem; font-size: 0.65rem;">Save</button>
-                <button type="button" id="clearOpenrouterKey" class="btn-ink" style="padding: 0.55rem 1.1rem; font-size: 0.65rem; background: transparent; color: var(--text-primary); border-color: var(--border-color);">Clear &amp; Reset</button>
-                <button type="button" id="closeAiSettings" class="btn-ink" style="padding: 0.55rem 1.1rem; font-size: 0.65rem; background: transparent; color: var(--text-muted); border-color: transparent; box-shadow: none;">Close</button>
+                <button type="button" id="saveOpenrouterKey" class="btn-accent" style="padding: 0.55rem 1.1rem; font-size: 0.65rem;">Save</button>
+                <button type="button" id="clearOpenrouterKey" class="btn-accent" style="padding: 0.55rem 1.1rem; font-size: 0.65rem; background: transparent; color: var(--text-primary); border-color: var(--border-color);">Clear &amp; Reset</button>
+                <button type="button" id="closeAiSettings" class="btn-accent" style="padding: 0.55rem 1.1rem; font-size: 0.65rem; background: transparent; color: var(--text-muted); border-color: transparent; box-shadow: none;">Close</button>
             </div>
             <p class="brutal-label" style="margin-top: 1rem; opacity: 0.7; line-height: 1.8;">Get a key at openrouter.ai/keys — free models work. The 3-call quota protects your credits; scripted fallback stays one click away.</p>
         </div>
@@ -1579,6 +1726,10 @@
             tabButtons().forEach(btn => { btn.classList.remove('active'); btn.removeAttribute('aria-current'); });
             const activeBtn = $(`btn-${tabId}`);
             if (activeBtn) { activeBtn.classList.add('active'); activeBtn.setAttribute('aria-current', 'page'); }
+
+            const topbarTitle = document.getElementById('topbarTitle');
+            const tabTitles = { dashboard: 'Dashboard', chat: 'AI Mentor', resources: 'Resources Vault', journey: 'Project Journey', metrics: 'Metrics & Impact', guide: 'Project Guide', team: 'Team' };
+            if (topbarTitle && tabTitles[tabId]) topbarTitle.textContent = tabTitles[tabId];
 
             if (tabId === 'metrics') setTimeout(animateMetricRings, 100);
         }
@@ -1833,6 +1984,60 @@
                 return null;
             }
         }
+
+        // --- CMD-K palette ---
+        const cmdActions = [
+            { label: 'Go to Dashboard', icon: 'fa-house', run: () => switchTab('dashboard') },
+            { label: 'Go to AI Mentor', icon: 'fa-robot', run: () => switchTab('chat') },
+            { label: 'Go to Resources', icon: 'fa-book-bookmark', run: () => switchTab('resources') },
+            { label: 'Go to Project Journey', icon: 'fa-map-location-dot', run: () => switchTab('journey') },
+            { label: 'Go to Metrics & Impact', icon: 'fa-chart-line', run: () => switchTab('metrics') },
+            { label: 'Go to Project Guide', icon: 'fa-book-open', run: () => switchTab('guide') },
+            { label: 'Go to Team', icon: 'fa-users', run: () => switchTab('team') },
+            { label: 'Open mentor settings', icon: 'fa-key', run: () => openAiSettings() },
+            { label: 'Toggle dark mode', icon: 'fa-moon', run: () => toggleTheme() },
+            { label: 'Log out', icon: 'fa-right-from-bracket', run: () => logout() },
+        ];
+        const cmdkInput = document.getElementById('cmdkInput');
+        const cmdkMenu = document.getElementById('cmdkMenu');
+        function renderCmdk(filter) {
+            const q = String(filter || '').toLowerCase().trim();
+            const hits = cmdActions.filter(a => !q || a.label.toLowerCase().includes(q));
+            cmdkMenu.innerHTML = hits.length
+                ? hits.map(a => `<button type="button" role="listbox" class="cmd-item" data-i="${cmdActions.indexOf(a)}"><i class="fa-solid ${a.icon} w-4"></i>${a.label}<kbd class="kbd">↵</kbd></button>`).join('')
+                : '<p class="px-4 py-3 text-xs" style="color: var(--text-muted);">No matches</p>';
+            cmdkMenu.classList.remove('hidden');
+        }
+        cmdkInput.addEventListener('input', e => renderCmdk(e.target.value));
+        cmdkInput.addEventListener('focus', () => renderCmdk(cmdkInput.value));
+        cmdkInput.addEventListener('keydown', e => {
+            if (e.key === 'Escape') { cmdkMenu.classList.add('hidden'); cmdkInput.blur(); return; }
+            if (e.key === 'Enter') {
+                const first = cmdkMenu.querySelector('.cmd-item');
+                if (first) { cmdActions[+first.dataset.i].run(); cmdkMenu.classList.add('hidden'); cmdkInput.blur(); }
+            }
+        });
+        cmdkMenu.addEventListener('click', e => {
+            const b = e.target.closest('.cmd-item');
+            if (b) { cmdActions[+b.dataset.i].run(); cmdkMenu.classList.add('hidden'); cmdkInput.blur(); }
+        });
+        document.addEventListener('click', e => { if (!e.target.closest('#cmdkInput') && !e.target.closest('#cmdkMenu')) cmdkMenu.classList.add('hidden'); });
+        document.addEventListener('keydown', e => {
+            if ((e.metaKey || e.ctrlKey) && String(e.key).toLowerCase() === 'k') { e.preventDefault(); cmdkInput.focus(); }
+        });
+
+        // --- Notifications bell ---
+        const bellBtn = document.getElementById('bellBtn');
+        const bellPanel = document.getElementById('bellPanel');
+        const bellBadge = document.getElementById('bellBadge');
+        bellBtn.addEventListener('click', () => {
+            bellPanel.classList.toggle('hidden');
+            if (!bellPanel.classList.contains('hidden')) bellBadge.style.visibility = 'hidden';
+        });
+        document.getElementById('bellClear').addEventListener('click', () => { bellBadge.style.visibility = 'hidden'; });
+        document.getElementById('msgBtn').addEventListener('click', () => switchTab('chat'));
+        document.addEventListener('click', e => { if (!e.target.closest('#bellPanel') && !e.target.closest('#bellBtn')) bellPanel.classList.add('hidden'); });
+
 
         // --- AI SETTINGS MODAL ---
         function openAiSettings() {
