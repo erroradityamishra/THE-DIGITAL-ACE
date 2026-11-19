@@ -8,6 +8,7 @@
     <!-- Self-hosted assets: no CDN runtime dependency, no external requests. Rebuild Tailwind with: npx tailwindcss@3 -i tailwind.input.css -o assets/tailwind.css --minify --content ./index.html -->
     <link rel="stylesheet" href="assets/tailwind.css">
     <link rel="stylesheet" href="assets/vendor/fontawesome/css/all.min.css">
+    <link rel="icon" type="image/png" href="assets/logo-mark.png">
     <style>
         /* ===== DIGITAL ACE — editorial engineering design system ===== */
         @font-face {
@@ -257,20 +258,18 @@
             cursor: pointer;
         }
         #introOverlay .intro-stack { text-align: center; color: #faf7ef; }
-        #introOverlay .intro-eyebrow {
+        .intro-eyebrow {
             font-family: 'JetBrains Mono', monospace; font-size: 0.6rem;
             letter-spacing: 0.3em; text-transform: uppercase; color: rgba(250, 247, 239, 0.5);
-            margin-bottom: 1.2rem; opacity: 0; animation: introFade 0.5s ease-out 0.1s forwards;
+            margin-top: 1.2rem; opacity: 0; animation: introFade 0.5s ease-out 0.15s forwards;
         }
-        #introOverlay .intro-word {
-            font-family: 'Fraunces', serif; font-weight: 780;
-            font-size: clamp(3rem, 9vw, 6rem); line-height: 1; letter-spacing: -0.03em;
-            display: block;
+        .intro-logo {
+            width: clamp(160px, 24vw, 220px); height: auto;
+            border-radius: 22px;
+            border: 1.5px solid rgba(250, 247, 239, 0.16);
+            box-shadow: 0 0 90px rgba(228, 87, 46, 0.45), 0 30px 60px rgba(0, 0, 0, 0.5);
+            animation: introLogoIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
         }
-        #introOverlay .intro-word .line { display: block; overflow: hidden; }
-        #introOverlay .intro-word .line span { display: block; transform: translateY(110%); animation: lineUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-        #introOverlay .intro-word .line:nth-child(1) span { animation-delay: 0.25s; }
-        #introOverlay .intro-word .line:nth-child(2) span { animation-delay: 0.4s; color: var(--accent); font-style: italic; padding-right: 0.08em; }
         #introOverlay .intro-rule {
             width: 0; height: 2px; background: var(--accent); margin: 1.4rem auto;
             animation: ruleGrow 0.6s ease-out 0.75s forwards;
@@ -284,7 +283,7 @@
             animation: introWipe 0.55s cubic-bezier(0.76, 0, 0.24, 1) forwards;
             pointer-events: none;
         }
-        @keyframes lineUp { to { transform: translateY(0); } }
+        @keyframes introLogoIn { from { opacity: 0; transform: scale(0.82) translateY(16px); } to { opacity: 1; transform: scale(1); } }
         @keyframes ruleGrow { to { width: 96px; } }
         @keyframes introFade { to { opacity: 1; } }
         @keyframes introWipe { from { clip-path: inset(0 0 0 0); } to { clip-path: inset(0 0 100% 0); visibility: hidden; } }
@@ -377,8 +376,8 @@
     <!-- INTRO OVERLAY -->
     <div id="introOverlay" role="presentation" aria-hidden="true">
         <div class="intro-stack">
+            <img src="assets/logo-full.png" alt="Digital Ace — AI-Powered Roadmaps" width="200" height="200" class="intro-logo" style="object-fit: cover;">
             <div class="intro-eyebrow">KIET × MSE-1 — Project-Based Learning</div>
-            <div class="intro-word"><span class="line"><span>Digital</span></span><span class="line"><span>Ace.</span></span></div>
             <div class="intro-rule"></div>
             <div class="intro-meta">Ghaziabad, IN — 28.67°N · 77.44°E</div>
         </div>
@@ -389,6 +388,7 @@
         <aside class="login-hero" aria-hidden="true">
             <div class="corner tl"></div>
             <div class="corner br"></div>
+            <img src="assets/logo-mark.png" alt="" width="96" height="89" style="border-radius: 12px; border: 1.5px solid rgba(250,247,239,0.22); box-shadow: 0 0 80px rgba(228,87,46,0.4); display: block; object-fit: cover;">
             <div class="hero-eyebrow">KIET University × MSE-1 — Section A</div>
             <div>
                 <h1 class="hero-display">Learn<br>like an<br><em>engineer.</em></h1>
@@ -435,9 +435,14 @@
         <!-- SIDEBAR -->
         <nav class="no-print w-full md:w-72 glass border-r" style="border-color: var(--border-color);" aria-label="Main navigation">
             <div class="p-6 border-b" style="border-color: var(--border-color);">
-                <div class="brutal-label" style="color: var(--accent);">KIET / MSE-1</div>
-                <h1 class="font-display" style="font-size: 1.75rem; line-height: 1.02; margin-top: 0.35rem; color: var(--text-primary);">Digital<br><em style="color: var(--accent);">Ace.</em></h1>
-                <p class="text-[10px] mt-2" style="color: var(--text-muted); font-family: 'JetBrains Mono', monospace; letter-spacing: 0.14em; text-transform: uppercase;">AI Companion — v5</p>
+                <div class="flex items-center gap-3">
+                    <img src="assets/logo-mark.png" alt="Digital Ace logo" width="52" height="48" style="border-radius: 8px; border: 1.5px solid var(--border-color); object-fit: cover; flex-shrink: 0;">
+                    <div>
+                        <div class="brutal-label" style="color: var(--accent);">KIET / MSE-1</div>
+                        <h1 class="font-display" style="font-size: 1.45rem; line-height: 1.02; margin-top: 0.15rem; color: var(--text-primary);">Digital<br><em style="color: var(--accent);">Ace.</em></h1>
+                        <p class="text-[10px] mt-1" style="color: var(--text-muted); font-family: 'JetBrains Mono', monospace; letter-spacing: 0.14em; text-transform: uppercase;">AI Companion — v5</p>
+                    </div>
+                </div>
             </div>
 
             <div class="px-4 py-2 flex-grow flex flex-col gap-1 overflow-y-auto">
@@ -609,15 +614,18 @@
             <!-- VIEW: AI CHAT MENTOR -->
             <div id="view-chat" class="view-section hidden h-full flex flex-col fade-in relative">
                 <div class="p-6 border-b glass z-10" style="border-color: var(--border-color);">
-                    <h2 class="text-2xl font-bold" style="color: var(--text-primary);">Digital Ace Mentor</h2>
-                    <p id="mentorMode" class="text-sm" style="color: var(--accent); font-family: 'JetBrains Mono', monospace; font-size: 0.66rem; letter-spacing: 0.1em; text-transform: uppercase;">Scripted mentor — tap the key icon for live AI</p>
+                    <div class="flex items-center gap-3">
+                        <img src="assets/logo-mark.png" alt="" width="40" height="37" style="border-radius: 6px; border: 1.5px solid var(--border-color); object-fit: cover;">
+                        <div>
+                            <h2 class="text-2xl font-bold" style="color: var(--text-primary);">Digital Ace Mentor</h2>
+                            <p id="mentorMode" class="text-sm" style="color: var(--accent); font-family: 'JetBrains Mono', monospace; font-size: 0.66rem; letter-spacing: 0.1em; text-transform: uppercase;">Scripted mentor — tap the key icon for live AI</p>
+                        </div>
+                    </div>
                 </div>
                 
                 <div id="chat-container" class="flex-grow p-6 overflow-y-auto space-y-6 scroll-smooth pb-32">
                     <div class="flex gap-4">
-                        <div class="w-8 h-8 rounded-full bg-gradient-to-br from-sky-500 to-cyan-400 flex items-center justify-center flex-shrink-0 mt-1">
-                            <i class="fa-solid fa-robot text-xs text-white"></i>
-                        </div>
+                        <img src="assets/logo-mark.png" alt="Digital Ace" width="32" height="30" style="border-radius: 8px; border: 1.5px solid var(--border-color); object-fit: cover; flex-shrink: 0; margin-top: 0.25rem;">
                         <div class="glass-card border rounded-2xl rounded-tl-none p-4 max-w-[80%] text-sm shadow-md" style="border-color: var(--border-color); color: var(--text-secondary);">
                             Hello! I'm your Digital Ace learning companion. I can help with Python programming, AI implementation, prompt engineering, project workflows, or tell you about our 7-step journey from empathise to MVP. What do you need?
                         </div>
@@ -1630,13 +1638,22 @@
         });
 
         function makeAvatar(sender) {
+            if (sender !== 'user') {
+                // bot = the actual logo mark
+                const avatar = document.createElement('img');
+                avatar.src = 'assets/logo-mark.png';
+                avatar.alt = 'Digital Ace';
+                avatar.width = 32; avatar.height = 30;
+                avatar.className = 'rounded-lg object-cover flex-shrink-0 mt-1';
+                avatar.style.border = '1.5px solid var(--border-color)';
+                return avatar;
+            }
             const avatar = document.createElement('div');
-            avatar.className = sender === 'user'
-                ? 'w-8 h-8 rounded-full bg-slate-200 flex items-center justify-center flex-shrink-0 mt-1 border border-slate-300'
-                : 'w-8 h-8 rounded-full bg-gradient-to-br from-sky-500 to-cyan-400 flex items-center justify-center flex-shrink-0 mt-1';
+            avatar.className = 'w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 mt-1';
+            avatar.style.cssText = 'background: var(--bg-tertiary); border: 1.5px solid var(--border-color);';
             const icon = document.createElement('i');
-            icon.className = 'fa-solid text-xs ' + (sender === 'user' ? 'fa-user' : 'fa-robot') + (sender === 'user' ? '' : ' text-white');
-            if (sender === 'user') icon.style.color = 'var(--text-muted)';
+            icon.className = 'fa-solid fa-user text-xs';
+            icon.style.color = 'var(--text-muted)';
             avatar.appendChild(icon);
             return avatar;
         }

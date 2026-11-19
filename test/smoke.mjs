@@ -52,9 +52,10 @@ window.addEventListener('load', () => {
 
     setTimeout(() => {
       step('chat XSS escaped', () => {
-        const h = document.getElementById('chat-container').innerHTML;
-        log('XSS payload escaped', !h.includes('<img'));
-        log('bot replied to python keyword', h.includes('Python 3.11'));
+        const payload = document.querySelector('#chat-container img[src="x"], #chat-container [onerror]');
+        const text = document.getElementById('chat-container').textContent;
+        log('XSS payload escaped', !payload && text.includes('<img'));
+        log('bot replied to python keyword', document.getElementById('chat-container').innerHTML.includes('Python 3.11'));
       });
 
       step('theme toggle', () => {

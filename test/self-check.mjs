@@ -35,7 +35,7 @@ test('no external CDN runtime dependencies remain', () => {
 });
 
 test('local assets exist and are referenced', () => {
-  for (const asset of ['assets/tailwind.css', 'assets/vendor/fontawesome/css/all.min.css', 'assets/fonts/InterVariable.woff2', 'assets/fonts/fraunces-latin-wght-normal.woff2', 'assets/fonts/jetbrains-mono-latin-wght-normal.woff2']) {
+  for (const asset of ['assets/tailwind.css', 'assets/vendor/fontawesome/css/all.min.css', 'assets/fonts/InterVariable.woff2', 'assets/fonts/fraunces-latin-wght-normal.woff2', 'assets/fonts/jetbrains-mono-latin-wght-normal.woff2', 'assets/logo-mark.png', 'assets/logo-full.png']) {
     assert.ok(html.includes(asset), `index.html does not reference ${asset}`);
     readFileSync(join(root, asset)); // throws if missing
   }
