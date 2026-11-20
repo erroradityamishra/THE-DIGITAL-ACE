@@ -1,9 +1,10 @@
 // ponytail smoke test: drives index.html in headless Chrome, asserts the whole flow.
 // No dependencies — uses the chrome binary already on this machine.
 // Run: node test/smoke.mjs
-import { readFileSync, writeFileSync, rmSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, rmSync, existsSync, mkdtempSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { join, dirname } from 'node:path';
+import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -28,6 +29,14 @@ window.addEventListener('load', () => {
   const log = (name, ok) => out.push((ok ? 'PASS' : 'FAIL') + ' ' + name);
   const step = (name, fn) => { try { fn(); } catch (e) { log(name + ' — error: ' + (e.message || e), false); } };
 
+  step('start now opens login', () => {
+    const btn = document.getElementById('startNowBtn');
+    log('start now button present', !!btn);
+    btn.click();
+    log('start now shows loginScreen', !document.getElementById('loginScreen').classList.contains('hidden'));
+    log('start now keeps mainApp hidden', document.getElementById('mainApp').classList.contains('hidden'));
+  });
+
   step('login form submits', () => {
     document.getElementById('email').value = 'demo@kiet.ac.in';
     document.getElementById('password').value = 'whatever';
@@ -35,6 +44,7 @@ window.addEventListener('load', () => {
   });
 
   setTimeout(() => {
+    step('intro overlay removed', () => log('intro overlay removed', !document.getElementById('introOverlay')));
     step('login hides loginScreen', () => log('login hides loginScreen', document.getElementById('loginScreen').classList.contains('hidden')));
     step('login shows mainApp', () => log('login shows mainApp', !document.getElementById('mainApp').classList.contains('hidden')));
 
@@ -85,6 +95,7 @@ window.addEventListener('load', () => {
             log('metric ring animated (offset set)', !isNaN(offset) && offset < 283);
           });
           step('metric5 displays 4.5', () => log('metric5 reads 4.5 not 9.0', document.getElementById('metric5-value').textContent.trim() === '4.5'));
+          step('active tab tracks view', () => log('metrics nav active', document.getElementById('btn-metrics').classList.contains('active')));
 
           step('team grid renders', () => log('team grid has 5 cards', document.querySelectorAll('#teamGrid > div').length === 5));
 
@@ -103,14 +114,17 @@ const html = readFileSync(join(root, 'index.html'), 'utf8');
 const tmp = join(root, `.smoke-tmp-${process.pid}.html`);
 writeFileSync(tmp, html.replace('</body>', harness + '\n</body>'));
 
+const profile = mkdtempSync(join(tmpdir(), 'da-smoke-')); // fresh localStorage every run
 let dump;
 try {
   dump = execFileSync(chrome, [
     '--headless=new', '--disable-gpu', '--no-first-run', '--no-default-browser-check',
+    '--user-data-dir=' + profile,
     '--virtual-time-budget=8000', '--dump-dom', 'file:///' + tmp.replaceAll('\\', '/'),
   ], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
 } finally {
   rmSync(tmp, { force: true });
+  rmSync(profile, { recursive: true, force: true });
 }
 
 const match = dump.match(/<pre[^>]*id="smoke-results"[^>]*>([\s\S]*?)<\/pre>/);

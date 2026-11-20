@@ -17,18 +17,22 @@ if (!chrome) { console.error('Chrome not found'); process.exit(1); }
 
 const html = readFileSync(join(root, 'index.html'), 'utf8');
 
-// login harness: auto-fill + submit, then jump to a tab via a window.__tabTo set by the harness
+// login harness: dismiss intro, optionally submit login, then jump to a tab
 const loginHarness = (tab) => `
 <script>
 window.addEventListener('load', () => {
+  document.getElementById('startNowBtn').click();
+  ${tab === null ? '' : `
   document.getElementById('email').value = 'demo@kiet.ac.in';
   document.getElementById('password').value = 'whatever';
   document.getElementById('loginForm').dispatchEvent(new Event('submit', { cancelable: true }));
   setTimeout(() => { if ('${tab}' !== 'dashboard') switchTab('${tab}'); }, 700);
+  setTimeout(() => document.getElementById('loginScreen').classList.add('hidden'), 700);`}
 });
 </scr` + `ipt>`;
 
 const shots = [
+  { name: 'intro', tab: 'raw' },
   { name: 'login', tab: null },
   { name: 'dashboard', tab: 'dashboard' },
   { name: 'journey', tab: 'journey' },
@@ -38,11 +42,12 @@ const shots = [
 
 for (const shot of shots) {
   // unique filename per capture: Chrome caches file:// URLs by path and serves stale shots otherwise
-  const tmp = join(root, `.shot-${shot.name}.html`);
-  const src = shot.tab === null ? html : html.replace('</body>', loginHarness(shot.tab) + '\n</body>');
+  const tmp = join(root, `.shot-${shot.name}-${process.pid}.html`);
+  const src = shot.tab === 'raw' ? html : html.replace('</body>', loginHarness(shot.tab) + '\n</body>');
   writeFileSync(tmp, src);
   execFileSync(chrome, [
-    '--headless=new', '--disable-gpu', '--no-first-run', '--no-default-browser-check',
+    '--headless=new', '--disable-gpu', '--no-first-run', '--no-default-browser-check', '--incognito',
+    '--force-prefers-reduced-motion',
     '--hide-scrollbars', '--virtual-time-budget=6000', '--window-size=1400,900',
     `--screenshot=${join(out, shot.name + '.png')}`,
     'file:///' + tmp.replaceAll('\\', '/'),
