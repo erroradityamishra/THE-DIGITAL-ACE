@@ -1,3 +1,5 @@
 # ponytail is a separate upstream project checked out here, not part of the Digital Ace app
 ponytail/
 node_modules/
+# local agent tooling
+.opencode/
