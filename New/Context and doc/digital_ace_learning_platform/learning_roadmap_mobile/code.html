@@ -1,0 +1,270 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital ACE — Learning Roadmap (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'emerald-primary': '#087A55',
+        'deep-green': '#07543D',
+        'acid-mint': '#B8F2D6',
+        'light-mint': '#E8F5EF',
+        'soft-green': '#F3F6F4',
+        'navy': '#0F172A',
+        'info-blue': '#3B82F6',
+        'accent-purple': '#8B5CF6',
+        'warning-amber': '#F59E0B',
+        'danger-red': '#EF4444',
+        'light-primary': '#087A55',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E8F5EF',
+        'light-on-primary-container': '#07543D',
+        'light-secondary': '#0F172A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F1F5F9',
+        'light-on-secondary-container': '#0F172A',
+        'light-tertiary': '#004FAB',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#E0ECFF',
+        'light-on-tertiary-container': '#001A42',
+        'light-error': '#B91A24',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD7',
+        'light-on-error-container': '#930013',
+        'light-warning': '#855300',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FEF3C7',
+        'light-on-warning-container': '#472A00',
+        'light-purple': '#6D3BD7',
+        'light-on-purple': '#FFFFFF',
+        'light-purple-container': '#F3EEFF',
+        'light-on-purple-container': '#23005C',
+        'light-background': '#FAFAFA',
+        'light-on-background': '#0F172A',
+        'light-surface': '#FAFAFA',
+        'light-surface-dim': '#E4E4E7',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F6F4',
+        'light-surface-container': '#E8F5EF',
+        'light-surface-container-high': '#DCECE4',
+        'light-surface-container-highest': '#D0E8DD',
+        'light-on-surface': '#0F172A',
+        'light-surface-variant': '#E8F5EF',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#E4E4E7',
+        'light-inverse-surface': '#0F172A',
+        'light-inverse-on-surface': '#FAFAFA',
+        'light-inverse-primary': '#6EE7B7',
+        'dark-primary': '#6EE7B7',
+        'dark-on-primary': '#003825',
+        'dark-primary-container': '#087A55',
+        'dark-on-primary-container': '#E8F5EF',
+        'dark-secondary': '#E2E8F0',
+        'dark-on-secondary': '#0F172A',
+        'dark-secondary-container': '#1E293B',
+        'dark-on-secondary-container': '#F1F5F9',
+        'dark-tertiary': '#ADC6FF',
+        'dark-on-tertiary': '#002E6A',
+        'dark-tertiary-container': '#004FAB',
+        'dark-on-tertiary-container': '#D8E2FF',
+        'dark-error': '#FFB3AD',
+        'dark-on-error': '#68000A',
+        'dark-error-container': '#930013',
+        'dark-on-error-container': '#FFDAD7',
+        'dark-warning': '#FCD34D',
+        'dark-on-warning': '#472A00',
+        'dark-warning-container': '#653E00',
+        'dark-on-warning-container': '#FEF3C7',
+        'dark-purple': '#D0BCFF',
+        'dark-on-purple': '#3C0091',
+        'dark-purple-container': '#5516BE',
+        'dark-on-purple-container': '#F3EEFF',
+        'dark-background': '#090D0C',
+        'dark-on-background': '#E8F5EF',
+        'dark-surface': '#090D0C',
+        'dark-surface-dim': '#050807',
+        'dark-surface-bright': '#1A2220',
+        'dark-surface-container-lowest': '#111615',
+        'dark-surface-container-low': '#161D1B',
+        'dark-surface-container': '#1C2522',
+        'dark-surface-container-high': '#232E2A',
+        'dark-surface-container-highest': '#2B3833',
+        'dark-on-surface': '#F1F5F9',
+        'dark-surface-variant': '#1C2522',
+        'dark-on-surface-variant': '#94A3B8',
+        'dark-outline': '#94A3B8',
+        'dark-outline-variant': '#1E2925',
+        'dark-inverse-surface': '#F1F5F9',
+        'dark-inverse-on-surface': '#0F172A',
+        'dark-inverse-primary': '#087A55',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+        'sidebar-width': '250px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col pb-20" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Compact Mobile Header -->
+    <header class="h-14 bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border-b border-light-outline-variant dark:border-dark-outline-variant px-4 flex items-center justify-between sticky top-0 z-20">
+      <div class="flex items-center gap-2">
+        <div class="w-7 h-7 rounded-full bg-light-secondary text-light-on-secondary flex items-center justify-center">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">explore</span>
+        </div>
+        <span data-design-text-token="title-md" class="font-display text-title-md text-navy dark:text-dark-on-surface">DIGITAL ACE</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button type="button" aria-label="Notifications" class="w-9 h-9 rounded-full border border-light-outline-variant flex items-center justify-center text-light-on-surface-variant">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">notifications</span>
+        </button>
+        <img src="images/image_1.png" alt="Ananya Sharma" class="w-8 h-8 rounded-full object-cover border border-light-outline-variant">
+      </div>
+    </header>
+
+    <main class="flex-1 p-4 flex flex-col gap-5">
+      <section class="flex flex-col gap-1">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">Data Analyst Track</span>
+        <h1 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-light-on-surface">Learning Roadmap</h1>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-outline">42% overall completion · 1 of 6 stages done</p>
+      </section>
+
+      <!-- Mobile Vertical Timeline -->
+      <section class="relative flex flex-col gap-4 pl-5 border-l-2 border-light-outline-variant ml-2">
+        <article class="relative bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-4 flex flex-col gap-2">
+          <span class="absolute -left-[29px] top-4 w-4 h-4 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center ring-4 ring-light-surface">
+            <span class="material-symbols-outlined text-[12px]" aria-hidden="true">check</span>
+          </span>
+          <div class="flex items-center justify-between">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md">1. Excel Fundamentals</h2>
+            <span class="px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Done</span>
+          </div>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-outline">Pivot tables, XLOOKUP, and data cleaning.</p>
+        </article>
+
+        <article class="relative bg-light-secondary text-light-on-secondary rounded-lg p-4 flex flex-col gap-3">
+          <span class="absolute -left-[29px] top-4 w-4 h-4 rounded-full bg-acid-mint ring-4 ring-light-surface"></span>
+          <div class="flex items-center justify-between">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-secondary">2. SQL for Data Analysis</h2>
+            <span class="px-2.5 py-0.5 rounded-full bg-acid-mint/20 text-acid-mint font-label text-label-sm tabular-nums" data-design-text-token="label-sm">65%</span>
+          </div>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-slate-300">Joins, GROUP BY, CTEs, and window functions.</p>
+          <button type="button" class="w-full py-2.5 rounded-full bg-acid-mint text-light-secondary font-label text-label-md font-semibold">Continue Stage 2</button>
+        </article>
+
+        <article class="relative bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-4 flex flex-col gap-2">
+          <span class="absolute -left-[29px] top-4 w-4 h-4 rounded-full bg-light-surface-container-lowest border-2 border-light-outline ring-4 ring-light-surface"></span>
+          <div class="flex items-center justify-between">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md">3. Python for Data Analysis</h2>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-outline">Up Next</span>
+          </div>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-outline">Pandas DataFrames and NumPy summaries.</p>
+        </article>
+
+        <article class="relative bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-4 flex flex-col gap-2">
+          <span class="absolute -left-[29px] top-4 w-4 h-4 rounded-full bg-light-surface-container-lowest border-2 border-light-outline ring-4 ring-light-surface"></span>
+          <h2 data-design-text-token="title-md" class="font-title text-title-md">4. Data Visualization</h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-outline">Matplotlib, Seaborn, and chart storytelling.</p>
+        </article>
+      </section>
+    </main>
+
+    <!-- Bottom Mobile Navigation Bar -->
+    <nav aria-label="Mobile navigation" class="fixed bottom-0 inset-x-0 h-16 bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border-t border-light-outline-variant dark:border-dark-outline-variant grid grid-cols-5 items-center z-20">
+      <a href="#overview" class="flex flex-col items-center justify-center gap-0.5 text-light-outline">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+      </a>
+      <a href="#roadmap" aria-current="page" class="flex flex-col items-center justify-center gap-0.5 text-light-primary">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">route</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Roadmap</span>
+      </a>
+      <a href="#mentor" class="flex flex-col items-center justify-center gap-0.5 text-light-outline">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">smart_toy</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Mentor</span>
+      </a>
+      <a href="#library" class="flex flex-col items-center justify-center gap-0.5 text-light-outline">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu_book</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Library</span>
+      </a>
+      <a href="#profile" class="flex flex-col items-center justify-center gap-0.5 text-light-outline">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person_outline</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Profile</span>
+      </a>
+    </nav>
+  </div>
+
+
+</body></html>

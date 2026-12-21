@@ -1,0 +1,32 @@
+export async function apiFetch<T>(
+  path: string,
+  getAccessToken: () => Promise<string | null>,
+  init: RequestInit = {},
+): Promise<T> {
+  const headers = new Headers(init.headers);
+  const token = await getAccessToken();
+  if (token) headers.set('Authorization', `Bearer ${token}`);
+
+  const response = await fetch(path, { ...init, headers });
+  if (!response.ok) {
+    let detail: unknown;
+    try {
+      detail = (await response.json() as { detail?: unknown }).detail;
+    } catch {
+      // Some upstream failures do not return JSON.
+    }
+
+    if (typeof detail === 'string') throw new Error(detail);
+    if (Array.isArray(detail)) {
+      const messages = detail.map((item) => {
+        if (typeof item === 'string') return item;
+        if (item && typeof item === 'object' && 'msg' in item && typeof item.msg === 'string') return item.msg;
+        return JSON.stringify(item);
+      });
+      throw new Error(messages.join('; '));
+    }
+    throw new Error(`Request failed (${response.status}).`);
+  }
+
+  return response.json() as Promise<T>;
+}

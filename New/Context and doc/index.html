@@ -1,0 +1,2439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Digital Ace - AI-Powered Student Support & Learning Companion for students.">
+    <title>Digital Ace | AI-Powered Student Support & Learning Companion</title>
+    <!-- Self-hosted assets: no CDN runtime dependency, no external requests. Rebuild Tailwind with: npx tailwindcss@3 -i tailwind.input.css -o assets/tailwind.css --minify --content ./index.html -->
+    <link rel="stylesheet" href="assets/tailwind.css" onerror="var t=document.createElement('script');t.src='https://cdn.tailwindcss.com/3.4.17';document.head.append(t)">
+    <link rel="stylesheet" href="assets/vendor/fontawesome/css/all.min.css">
+    <link rel="icon" type="image/png" href="assets/logo-mark.png">
+    <style>
+        /* ===== DIGITAL ACE — soft premium design system (Cortex-inspired) ===== */
+        @font-face {
+            font-family: 'Inter'; font-style: normal; font-weight: 100 900; font-display: swap;
+            src: url('assets/fonts/InterVariable.woff2') format('woff2');
+        }
+        @font-face {
+            font-family: 'JetBrains Mono'; font-style: normal; font-weight: 100 800; font-display: swap;
+            src: url('assets/fonts/jetbrains-mono-latin-wght-normal.woff2') format('woff2');
+        }
+
+        :root {
+            /* ===== Digital Ace Design System — Professional Educational Platform ===== */
+            /* Soft UI Evolution — Professional, accessible, soft colors, light-first */
+            
+            /* Color Palette — Light Theme (Primary) */
+            --color-primary: #2457F5;
+            --color-primary-light: #6E93FF;
+            --color-primary-dark: #14307A;
+            --color-secondary: #6E93FF;
+            --color-accent: #16A34A;
+            --color-accent-light: #22C55E;
+            --color-accent-soft: rgba(36, 87, 245, 0.12);
+            --color-background: #F2F5FA;
+            --color-surface: #FFFFFF;
+            --color-surface-elevated: #F8FAFC;
+            --color-foreground: #14213D;
+            --color-foreground-muted: #475569;
+            --color-border: #D3DCEA;
+            --color-border-strong: #6E93FF;
+            --color-destructive: #DC2626;
+            --color-warning: #F59E0B;
+            --color-ring: #2457F5;
+            
+            /* Legacy aliases for backward compatibility */
+            --bg-primary: var(--color-background);
+            --bg-secondary: var(--color-surface);
+            --bg-tertiary: var(--color-surface-elevated);
+            --text-primary: var(--color-foreground);
+            --text-secondary: var(--color-foreground-muted);
+            --text-muted: var(--color-foreground-muted);
+            --border-color: var(--color-border);
+            --accent: var(--color-primary);
+            --accent-hover: var(--color-primary-light);
+            --accent-soft: var(--color-accent-soft);
+            --accent-amber: #F59E0B;
+            --accent-blue: var(--color-primary);
+            --accent-cyan: #06B6D4;
+            --accent-purple: #8B5CF6;
+            --accent-green: var(--color-accent);
+            --accent-red: var(--color-destructive);
+            --accent-pink: #EC4899;
+            --glass-bg: var(--color-surface);
+            --glass-border: var(--color-border);
+            --card-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+            --card-shadow-hover: 0 12px 24px rgba(15, 23, 42, 0.1);
+            --grid-line: rgba(30, 27, 75, 0.04);
+            
+            /* Spacing Scale (8dp base) */
+            --space-1: 4px;
+            --space-2: 8px;
+            --space-3: 12px;
+            --space-4: 16px;
+            --space-5: 20px;
+            --space-6: 24px;
+            --space-8: 32px;
+            --space-10: 40px;
+            --space-12: 48px;
+            --space-16: 64px;
+            
+            /* Border Radius */
+            --radius-sm: 4px;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+            --radius-xl: 16px;
+            --radius-2xl: 20px;
+            --radius-full: 9999px;
+            
+            /* Shadows */
+            --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+            --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+            --shadow-lg: 0 12px 24px rgba(15, 23, 42, 0.1);
+            --shadow-xl: 0 20px 40px rgba(15, 23, 42, 0.12);
+            --shadow-focus: 0 0 0 3px #6E93FF;
+            
+            /* Animations */
+            --duration-fast: 150ms;
+            --duration-normal: 200ms;
+            --duration-slow: 300ms;
+            --easing-standard: cubic-bezier(0.4, 0, 0.2, 1);
+            
+            /* Border Radius Scale */
+            --radius-sm: 4px;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+            --radius-xl: 16px;
+            --radius-2xl: 20px;
+            --radius-full: 9999px;
+
+        }
+
+        [data-theme="dark"] {
+            /* Dark Theme Overrides */
+            --color-background: #0F172A;
+            --color-surface: #14213D;
+            --color-surface-elevated: #14213D;
+            --color-foreground: #E0E7FF;
+            --color-foreground-muted: #A5B4FC;
+            --color-border: #312E81;
+            --color-primary: #6E93FF;
+            --color-primary-light: #A5B4FC;
+            --color-primary-dark: #6366F1;
+            --color-accent: #4ADE80;
+            --color-accent-light: #6EE7B7;
+            
+            /* Legacy aliases */
+            --bg-primary: var(--color-background);
+            --bg-secondary: var(--color-surface);
+            --bg-tertiary: var(--color-surface-elevated);
+            --text-primary: var(--color-foreground);
+            --text-secondary: var(--color-foreground-muted);
+            --text-muted: var(--color-foreground-muted);
+            --border-color: var(--color-border);
+            --accent: var(--color-primary);
+            --accent-hover: var(--color-primary-light);
+            --accent-soft: rgba(129, 140, 248, 0.15);
+            --accent-amber: #FBBF24;
+            --accent-blue: #6E93FF;
+            --accent-cyan: #22D3EE;
+            --accent-purple: #A78BFA;
+            --accent-green: #4ADE80;
+            --accent-red: #F87171;
+            --accent-pink: #F472B6;
+            --glass-bg: var(--color-surface);
+            --glass-border: var(--color-border);
+            --card-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
+            --card-shadow-hover: 0 20px 40px rgba(0, 0, 0, 0.4);
+            --grid-line: rgba(224, 231, 255, 0.035);
+            
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+            --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.3);
+            --shadow-lg: 0 12px 24px rgba(0, 0, 0, 0.4);
+            --shadow-xl: 0 20px 40px rgba(0, 0, 0, 0.5);
+            --shadow-focus: 0 0 0 3px #6E93FF;
+            
+            --radius-sm: 4px;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+            --radius-xl: 16px;
+            --radius-2xl: 20px;
+            --radius-full: 9999px;
+            
+            --duration-fast: 150ms;
+            --duration-normal: 200ms;
+            --duration-slow: 300ms;
+            --easing-standard: cubic-bezier(0.4, 0, 0.2, 1);
+            
+            --radius-sm: 4px;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+            --radius-xl: 16px;
+            --radius-2xl: 20px;
+            --radius-full: 9999px;
+            
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+            --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.3);
+            --shadow-lg: 0 12px 24px rgba(0, 0, 0, 0.4);
+            --shadow-xl: 0 20px 40px rgba(0, 0, 0, 0.5);
+            --shadow-focus: 0 0 0 3px #6E93FF;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background-color: var(--bg-primary);
+            background-image:
+                radial-gradient(1100px 500px at 70% -10%, rgba(36, 87, 245, 0.10), transparent 60%),
+                radial-gradient(800px 500px at -10% 30%, rgba(91, 110, 225, 0.08), transparent 55%);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        ::-webkit-scrollbar { width: 9px; height: 9px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(128, 138, 156, 0.45); border-radius: 99px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--color-primary); }
+
+        /* ===== Cards: soft white, generous radius, whisper shadow ===== */
+        .glass {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            box-shadow: var(--shadow-md);
+            border-radius: var(--radius-lg);
+        }
+        .glass-card {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-lg) !important;
+            box-shadow: var(--shadow-md);
+            transition: transform var(--duration-normal) var(--easing-standard), box-shadow var(--duration-normal) var(--easing-standard);
+        }
+        .glass-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--color-border);
+        }
+
+        h1, h2, h3, h4 { font-family: 'Inter', sans-serif; letter-spacing: -0.02em; }
+        .view-section h2 { font-weight: 700; }
+        .view-section h3 { font-weight: 650; }
+
+        .gradient-text {
+            background: linear-gradient(120deg, var(--accent), #ff9a3c);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: transparent;
+            font-style: normal;
+            font-weight: 750;
+        }
+        .font-display { font-family: 'Inter', sans-serif; font-weight: 700; letter-spacing: -0.02em; }
+        .brutal-label {
+            font-family: 'JetBrains Mono', monospace;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            font-size: 0.62rem;
+            color: var(--text-muted);
+        }
+
+        /* ===== Buttons ===== */
+        .btn-accent, .btn-assemble {
+            display: inline-flex; align-items: center; gap: 0.55rem;
+            background: var(--color-primary); color: #fff;
+            font-weight: 600; font-size: 0.8rem;
+            border: none; border-radius: var(--radius-md);
+            padding: 0.7rem 1.15rem;
+            transition: transform var(--duration-fast) var(--easing-standard), background var(--duration-fast) var(--easing-standard), box-shadow var(--duration-fast) var(--easing-standard);
+            cursor: pointer; text-decoration: none;
+            box-shadow: var(--shadow-md);
+        }
+        .btn-accent:hover, .btn-assemble:hover { background: var(--color-primary-light); transform: translateY(-1px); box-shadow: var(--shadow-lg); }
+        .btn-accent:active, .btn-assemble:active { transform: translateY(1px); }
+        .btn-soft {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            background: var(--color-accent-soft); color: var(--color-accent);
+            font-weight: 600; font-size: 0.78rem; border: none; border-radius: var(--radius-md);
+            padding: 0.6rem 1rem; cursor: pointer; transition: all var(--duration-fast) var(--easing-standard);
+        }
+        .btn-soft:hover { background: #FFE0CC; }
+
+        .icon-btn {
+            width: 40px; height: 40px; border-radius: var(--radius-md);
+            background: var(--color-surface-elevated); border: 1px solid var(--color-border);
+            display: flex; align-items: center; justify-content: center;
+            color: var(--color-foreground-muted); cursor: pointer; transition: all var(--duration-fast) var(--easing-standard);
+            position: relative;
+        }
+        .icon-btn:hover { background: var(--color-surface-elevated); color: var(--color-foreground); border-color: var(--color-border-strong); }
+        .kbd {
+            font-family: 'JetBrains Mono', monospace; font-size: 0.62rem;
+            border: 1px solid var(--color-border); border-bottom-width: 2px;
+            border-radius: var(--radius-sm); padding: 0.1rem 0.4rem; color: var(--color-foreground-muted);
+            background: var(--color-surface-elevated);
+        }
+
+        /* ===== Sidebar ===== */
+        .side-section {
+            font-family: 'JetBrains Mono', monospace; font-size: 0.58rem;
+            letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-muted);
+            padding: 0 0.75rem; margin: 1.1rem 0 0.35rem;
+        }
+        .side-item {
+            display: flex; align-items: center; gap: 0.7rem;
+            padding: 0.6rem 0.75rem; border-radius: 0.85rem;
+            color: var(--text-secondary); text-decoration: none;
+            border: none; background: transparent; width: 100%; text-align: left;
+            font-size: 0.86rem; font-weight: 500; cursor: pointer; transition: all 0.15s ease;
+        }
+        .side-item:hover { background: var(--bg-tertiary); color: var(--text-primary); }
+        .side-item.active { background: var(--accent-soft); color: var(--accent); font-weight: 650; }
+        .side-item .side-badge {
+            margin-left: auto; background: var(--accent); color: #fff;
+            font-size: 0.6rem; font-weight: 700; border-radius: 99px;
+            padding: 0.15rem 0.5rem; letter-spacing: 0.02em;
+        }
+        .side-item .side-badge.soft { background: var(--bg-tertiary); color: var(--text-muted); }
+
+        /* ===== Hero banner ===== */
+        .hero-banner {
+            position: relative; overflow: hidden;
+            background: linear-gradient(115deg, var(--color-surface) 0%, var(--color-background) 48%, var(--color-surface-elevated) 100%);
+            border: 1px solid var(--color-border);
+            border-radius: 1.5rem;
+            padding: 1.75rem 2rem;
+        }
+        [data-theme="dark"] .hero-banner {
+            background: linear-gradient(115deg, var(--color-surface) 0%, var(--color-surface-elevated) 55%, var(--color-background) 100%);
+            border-color: var(--color-border);
+        }
+        .hero-banner::after {
+            content: ''; position: absolute; width: 420px; height: 420px; border-radius: 50%;
+            background: radial-gradient(circle, rgba(36, 87, 245, 0.28), transparent 65%);
+            top: -180px; right: -120px; pointer-events: none;
+        }
+
+        /* ===== Course / resource tiles & cards ===== */
+        .tile { display: flex; align-items: center; justify-content: center; border-radius: 1rem; color: #fff; }
+        .tile-primary { background: linear-gradient(135deg, #2457F5, #6E93FF); }
+        .tile-secondary { background: linear-gradient(135deg, #6E93FF, #A5B4FC); }
+        .tile-accent { background: linear-gradient(135deg, #16A34A, #22C55E); }
+        .tile-amber { background: linear-gradient(135deg, #F59E0B, #FBBF24); }
+        .tile-purple { background: linear-gradient(135deg, #8B5CF6, #A78BFA); }
+        .tile-cyan { background: linear-gradient(135deg, #06B6D4, #22D3EE); }
+        /* Backward-compatible aliases used by the existing page markup. */
+        .tile-orange { background: linear-gradient(135deg, #F59E0B, #FBBF24); }
+        .tile-blue { background: linear-gradient(135deg, #2563EB, #60A5FA); }
+        .tile-green { background: linear-gradient(135deg, #16A34A, #4ADE80); }
+
+        .course-card {
+            display: flex; gap: 1rem; align-items: center;
+            background: var(--color-surface); border: 1px solid var(--color-border);
+            border-radius: var(--radius-xl); padding: 0.9rem; box-shadow: var(--shadow-md);
+            transition: transform var(--duration-normal) var(--easing-standard), box-shadow var(--duration-normal) var(--easing-standard); text-decoration: none;
+        }
+        .course-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+
+        /* ===== Metrics rings ===== */
+        .metric-ring { transform: rotate(-90deg); transform-origin: center; }
+        .metric-ring-bg { fill: none; stroke: var(--color-border); stroke-width: 6; }
+        .metric-ring-progress {
+            fill: none; stroke: url(#metricGradient); stroke-width: 6;
+            stroke-linecap: round; stroke-dasharray: 283; stroke-dashoffset: 283;
+            transition: stroke-dashoffset 1s ease-out;
+        }
+
+        /* ===== Journey ===== */
+        .journey-step::before { background: linear-gradient(180deg, var(--color-primary), transparent); }
+        @media (max-width: 768px) { .journey-step::before { left: 16px; top: 64px; } }
+
+        .typing-indicator span {
+            display: inline-block; width: 6px; height: 6px; background-color: var(--color-accent);
+            border-radius: 50%; margin: 0 2px; animation: typing 1.4s infinite both;
+        }
+        .typing-indicator span:nth-child(1) { animation-delay: 0s; }
+        .typing-indicator span:nth-child(2) { animation-delay: 0.2s; }
+        .typing-indicator span:nth-child(3) { animation-delay: 0.4s; }
+        @keyframes typing { 0%, 80%, 100% { transform: scale(0); } 40% { transform: scale(1); } }
+
+        .fade-in { animation: fadeIn 0.45s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes introWipe { from { clip-path: inset(0 0 0 0); } to { clip-path: inset(0 0 100% 0); visibility: hidden; } }
+        .slide-in-left { animation: fadeIn 0.5s ease-out; }
+        .slide-in-right { animation: fadeIn 0.5s ease-out; }
+
+        #introOverlay.intro-done {
+            animation: introWipe 0.55s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+            pointer-events: none;
+        }
+
+        .skill-tag {
+            border-radius: var(--radius-full) !important;
+            font-family: 'JetBrains Mono', monospace; text-transform: uppercase;
+            letter-spacing: 0.08em; font-size: 0.58rem !important;
+            border: 1px solid var(--color-border) !important;
+            background: var(--color-surface-elevated) !important; color: var(--color-foreground-muted) !important;
+        }
+        .skill-tag.tech { background: #E7F0FF !important; color: var(--color-primary) !important; border-color: var(--color-primary-light) !important; }
+        .skill-tag.ai { background: #F3EAFF !important; color: var(--color-accent-purple) !important; border-color: #E3D1FF !important; }
+        .skill-tag.soft { background: #E9FBF0 !important; color: var(--color-accent) !important; border-color: #CDEEDE !important; }
+        [data-theme="dark"] .skill-tag { background: var(--color-surface-elevated) !important; color: var(--color-foreground-muted) !important; border-color: var(--color-border) !important; }
+        [data-theme="dark"] .skill-tag.tech { background: rgba(129, 140, 248, 0.16) !important; color: #8DB4FF !important; border-color: rgba(129, 140, 248, 0.3) !important; }
+        [data-theme="dark"] .skill-tag.ai { background: rgba(139, 92, 246, 0.18) !important; color: #C4A5FF !important; border-color: rgba(139, 92, 246, 0.32) !important; }
+        [data-theme="dark"] .skill-tag.soft { background: rgba(22, 163, 74, 0.18) !important; color: #7FE0A3 !important; border-color: rgba(22, 163, 74, 0.32) !important; }
+
+        .bloom-create { background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light)); color: #fff; }
+        .bloom-evaluate { background: linear-gradient(135deg, var(--color-warning), #FBBF24); color: #14213D; }
+        .bloom-analyze { background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light)); color: #fff; }
+        .bloom-apply { background: linear-gradient(135deg, var(--color-accent), var(--color-accent-light)); color: #fff; }
+
+        .timeline-item::before { background: linear-gradient(180deg, var(--color-primary), transparent); }
+        .timeline-item::after { background: var(--color-surface); border-color: var(--color-primary); color: var(--color-primary); font-family: 'JetBrains Mono', monospace; }
+
+        .tab-btn { color: var(--color-foreground-muted); background: transparent; transition: all var(--duration-fast) var(--easing-standard); border: 1px solid transparent; }
+        .tab-btn:hover { color: var(--color-foreground); background: var(--color-surface-elevated); }
+        .tab-btn.active { color: var(--color-primary); background: var(--color-primary-light); background-color: rgba(129, 140, 248, 0.15); border: 1px solid var(--color-primary-light); }
+        [data-theme="dark"] .tab-btn.active { border-color: rgba(129, 140, 248, 0.3); }
+
+        .theme-toggle { width: 48px; height: 26px; border-radius: 99px !important; background: var(--color-surface-elevated) !important; border: 1px solid var(--color-border) !important; }
+        .theme-toggle::after { border-radius: 50% !important; background: var(--color-primary) !important; }
+        .theme-toggle.active::after { transform: translateX(22px); }
+
+        /* ===== CMD-K palette & bell panel ===== */
+        .cmd-menu {
+            position: absolute; top: calc(100% + 0.5rem); left: 0; right: 0; z-index: 60;
+            background: var(--bg-secondary); border: 1px solid var(--border-color);
+            border-radius: 1rem; box-shadow: var(--card-shadow-hover);
+            overflow: hidden; max-height: 19rem; overflow-y: auto;
+        }
+        .cmd-item {
+            display: flex; align-items: center; gap: 0.65rem; width: 100%;
+            padding: 0.6rem 0.8rem; background: transparent; border: none;
+            color: var(--text-secondary); font-size: 0.84rem; text-align: left; cursor: pointer;
+        }
+        .cmd-item:hover, .cmd-item.sel { background: var(--accent-soft); color: var(--accent); }
+        .cmd-item .kbd { margin-left: auto; }
+
+        .bell-panel {
+            position: absolute; top: calc(100% + 0.6rem); right: 0; z-index: 60; width: 20rem;
+            background: var(--bg-secondary); border: 1px solid var(--border-color);
+            border-radius: 1.1rem; box-shadow: var(--card-shadow-hover); overflow: hidden;
+        }
+        .bell-item { display: flex; gap: 0.65rem; padding: 0.7rem 0.85rem; border-bottom: 1px solid var(--border-color); }
+        .bell-item:last-child { border-bottom: none; }
+
+        .sidebar-avatar { background: var(--bg-tertiary) !important; border-color: var(--accent) !important; }
+
+        /* ===== Focus & a11y ===== */
+        .skip-link { position: absolute; left: -9999px; top: 0; z-index: 100; background: var(--accent); color: #fff; padding: 10px 18px; border-radius: 0 0 0.6rem 0; text-decoration: none; font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; }
+        .skip-link:focus { left: 0; }
+        :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+        .hidden { display: none !important; }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+        }
+
+        /* ===== Intro overlay: title-card frame ===== */
+        #introOverlay {
+            position: fixed; inset: 0; z-index: 70;
+            background: #16130f;
+            background-image:
+                radial-gradient(circle at 50% 50%, rgba(36, 87, 245, 0.10), transparent 62%),
+                linear-gradient(rgba(250, 247, 239, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(250, 247, 239, 0.05) 1px, transparent 1px);
+            background-size: 100% 100%, 44px 44px, 44px 44px;
+            display: flex; cursor: pointer;
+        }
+        #introOverlay .intro-frame {
+            position: relative; width: 100%; height: 100%;
+            display: flex; flex-direction: column; align-items: stretch; justify-content: space-between;
+            padding: 1.5rem 2rem;
+        }
+        .intro-corner { position: absolute; width: 48px; height: 48px; border: 1.5px solid rgba(250, 247, 239, 0.28); }
+        .intro-corner.tl { top: 18px; left: 18px; border-right: none; border-bottom: none; }
+        .intro-corner.tr { top: 18px; right: 18px; border-left: none; border-bottom: none; }
+        .intro-corner.bl { bottom: 18px; left: 18px; border-right: none; border-top: none; }
+        .intro-corner.br { bottom: 18px; right: 18px; border-left: none; border-top: none; }
+
+        .intro-row {
+            display: flex; justify-content: space-between; align-items: center;
+            font-family: 'JetBrains Mono', monospace; font-size: 0.58rem;
+            letter-spacing: 0.22em; text-transform: uppercase; color: rgba(250, 247, 239, 0.48);
+            padding: 0 0.4rem;
+        }
+        .intro-row b { color: var(--color-amber); font-weight: 600; }
+
+        .intro-center {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            display: flex; flex-direction: column; align-items: center; gap: 1.1rem;
+            text-align: center; color: #faf7ef;
+        }
+        .intro-logo {
+            width: clamp(150px, 22vw, 215px); height: auto;
+            border-radius: 20px;
+            border: 1.5px solid rgba(250, 247, 239, 0.16);
+            box-shadow: 0 0 90px rgba(36, 87, 245, 0.45), 0 30px 60px rgba(0, 0, 0, 0.5);
+            animation: introLogoIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+        }
+        .intro-rule {
+            width: 0; height: 2px; background: var(--color-primary);
+            animation: ruleGrow 0.6s ease-out 0.6s forwards;
+        }
+        .intro-tagline {
+            font-family: 'JetBrains Mono', monospace; font-size: 0.58rem;
+            letter-spacing: 0.3em; text-transform: uppercase; color: rgba(250, 247, 239, 0.6);
+            opacity: 0; animation: introFade 0.5s ease-out 0.75s forwards;
+            white-space: nowrap;
+        }
+
+        /* ===== Login (kept simple & centered, one-up on the reference) ===== */
+        .login-shell { min-height: 100vh; display: flex; }
+        .login-hero {
+            position: relative; overflow: hidden; flex: 1.15;
+            background: radial-gradient(1200px 600px at 20% -10%, rgba(36, 87, 245, 0.28), transparent 55%),
+                        linear-gradient(160deg, #16130f 0%, #1a2130 100%);
+            color: #fff; display: flex; flex-direction: column; justify-content: space-between;
+            padding: 2rem 2.5rem;
+        }
+        .login-hero .corner { position: absolute; width: 46px; height: 46px; border: 1.5px solid rgba(255, 255, 255, 0.16); }
+        .login-hero .corner.tl { top: 18px; left: 18px; border-right: none; border-bottom: none; }
+        .login-hero .corner.br { bottom: 18px; right: 18px; border-left: none; border-top: none; }
+        .hero-eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255, 255, 255, 0.5); }
+        .hero-display { font-weight: 800; font-size: clamp(3rem, 6.6vw, 5.2rem); line-height: 1.0; letter-spacing: -0.035em; }
+        .hero-display em { font-style: italic; background: linear-gradient(120deg, #6E93FF, #A5B4FC); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero-rule { width: 64px; height: 2px; background: var(--color-primary); margin: 1.3rem 0; }
+        .hero-sub { color: rgba(255, 255, 255, 0.55); font-size: 0.85rem; max-width: 38ch; line-height: 1.6; }
+        .hero-meta { display: flex; gap: 2rem; flex-wrap: wrap; font-size: 0.6rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255, 255, 255, 0.45); font-family: 'JetBrains Mono', monospace; }
+        .hero-meta b { color: var(--color-primary); display: block; font-size: 0.9rem; margin-bottom: 0.2rem; }
+        .login-form-side { flex: 1; display: flex; align-items: center; justify-content: center; padding: 2rem; }
+        .login-card { width: 100%; max-width: 420px; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-xl); box-shadow: var(--shadow-xl); padding: 2rem; }
+        .field { margin-bottom: 1.2rem; }
+        .field label { display: block; font-size: 0.72rem; font-weight: 600; color: var(--color-foreground-muted); margin-bottom: 0.35rem; }
+        .field input { width: 100%; background: var(--color-surface-elevated); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: 0.75rem 0.9rem 0.75rem 2.3rem; font-size: 0.9rem; color: var(--color-foreground); transition: all var(--duration-fast) var(--easing-standard); }
+        .field input:focus { outline: none; border-color: var(--color-primary); background: var(--color-surface); box-shadow: var(--shadow-focus); }
+        .field .field-wrap { position: relative; }
+        .field .field-icon { position: absolute; left: 0.85rem; top: 50%; transform: translateY(-50%); color: var(--color-foreground-muted); font-size: 0.85rem; }
+
+        /* ===== Tubes Canvas (login-hero background) ===== */
+        .tubes-canvas {
+            position: absolute; inset: 0; z-index: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+        }
+
+        @media (max-width: 900px) { .login-hero { display: none; } }
+
+        @media print {
+            .no-print { display: none !important; }
+            body, main { background: white; color: black; height: auto; overflow: visible; }
+            .glass-card { box-shadow: none; border: 1px solid #ccc; background: white; }
+            .gradient-text { background: none; color: #000; -webkit-text-fill-color: #000; }
+            a { color: #000; text-decoration: underline; }
+        }
+    </style>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700&display=swap">
+<style>
+body,button,input,select,textarea{font-family:'Atkinson Hyperlegible',system-ui,sans-serif}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif}
+.brutal-label{text-transform:none;letter-spacing:0}
+#loginScreen aside{background:#14213D;color:#fff;overflow-y:auto}
+.route{margin:auto 0;padding:1rem 0}
+.route h1{font-size:clamp(2rem,3.6vw,3.4rem);line-height:1.05;max-width:13ch;color:#fff}
+.route p{margin:.8rem 0 1.2rem;color:#C9D4EE}
+#goals{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.5rem}
+#goals button{border:2px solid #6E93FF;border-radius:99px;padding:.4rem .9rem;color:#fff}
+#goals button[aria-pressed=true]{background:#FFC43D;border-color:#FFC43D;color:#14213D;font-weight:700}
+#stops li{position:relative;padding:0 0 1.3rem 2.2rem}
+#stops li::before{content:"";position:absolute;left:0;top:.2rem;width:18px;height:18px;border-radius:50%;background:#14213D;border:4px solid #fff;z-index:1}
+#stops li::after{content:"";position:absolute;left:6px;top:.4rem;bottom:-.4rem;width:6px;background:#2457F5}
+#stops li:last-child{font-weight:700;color:#FFC43D}
+#stops li:last-child::before{border-color:#FFC43D}
+#stops li:last-child::after{display:none}
+#stops a{color:#fff;text-decoration:underline;text-underline-offset:4px}
+.route :focus-visible{outline:3px solid #FFC43D;outline-offset:3px}
+</style>
+</head>
+<body class="h-screen flex flex-col md:flex-row" data-theme="light">
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- INTRO OVERLAY -->
+    <div id="introOverlay" role="presentation">
+        <div class="intro-frame">
+            <div class="intro-corner tl"></div>
+            <div class="intro-corner tr"></div>
+            <div class="intro-corner bl"></div>
+            <div class="intro-corner br"></div>
+            <div class="intro-row">
+                <span><b>KIET</b> × Project-Based Learning</span>
+                <span>SECTION A</span>
+            </div>
+            <div class="intro-center">
+                <img src="assets/logo-full.png" alt="Digital Ace — AI-Powered Roadmaps" class="intro-logo" style="object-fit: cover;">
+                <div class="intro-rule"></div>
+                <div class="intro-tagline">KIET University × Project-Based Learning — Project-Based Learning</div>
+                <button type="button" id="startNowBtn" class="btn-accent" style="margin-top: 1.5rem; padding: 0.875rem 2rem; font-size: 0.95rem;">Start Now <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+            <div class="intro-row">
+                <span>GHAZIABAD, IN</span>
+                <span>28.67°N · 77.44°E</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- LOGIN SCREEN -->
+    <div id="loginScreen" class="login-shell no-print">
+        <aside class="login-hero" aria-hidden="true">
+            <div class="corner tl"></div>
+            <div class="corner br"></div>
+            <canvas id="tubesCanvas" hidden></canvas>
+<div class="route">
+<h1>Pick where you’re headed. See the route.</h1>
+<p>Choose a goal. Every stop opens official documentation.</p>
+<div id="goals" role="group" aria-label="Goal"></div>
+<ol id="stops" aria-live="polite"></ol>
+</div>
+<script>
+(()=>{const py=['Python basics','https://docs.python.org/3/tutorial/'],git=['Git and teamwork','https://git-scm.com/doc'];
+const R={'Web developer':[['HTML, CSS, JavaScript','https://developer.mozilla.org/en-US/docs/Learn'],git,['React','https://react.dev/learn'],['APIs with FastAPI','https://fastapi.tiangolo.com/tutorial/']],
+'Data analyst':[py,['SQL','https://www.postgresql.org/docs/current/tutorial.html'],['pandas','https://pandas.pydata.org/docs/getting_started/'],['Charts with Matplotlib','https://matplotlib.org/stable/tutorials/']],
+'AI engineer':[py,git,['Machine learning','https://developers.google.com/machine-learning/crash-course'],['TensorFlow','https://www.tensorflow.org/tutorials']]};
+const g=document.getElementById('goals'),o=document.getElementById('stops');
+const show=k=>{[...g.children].forEach(b=>b.setAttribute('aria-pressed',b.textContent===k));
+o.innerHTML=R[k].map(x=>`<li><a href="${x[1]}" target="_blank" rel="noopener">${x[0]}</a></li>`).join('')+`<li>${k}</li>`};
+Object.keys(R).forEach(k=>{const b=document.createElement('button');b.type='button';b.textContent=k;b.onclick=()=>show(k);g.append(b)});show('AI engineer')})();
+</script>
+</aside>
+
+        <div class="login-form-side">
+            <div class="login-card">
+                <div class="brutal-label" style="color: var(--accent); margin-bottom: 0.9rem;">Demo sign-in</div>
+                <h2 class="font-display" style="font-size: 2rem; line-height: 1.05; margin-bottom: 1.6rem;">Digital Ace<br><em style="color: var(--accent);">sign in</em></h2>
+                <form id="loginForm">
+                    <div class="field">
+                        <label for="studentId">Student ID or college email</label>
+                        <div class="field-wrap">
+                            <i class="fa-solid fa-user field-icon"></i>
+                            <input type="text" id="studentId" name="studentId" required maxlength="100" autocomplete="username" placeholder="2628mca0318 or name@college.edu">
+                        </div>
+                    </div>
+                    <p class="text-xs mb-4" style="color: var(--text-muted);">Demo sign-in only. Real account verification will be added through the backend; this prototype does not authenticate passwords.</p>
+                    <button type="submit" class="btn-accent" style="width: 100%; justify-content: center;">Enter <i class="fa-solid fa-arrow-right"></i></button>
+                </form>
+                <p class="brutal-label" style="margin-top: 1.1rem; text-align: center; opacity: 0.75;">Prototype session — not a secure login</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN DASHBOARD -->
+    <div id="mainApp" class="hidden w-full h-full flex flex-col md:flex-row">
+        
+        <!-- SIDEBAR -->
+        <nav class="no-print w-full md:w-72 px-4 py-4 flex flex-col gap-1 overflow-y-auto" style="background: var(--bg-secondary); border-right: 1px solid var(--border-color);" aria-label="Main navigation">
+            <div class="flex items-center gap-2 px-2 pt-1 pb-3">
+                <img src="assets/logo-mark.png" alt="Digital Ace logo" width="40" height="37" style="border-radius: 10px; object-fit: cover; flex-shrink: 0;">
+                <div>
+                    <p class="font-bold leading-none" style="color: var(--text-primary); font-size: 1.05rem;">Digital Ace</p>
+                    <p class="brutal-label" style="margin-top: 3px;">KIET · Project-Based Learning</p>
+                </div>
+                <button type="button" onclick="toggleTheme()" id="themeToggle" aria-label="Toggle theme" class="theme-toggle ml-auto" role="switch" aria-checked="false">
+                    <i class="fa-solid fa-sun sun-icon"></i>
+                    <i class="fa-solid fa-moon moon-icon"></i>
+                </button>
+            </div>
+
+            <div class="flex items-center gap-3 px-2 py-2.5 rounded-2xl" style="background: var(--bg-tertiary);">
+                <div class="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0" style="background: var(--accent); color: #fff; font-weight: 700; font-size: 0.9rem;">S</div>
+                <div class="min-w-0">
+                    <p id="currentUserName" class="text-sm font-semibold truncate" style="color: var(--text-primary);">Student</p>
+                    <p id="currentUserId" class="text-[11px] truncate" style="color: var(--text-muted);">Demo account</p>
+                </div>
+                <i class="fa-solid fa-ellipsis-vertical ml-auto" style="color: var(--text-muted);"></i>
+            </div>
+
+            <p class="side-section">Main</p>
+            <button type="button" onclick="switchTab('dashboard')" id="btn-dashboard" aria-label="Dashboard" aria-current="page" class="tab-btn side-item active"><i class="fa-solid fa-house w-5"></i>Dashboard</button>
+            <button type="button" onclick="switchTab('profile')" id="btn-profile" aria-label="Learning Profile" class="tab-btn side-item"><i class="fa-solid fa-user-gear w-5"></i>Learning Profile</button>
+            <button type="button" onclick="switchTab('chat')" id="btn-chat" aria-label="AI Mentor" class="tab-btn side-item"><i class="fa-solid fa-robot w-5"></i>AI Mentor<span class="side-badge">New</span></button>
+            <button type="button" onclick="switchTab('resources')" id="btn-resources" aria-label="Resources Vault" class="tab-btn side-item"><i class="fa-solid fa-book-bookmark w-5"></i>Resources</button>
+            <button type="button" onclick="switchTab('journey')" id="btn-journey" aria-label="Project Journey" class="tab-btn side-item"><i class="fa-solid fa-map-location-dot w-5"></i>Journey</button>
+
+            <p class="side-section">Insights</p>
+            <button type="button" onclick="switchTab('metrics')" id="btn-metrics" aria-label="Metrics & Impact" class="tab-btn side-item"><i class="fa-solid fa-chart-line w-5"></i>Metrics</button>
+            <button type="button" onclick="switchTab('guide')" id="btn-guide" aria-label="Project Guide" class="tab-btn side-item"><i class="fa-solid fa-book-open w-5"></i>Project Guide</button>
+            <button type="button" onclick="switchTab('team')" id="btn-team" aria-label="Team" class="tab-btn side-item"><i class="fa-solid fa-users w-5"></i>Team<span class="side-badge soft">5</span></button>
+
+            <div class="mt-auto px-1 pt-3 flex flex-col gap-1">
+                <div class="rounded-2xl p-3" style="background: linear-gradient(140deg, var(--accent-soft) 0%, transparent 130%); border: 1px solid #ffd9c2;">
+                    <div class="flex items-center gap-2 mb-1">
+                        <i class="fa-solid fa-wand-magic-sparkles" style="color: var(--accent);"></i>
+                        <p class="text-xs font-bold" style="color: var(--text-primary);">Need an AI overview?</p>
+                    </div>
+                    <p class="text-[11px] leading-snug mb-2" style="color: var(--text-secondary);">See your progress, tasks &amp; recommended actions — live from the mentor.</p>
+                    <button type="button" class="btn-soft" style="padding: 0.35rem 0.75rem; font-size: 0.68rem;" onclick="switchTab('chat')">Ask the mentor<i class="fa-solid fa-arrow-right" style="font-size: 0.58rem;"></i></button>
+                </div>
+                <button type="button" onclick="openAiSettings()" id="openAiSettingsBtn" class="side-item" style="font-size: 0.8rem;"><i class="fa-solid fa-gear w-5"></i>Settings</button>
+                <button type="button" onclick="logout()" class="side-item" style="font-size: 0.8rem; color: var(--text-muted);"><i class="fa-solid fa-right-from-bracket w-5"></i>Logout</button>
+            </div>
+        </nav>
+
+        <!-- MAIN CONTENT -->
+        <main id="main-content" tabindex="-1" class="flex-grow h-screen overflow-y-auto" style="background: var(--bg-primary);">
+            
+            <!-- TOP BAR -->
+            <div class="no-print sticky top-0 z-30 flex items-center justify-between gap-4 px-6 md:px-10 py-3.5" style="background: color-mix(in srgb, var(--bg-primary) 84%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border-color);">
+                <div class="min-w-0">
+                    <h2 id="topbarTitle" class="text-base font-bold leading-tight" style="color: var(--text-primary);">Dashboard</h2>
+                    <p class="text-[11px]" style="color: var(--text-muted);">Welcome back, Student</p>
+                </div>
+                <div class="flex items-center gap-2 flex-shrink-0">
+                    <div class="relative">
+                        <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-xs" style="color: var(--text-muted);"></i>
+                        <input id="cmdkInput" type="text" autocomplete="off" aria-label="Search views and actions" placeholder="Search…" class="h-10 pl-10 pr-14 w-36 sm:w-48 md:w-64 rounded-full text-sm focus:outline-none" style="background: var(--bg-secondary); border: 1px solid var(--border-color); color: var(--text-primary);">
+                        <kbd class="kbd absolute right-3 top-1/2 -translate-y-1/2">⌘K</kbd>
+                        <div id="cmdkMenu" class="cmd-menu hidden" role="listbox" aria-label="Command results"></div>
+                    </div>
+                    <button type="button" id="msgBtn" class="icon-btn" aria-label="Open AI mentor chat"><i class="fa-regular fa-comment-dots"></i></button>
+                    <div class="relative">
+                        <button type="button" id="bellBtn" class="icon-btn" aria-label="Notifications"><i class="fa-regular fa-bell"></i><span id="bellBadge" class="absolute -top-1.5 -right-1.5 flex items-center justify-center w-5 h-5 rounded-full text-[10px] font-bold" style="background: var(--accent); color: #fff;">2</span></button>
+                        <div id="bellPanel" class="bell-panel hidden" role="status" aria-label="Notifications panel">
+                            <div class="px-4 pt-3 pb-2 flex items-center justify-between" style="border-bottom: 1px solid var(--border-color);">
+                                <p class="text-xs font-bold" style="color: var(--text-primary);">Notifications</p>
+                                <button type="button" id="bellClear" class="text-[10px] font-bold" style="color: var(--accent);">Mark all read</button>
+                            </div>
+                            <div class="bell-item">
+                                <div class="tile tile-amber flex-shrink-0" style="width: 34px; height: 34px; border-radius: 0.65rem;"><i class="fa-solid fa-bolt text-xs"></i></div>
+                                <div><p class="text-xs font-semibold leading-snug" style="color: var(--text-primary);">Student validation is pending</p><p class="text-[10px] mt-0.5" style="color: var(--text-muted);">Collect real user evidence</p></div>
+                            </div>
+                            <div class="bell-item">
+                                <div class="tile tile-orange flex-shrink-0" style="width: 34px; height: 34px; border-radius: 0.65rem;"><i class="fa-solid fa-robot text-xs"></i></div>
+                                <div><p class="text-xs font-semibold leading-snug" style="color: var(--text-primary);">AI Mentor backend integration pending</p><p class="text-[10px] mt-0.5" style="color: var(--text-muted);">Demo answers remain available</p></div>
+                            </div>
+                            <div class="bell-item">
+                                <div class="tile tile-blue flex-shrink-0" style="width: 34px; height: 34px; border-radius: 0.65rem;"><i class="fa-solid fa-book text-xs"></i></div>
+                                <div><p class="text-xs font-semibold leading-snug" style="color: var(--text-primary);">Review the curated resource catalogue</p><p class="text-[10px] mt-0.5" style="color: var(--text-muted);">Check links before publishing</p></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VIEW: DASHBOARD -->
+            <div id="view-dashboard" class="view-section p-6 md:p-10 fade-in">
+
+                <!-- Hero banner -->
+                <div class="hero-banner mb-6 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                    <div class="relative z-10 max-w-lg">
+                        <p class="brutal-label" style="color: var(--accent); margin-bottom: 0.4rem;">Project-Based Learning · Section A</p>
+                        <h2 class="text-2xl md:text-3xl font-extrabold leading-[1.08]" style="color: var(--text-primary);">What will you learn next?</h2>
+                        <p class="text-sm mt-2" style="color: var(--text-secondary);">Set your goal, then follow a path built around your level and weekly hours.</p>
+                        <div class="flex flex-wrap gap-2 mt-4">
+                            <button type="button" class="btn-accent" onclick="switchTab('resources')">Browse resources<i class="fa-solid fa-arrow-right" style="font-size: 0.7rem;"></i></button>
+                            <button type="button" class="btn-soft" onclick="switchTab('profile')">Set learning goal<i class="fa-solid fa-compass" style="font-size: 0.7rem;"></i></button>
+                        </div>
+                    </div>
+                    <img src="assets/logo-mark.png" alt="" width="150" height="139" class="hidden md:block flex-shrink-0" style="border-radius: 1.1rem; border: 1px solid rgba(0,0,0,0.08); box-shadow: 0 18px 40px rgba(36,87,245,0.30); position: relative; z-index: 1;">
+                </div>
+
+                <!-- Featured in the vault -->
+                <div class="flex items-center justify-between mb-3">
+                    <h3 class="text-base font-bold" style="color: var(--text-primary);">Featured in the vault</h3>
+                    <button type="button" class="text-xs font-bold flex items-center gap-1.5" style="color: var(--accent);" onclick="switchTab('resources')">View all<i class="fa-solid fa-arrow-right" style="font-size: 0.6rem;"></i></button>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
+                    <a class="course-card" href="https://platform.openai.com/docs/guides/prompt-engineering" target="_blank" rel="noopener noreferrer">
+                        <div class="tile tile-orange" style="width: 3.5rem; height: 3.5rem; flex-shrink: 0; border-radius: 0.9rem;"><i class="fa-solid fa-terminal"></i></div>
+                        <div class="min-w-0">
+                            <p class="text-[10px] font-bold uppercase tracking-wider" style="color: var(--text-muted);">Documentation</p>
+                            <p class="text-sm font-bold leading-snug" style="color: var(--text-primary);">Prompt Engineering Mastery</p>
+                            <p class="text-[11px]" style="color: var(--text-muted);">Zero-shot · few-shot</p>
+                        </div>
+                    </a>
+                    <a class="course-card" href="https://tensorflow.org/tutorials" target="_blank" rel="noopener noreferrer">
+                        <div class="tile tile-blue" style="width: 3.5rem; height: 3.5rem; flex-shrink: 0; border-radius: 0.9rem;"><i class="fa-solid fa-network-wired"></i></div>
+                        <div class="min-w-0">
+                            <p class="text-[10px] font-bold uppercase tracking-wider" style="color: var(--text-muted);">Video series</p>
+                            <p class="text-sm font-bold leading-snug" style="color: var(--text-primary);">TensorFlow Crash Course</p>
+                            <p class="text-[11px]" style="color: var(--text-muted);">Neural nets from scratch</p>
+                        </div>
+                    </a>
+                    <a class="course-card" href="https://docs.python.org/3/whatsnew/3.11.html" target="_blank" rel="noopener noreferrer">
+                        <div class="tile tile-amber" style="width: 3.5rem; height: 3.5rem; flex-shrink: 0; border-radius: 0.9rem;"><i class="fa-solid fa-code"></i></div>
+                        <div class="min-w-0">
+                            <p class="text-[10px] font-bold uppercase tracking-wider" style="color: var(--text-muted);">Tutorial</p>
+                            <p class="text-sm font-bold leading-snug" style="color: var(--text-primary);">Python 3.11 Advanced</p>
+                            <p class="text-[11px]" style="color: var(--text-muted);">Async · pattern matching</p>
+                        </div>
+                    </a>
+                    <a class="course-card" href="https://en.wikipedia.org/wiki/AI_safety" target="_blank" rel="noopener noreferrer">
+                        <div class="tile tile-green" style="width: 3.5rem; height: 3.5rem; flex-shrink: 0; border-radius: 0.9rem;"><i class="fa-solid fa-shield-halved"></i></div>
+                        <div class="min-w-0">
+                            <p class="text-[10px] font-bold uppercase tracking-wider" style="color: var(--text-muted);">Guide</p>
+                            <p class="text-sm font-bold leading-snug" style="color: var(--text-primary);">AI Safety &amp; Bias Auditing</p>
+                            <p class="text-[11px]" style="color: var(--text-muted);">Ethics &amp; red-teaming</p>
+                        </div>
+                    </a>
+                    <a class="course-card" href="https://www.promptingguide.ai/" target="_blank" rel="noopener noreferrer">
+                        <div class="tile tile-purple" style="width: 3.5rem; height: 3.5rem; flex-shrink: 0; border-radius: 0.9rem;"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                        <div class="min-w-0">
+                            <p class="text-[10px] font-bold uppercase tracking-wider" style="color: var(--text-muted);">Methodology</p>
+                            <p class="text-sm font-bold leading-snug" style="color: var(--text-primary);">The Art of Vibe Coding</p>
+                            <p class="text-[11px]" style="color: var(--text-muted);">AI-assisted development</p>
+                        </div>
+                    </a>
+                    <a class="course-card" href="https://fastapi.tiangolo.com/tutorial/" target="_blank" rel="noopener noreferrer">
+                        <div class="tile tile-cyan" style="width: 3.5rem; height: 3.5rem; flex-shrink: 0; border-radius: 0.9rem;"><i class="fa-solid fa-layer-group"></i></div>
+                        <div class="min-w-0">
+                            <p class="text-[10px] font-bold uppercase tracking-wider" style="color: var(--text-muted);">Stack</p>
+                            <p class="text-sm font-bold leading-snug" style="color: var(--text-primary);">React + FastAPI Basics</p>
+                            <p class="text-[11px]" style="color: var(--text-muted);">React · Python · FastAPI</p>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Stats strip -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+                    <div class="glass-card p-4"><p class="text-[11px] mb-1" style="color: var(--text-muted);">Project progress</p><p class="text-2xl font-extrabold" style="color: var(--text-primary);">Not linked</p><p class="text-[10px]" style="color: var(--text-muted);">Connect saved roadmap progress</p></div>
+                    <div class="glass-card p-4"><p class="text-[11px] mb-1" style="color: var(--text-muted);">Resource catalogue</p><p class="text-2xl font-extrabold" style="color: var(--text-primary);">Demo</p><p class="text-[10px]" style="color: var(--text-muted);">Curated examples for review</p></div>
+                    <div class="glass-card p-4"><p class="text-[11px] mb-1" style="color: var(--text-muted);">AI Mentor</p><p class="text-2xl font-extrabold" style="color: var(--text-primary);">Demo</p><p class="text-[10px]" style="color: var(--text-muted);">Backend integration pending</p></div>
+                    <div class="glass-card p-4"><p class="text-[11px] mb-1" style="color: var(--text-muted);">User validation</p><p class="text-2xl font-extrabold" style="color: var(--text-primary);">Pending</p><p class="text-[10px]" style="color: var(--text-muted);">Run and document real tests</p></div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Study plan -->
+                    <div class="glass-card p-6">
+                        <h3 class="text-base font-bold mb-4" style="color: var(--text-primary);">Smart Study Plan</h3>
+                        <ul class="space-y-3">
+                            <li class="flex items-center justify-between gap-3 p-3 rounded-xl" style="background: var(--bg-tertiary);">
+                                <div class="flex items-center gap-3 min-w-0"><span class="w-2 h-2 rounded-full flex-shrink-0" style="background: var(--accent);"></span><span class="text-sm truncate" style="color: var(--text-secondary);">Review Python 3.11 Decorators</span></div>
+                                <span class="text-[10px] font-bold px-2 py-1 rounded-full flex-shrink-0" style="background: var(--accent-soft); color: var(--accent);">PENDING</span>
+                            </li>
+                            <li class="flex items-center justify-between gap-3 p-3 rounded-xl" style="background: var(--bg-tertiary);">
+                                <div class="flex items-center gap-3 min-w-0"><span class="w-2 h-2 rounded-full flex-shrink-0" style="background: var(--accent-purple);"></span><span class="text-sm truncate" style="color: var(--text-secondary);">Complete AI Safety &amp; Bias Module</span></div>
+                                <span class="text-[10px] font-bold px-2 py-1 rounded-full flex-shrink-0" style="background: #f3eaff; color: var(--accent-purple);">IN PROGRESS</span>
+                            </li>
+                            <li class="flex items-center justify-between gap-3 p-3 rounded-xl opacity-70" style="background: var(--bg-tertiary);">
+                                <div class="flex items-center gap-3 min-w-0"><span class="w-2 h-2 rounded-full flex-shrink-0" style="background: var(--accent-green);"></span><span class="text-sm truncate line-through" style="color: var(--text-secondary);">Vibe Coding Basics</span></div>
+                                <span class="text-[10px] font-bold px-2 py-1 rounded-full flex-shrink-0" style="background: #e9fbf0; color: var(--accent-green);">DONE</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- AI suggestion -->
+                    <div class="glass-card p-6 flex flex-col">
+                        <div class="flex items-center gap-2 mb-3">
+                            <i class="fa-solid fa-wand-magic-sparkles" style="color: var(--accent);"></i>
+                            <h3 class="text-base font-bold" style="color: var(--text-primary);">AI Suggestion</h3>
+                        </div>
+                        <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">Example next action: review the Python FastAPI deployment guide and add deployment as a roadmap task.</p>
+                        <button type="button" class="btn-accent mt-4 self-start" onclick="switchTab('resources')">View recommendation<i class="fa-solid fa-arrow-right" style="font-size: 0.7rem;"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VIEW: STUDENT LEARNING PROFILE -->
+            <div id="view-profile" class="view-section hidden p-6 md:p-10 fade-in">
+                <header class="mb-8">
+                    <p class="brutal-label mb-2">Student requirements</p>
+                    <h2 class="text-3xl font-bold mb-2" style="color: var(--text-primary);">Build your learning profile</h2>
+                    <p class="max-w-3xl" style="color: var(--text-muted);">Tell Digital Ace what you want to learn, what you already know, and how much time you can give each week. The prototype ranks curated resources using visible rules.</p>
+                </header>
+
+                <div class="grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_minmax(300px,0.8fr)] gap-6">
+                    <form id="profileForm" class="glass-card p-6 md:p-8" novalidate>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                            <div class="field">
+                                <label for="profileGoal">Your learning / career goal</label>
+                                <select id="profileGoal" name="goal" required class="w-full px-3 py-3 rounded-lg text-sm" style="background: var(--color-surface-elevated); border: 1px solid var(--color-border); color: var(--color-foreground);">
+                                    <option value="data-analyst">Data Analyst</option>
+                                    <option value="web-dev">Web Developer</option>
+                                    <option value="software-dev">Software Developer</option>
+                                    <option value="ai-ml">AI / Machine Learning</option>
+                                    <option value="undecided">Explore options</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label for="profileLevel">Current level</label>
+                                <select id="profileLevel" name="level" required class="w-full px-3 py-3 rounded-lg text-sm" style="background: var(--color-surface-elevated); border: 1px solid var(--color-border); color: var(--color-foreground);">
+                                    <option value="beginner">Beginner</option>
+                                    <option value="intermediate">Intermediate</option>
+                                    <option value="advanced">Advanced</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label for="profileHours">Time available per week</label>
+                                <select id="profileHours" name="hours" required class="w-full px-3 py-3 rounded-lg text-sm" style="background: var(--color-surface-elevated); border: 1px solid var(--color-border); color: var(--color-foreground);">
+                                    <option value="3">1–3 hours</option>
+                                    <option value="6" selected>4–6 hours</option>
+                                    <option value="10">7–10 hours</option>
+                                    <option value="14">10+ hours</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label for="profileFormat">Preferred learning format</label>
+                                <select id="profileFormat" name="format" required class="w-full px-3 py-3 rounded-lg text-sm" style="background: var(--color-surface-elevated); border: 1px solid var(--color-border); color: var(--color-foreground);">
+                                    <option value="docs">Documentation / reading</option>
+                                    <option value="video">Videos</option>
+                                    <option value="project">Hands-on projects</option>
+                                    <option value="mixed" selected>A mix of formats</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label for="profileBudget">Resource budget</label>
+                                <select id="profileBudget" name="budget" required class="w-full px-3 py-3 rounded-lg text-sm" style="background: var(--color-surface-elevated); border: 1px solid var(--color-border); color: var(--color-foreground);">
+                                    <option value="free" selected>Free resources only</option>
+                                    <option value="any">Free or paid</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label for="profileLanguage">Preferred explanation language</label>
+                                <select id="profileLanguage" name="language" required class="w-full px-3 py-3 rounded-lg text-sm" style="background: var(--color-surface-elevated); border: 1px solid var(--color-border); color: var(--color-foreground);">
+                                    <option value="english">English</option>
+                                    <option value="hinglish" selected>Hinglish</option>
+                                    <option value="either">Either</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="field mt-2">
+                            <label for="knownSkills">Skills you already know (comma-separated)</label>
+                            <input id="knownSkills" name="knownSkills" type="text" maxlength="300" placeholder="Example: Excel, Python basics" class="w-full px-3 py-3 rounded-lg text-sm" style="background: var(--color-surface-elevated); border: 1px solid var(--color-border); color: var(--color-foreground);">
+                            <p class="text-xs mt-1" style="color: var(--text-muted);">Optional. This helps the recommender avoid prioritising topics you have already covered.</p>
+                        </div>
+                        <button type="submit" class="btn-accent mt-2">Save profile &amp; recommend resources<i class="fa-solid fa-arrow-right"></i></button>
+                        <p id="profileSaveStatus" class="text-xs mt-3" role="status" aria-live="polite" style="color: var(--text-muted);">Your demo profile is saved in this browser only.</p>
+                    </form>
+
+                    <section class="glass-card p-6 md:p-8" aria-labelledby="recommendationTitle">
+                        <p class="brutal-label mb-2">Recommendation engine · v0</p>
+                        <h3 id="recommendationTitle" class="text-xl font-bold mb-2" style="color: var(--text-primary);">Your recommended starting points</h3>
+                        <p class="text-sm mb-5" style="color: var(--text-muted);">Recommendations are ranked from a curated resource list. Each result includes a reason and a direct learning link.</p>
+                        <div id="recommendationResults" class="space-y-3" aria-live="polite">
+                            <div class="p-4 rounded-xl" style="background: var(--color-surface-elevated); border: 1px dashed var(--color-border);">
+                                <p class="text-sm font-semibold" style="color: var(--text-primary);">Complete your profile to see recommendations.</p>
+                                <p class="text-xs mt-1" style="color: var(--text-muted);">The algorithm is rule-based in this prototype; AI explanations will be added through the secured backend.</p>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <div class="glass-card p-5 mt-6">
+                    <h3 class="font-semibold mb-2" style="color: var(--text-primary);">How the recommendation score works</h3>
+                    <p class="text-sm" style="color: var(--text-muted);">Goal match (25) + missing-skill relevance (25) + level fit (20) + weekly-time fit (15) + learning-format fit (10) + free-resource fit (5) = 100 points. This transparent baseline is testable and can later be compared with AI-generated recommendations.</p>
+                </div>
+            </div>
+
+            <!-- VIEW: AI CHAT MENTOR -->
+            <div id="view-chat" class="view-section hidden h-full flex flex-col fade-in relative">
+                <div class="p-6 border-b glass z-10" style="border-color: var(--border-color);">
+                    <div class="flex items-center gap-3">
+                        <img src="assets/logo-mark.png" alt="" width="40" height="37" style="border-radius: 6px; border: 1.5px solid var(--border-color); object-fit: cover;">
+                        <div>
+                            <h2 class="text-2xl font-bold" style="color: var(--text-primary);">Digital Ace Mentor</h2>
+                            <p id="mentorMode" class="text-sm" style="color: var(--accent); font-family: 'JetBrains Mono', monospace; font-size: 0.66rem; letter-spacing: 0.1em; text-transform: uppercase;">Scripted mentor — tap the key icon for live AI</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="chat-container" class="flex-grow p-6 overflow-y-auto space-y-6 scroll-smooth pb-32">
+                    <div class="flex gap-4">
+                        <img src="assets/logo-mark.png" alt="Digital Ace" width="32" height="30" style="border-radius: 8px; border: 1.5px solid var(--border-color); object-fit: cover; flex-shrink: 0; margin-top: 0.25rem;">
+                        <div class="glass-card border rounded-2xl rounded-tl-none p-4 max-w-[80%] text-sm shadow-md" style="border-color: var(--border-color); color: var(--text-secondary);">
+                            Hello! I'm your Digital Ace learning companion. I can help with Python programming, AI implementation, prompt engineering, project workflows, or tell you about our 7-step journey from empathise to MVP. What do you need?
+                        </div>
+                    </div>
+                </div>
+
+                <div class="no-print absolute bottom-0 left-0 right-0 p-4" style="background: linear-gradient(to top, var(--bg-primary), transparent);">
+                    <form id="chatForm" class="relative max-w-4xl mx-auto flex items-end gap-2">
+                        <textarea id="chatInput" rows="1" class="w-full glass border rounded-2xl pl-4 pr-12 py-4 focus:outline-none focus:border-sky-500 focus:ring-1 focus:ring-sky-500 resize-none overflow-hidden shadow-lg text-sm" style="border-color: var(--border-color); color: var(--text-primary); background: var(--glass-bg);" placeholder="Ask about Python, AI, study plan, or the project journey..." oninput="this.style.height = ''; this.style.height = this.scrollHeight + 'px'"></textarea>
+                        <button type="submit" aria-label="Send message" class="absolute right-3 bottom-3 w-10 h-10 bg-sky-600 hover:bg-sky-500 rounded-xl flex items-center justify-center text-white transition-colors">
+                            <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- VIEW: RESOURCES VAULT -->
+            <div id="view-resources" class="view-section hidden p-6 md:p-10 fade-in">
+                <header class="mb-10 flex flex-col md:flex-row md:items-end justify-between gap-4">
+                    <div>
+                        <h2 class="text-3xl font-bold mb-2" style="color: var(--text-primary);">Resources Vault 📚</h2>
+                        <p style="color: var(--text-muted);">Curated materials to master your tech stack — from the Digital Ace project.</p>
+                    </div>
+                    <div class="flex gap-2 w-full md:w-auto">
+                        <input type="text" id="resourceSearch" aria-label="Search resources" placeholder="Search resources..." class="glass border text-sm rounded-lg px-4 py-2 w-full md:w-64 focus:border-[var(--color-primary)] focus:outline-none" style="border-color: var(--border-color); color: var(--text-primary); background: var(--color-surface-elevated);">
+                    </div>
+                </header>
+
+                <!-- Category: AI & ML -->
+                <div class="mb-10">
+                    <h3 class="text-xl font-bold text-sky-500 mb-4 border-b pb-2 flex items-center gap-2" style="border-color: var(--border-color);"><i class="fa-solid fa-brain"></i> Artificial Intelligence & Machine Learning</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="ai-resources">
+                        <div class="glass-card p-5 rounded-xl flex flex-col h-full cursor-pointer group resource-card" data-tags="prompt,engineering,ai,workflow">
+                            <div class="text-xs font-mono mb-2 skill-tag ai">DOCUMENTATION</div>
+                            <h4 class="text-lg font-bold mb-2 group-hover:text-sky-500 transition-colors" style="color: var(--text-primary);">Prompt Engineering Mastery</h4>
+                            <p class="text-sm flex-grow mb-4" style="color: var(--text-muted);">Structured prompting, AI workflows, zero-shot vs few-shot techniques.</p>
+                            <a href="https://platform.openai.com/docs/guides/prompt-engineering" target="_blank" rel="noopener noreferrer" class="w-full py-2 text-center bg-slate-100 hover:bg-sky-600 border border-slate-200 hover:border-transparent rounded-lg text-sm text-sky-700 hover:text-white transition-all">Access Course</a>
+                        </div>
+                        <div class="glass-card p-5 rounded-xl flex flex-col h-full cursor-pointer group resource-card" data-tags="tensorflow,neural,network,python">
+                            <div class="text-xs font-mono mb-2 skill-tag tech">VIDEO SERIES</div>
+                            <h4 class="text-lg font-bold mb-2 group-hover:text-sky-500 transition-colors" style="color: var(--text-primary);">TensorFlow Crash Course</h4>
+                            <p class="text-sm flex-grow mb-4" style="color: var(--text-muted);">Build and train your first neural network from scratch using Python.</p>
+                            <a href="https://tensorflow.org/tutorials" target="_blank" rel="noopener noreferrer" class="w-full py-2 text-center bg-slate-100 hover:bg-sky-600 border border-slate-200 hover:border-transparent rounded-lg text-sm text-sky-700 hover:text-white transition-all">Watch Now</a>
+                        </div>
+                        <div class="glass-card p-5 rounded-xl flex flex-col h-full cursor-pointer group resource-card" data-tags="ai,safety,bias,ethics">
+                            <div class="text-xs font-mono mb-2 skill-tag ai">GUIDE</div>
+                            <h4 class="text-lg font-bold mb-2 group-hover:text-sky-500 transition-colors" style="color: var(--text-primary);">AI Safety & Bias Auditing</h4>
+                            <p class="text-sm flex-grow mb-4" style="color: var(--text-muted);">Model benchmark evaluation and ethical AI deployment guidelines.</p>
+                            <a href="https://en.wikipedia.org/wiki/AI_safety" target="_blank" rel="noopener noreferrer" class="w-full py-2 text-center bg-slate-100 hover:bg-sky-600 border border-slate-200 hover:border-transparent rounded-lg text-sm text-sky-700 hover:text-white transition-all">Read Guide</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category: Development & Vibe Coding -->
+                <div class="mb-10">
+                    <h3 class="text-xl font-bold text-green-500 mb-4 border-b pb-2 flex items-center gap-2" style="border-color: var(--border-color);"><i class="fa-solid fa-code"></i> Programming & Vibe Coding</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="dev-resources">
+                        <div class="glass-card p-5 rounded-xl flex flex-col h-full cursor-pointer group resource-card" data-tags="python,advanced,async,pattern-matching">
+                            <div class="text-xs font-mono mb-2 skill-tag tech">TUTORIAL</div>
+                            <h4 class="text-lg font-bold mb-2 group-hover:text-sky-500 transition-colors" style="color: var(--text-primary);">Python 3.11 Advanced Features</h4>
+                            <p class="text-sm flex-grow mb-4" style="color: var(--text-muted);">Data processing, advanced logic, pattern matching, async automation.</p>
+                            <a href="https://docs.python.org/3/whatsnew/3.11.html" target="_blank" rel="noopener noreferrer" class="w-full py-2 text-center bg-slate-100 hover:bg-sky-600 border border-slate-200 hover:border-transparent rounded-lg text-sm text-sky-700 hover:text-white transition-all">Start Coding</a>
+                        </div>
+                        <div class="glass-card p-5 rounded-xl flex flex-col h-full cursor-pointer group resource-card" data-tags="vibe,coding,ai,assisted,development">
+                            <div class="text-xs font-mono mb-2 skill-tag tech">METHODOLOGY</div>
+                            <h4 class="text-lg font-bold mb-2 group-hover:text-sky-500 transition-colors" style="color: var(--text-primary);">The Art of Vibe Coding</h4>
+                            <p class="text-sm flex-grow mb-4" style="color: var(--text-muted);">AI-assisted development to generate, refactor, and debug code iteratively.</p>
+                            <a href="https://www.promptingguide.ai/" target="_blank" rel="noopener noreferrer" class="w-full py-2 text-center bg-slate-100 hover:bg-sky-600 border border-slate-200 hover:border-transparent rounded-lg text-sm text-sky-700 hover:text-white transition-all">Explore</a>
+                        </div>
+                        <div class="glass-card p-5 rounded-xl flex flex-col h-full cursor-pointer group resource-card" data-tags="react,stack,python,fastapi,api">
+                            <div class="text-xs font-mono mb-2 skill-tag tech">STACK</div>
+                            <h4 class="text-lg font-bold mb-2 group-hover:text-sky-500 transition-colors" style="color: var(--text-primary);">React + FastAPI Basics</h4>
+                            <p class="text-sm flex-grow mb-4" style="color: var(--text-muted);">React frontend connected to a Python FastAPI backend.</p>
+                            <a href="https://fastapi.tiangolo.com/tutorial/" target="_blank" rel="noopener noreferrer" class="w-full py-2 text-center bg-slate-100 hover:bg-sky-600 border border-slate-200 hover:border-transparent rounded-lg text-sm text-sky-700 hover:text-white transition-all">View Docs</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category: Project Specific -->
+                <div class="mb-10">
+                    <h3 class="text-xl font-bold text-amber-500 mb-4 border-b pb-2 flex items-center gap-2" style="border-color: var(--border-color);"><i class="fa-solid fa-project-diagram"></i> Digital Ace Project Resources</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="project-resources">
+                        <div class="glass-card p-5 rounded-xl flex flex-col h-full cursor-pointer group resource-card" data-tags="react,frontend,ui,components">
+                            <div class="text-xs font-mono mb-2 skill-tag tech">FRONTEND</div>
+                            <h4 class="text-lg font-bold mb-2 group-hover:text-sky-500 transition-colors" style="color: var(--text-primary);">React.js Component Library</h4>
+                            <p class="text-sm flex-grow mb-4" style="color: var(--text-muted);">Reusable UI components built for Digital Ace dashboard.</p>
+                            <a href="https://react.dev/learn" target="_blank" rel="noopener noreferrer" class="w-full py-2 text-center bg-slate-100 hover:bg-sky-600 border border-slate-200 hover:border-transparent rounded-lg text-sm text-sky-700 hover:text-white transition-all">View Components</a>
+                        </div>
+                        <div class="glass-card p-5 rounded-xl flex flex-col h-full cursor-pointer group resource-card" data-tags="python,fastapi,backend,api">
+                            <div class="text-xs font-mono mb-2 skill-tag tech">BACKEND</div>
+                            <h4 class="text-lg font-bold mb-2 group-hover:text-sky-500 transition-colors" style="color: var(--text-primary);">Python FastAPI Architecture</h4>
+                            <p class="text-sm flex-grow mb-4" style="color: var(--text-muted);">REST API design, request validation and Python service integration.</p>
+                            <a href="https://fastapi.tiangolo.com/" target="_blank" rel="noopener noreferrer" class="w-full py-2 text-center bg-slate-100 hover:bg-sky-600 border border-slate-200 hover:border-transparent rounded-lg text-sm text-sky-700 hover:text-white transition-all">View API Docs</a>
+                        </div>
+                        <div class="glass-card p-5 rounded-xl flex flex-col h-full cursor-pointer group resource-card" data-tags="deployment,vercel,render,ci,cd">
+                            <div class="text-xs font-mono mb-2 skill-tag tech">DEPLOYMENT</div>
+                            <h4 class="text-lg font-bold mb-2 group-hover:text-sky-500 transition-colors" style="color: var(--text-primary);">Vercel & Render Deployment</h4>
+                            <p class="text-sm flex-grow mb-4" style="color: var(--text-muted);">CI/CD pipelines, environment config, production deployment.</p>
+                            <a href="https://vercel.com/docs" target="_blank" rel="noopener noreferrer" class="w-full py-2 text-center bg-slate-100 hover:bg-sky-600 border border-slate-200 hover:border-transparent rounded-lg text-sm text-sky-700 hover:text-white transition-all">Deploy Guide</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VIEW: PROJECT JOURNEY (7 Steps) -->
+            <div id="view-journey" class="view-section hidden p-6 md:p-10 fade-in">
+                <div class="text-center mb-12 slide-in-left">
+                    <h2 class="text-4xl font-bold gradient-text mb-4">Project Journey</h2>
+                    <p class="max-w-2xl mx-auto" style="color: var(--text-muted);">From identifying genuine real-world challenges to deploying a functional AI-assisted application. The complete 7-step journey of <span class="font-semibold" style="color: var(--text-primary);">Digital Ace</span>.</p>
+                </div>
+
+                <div class="max-w-4xl mx-auto space-y-8">
+                    <!-- Step 1: Empathise -->
+                    <div class="journey-step glass-card p-8 rounded-2xl relative overflow-hidden border-l-4 border-l-sky-500 slide-in-left">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-sky-500/10 rounded-bl-full -z-10"></div>
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 rounded-full bg-sky-500/15 flex items-center justify-center text-sky-500 font-bold text-lg">1</div>
+                            <h3 class="text-2xl font-bold" style="color: var(--text-primary);">Empathise & Discover</h3>
+                        </div>
+                        <p class="mb-4" style="color: var(--text-secondary);"><strong>Understanding the User:</strong> Before building the solution, we first understand the real people and the real problem.</p>
+                        <ul class="list-disc list-inside text-sm space-y-2 pl-4" style="color: var(--text-muted);">
+                            <li>Identify the Real Problem — Understand genuine real-world challenges</li>
+                            <li>Understand the User — Know who is affected and in what situations</li>
+                            <li>Break Into Requirements — Convert the problem into clear requirements</li>
+                            <li>Define Tech Specifications — Identify technology, features and constraints</li>
+                            <li>Explore an AI Solution — Use AI tools to ideate, analyze and design</li>
+                        </ul>
+                        <div class="mt-4 p-3 rounded-lg" style="background: rgba(14,165,233,0.1); border: 1px solid rgba(14,165,233,0.2);">
+                            <p class="text-sm text-sky-700"><strong>Key Insight:</strong> A good solution starts with a clearly understood real-world problem.</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Define Problem -->
+                    <div class="journey-step glass-card p-8 rounded-2xl border-l-4 border-l-purple-500 slide-in-right">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 rounded-full bg-purple-500/15 flex items-center justify-center text-purple-500 font-bold text-lg">2</div>
+                            <h3 class="text-2xl font-bold" style="color: var(--text-primary);">Define the Problem</h3>
+                        </div>
+                        <p class="mb-4" style="color: var(--text-secondary);"><strong>From User Insights to a Clear Problem Statement:</strong></p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                            <div class="p-4 rounded-lg" style="background: var(--bg-tertiary); border: 1px solid var(--border-color);">
+                                <h4 class="font-semibold mb-2 flex items-center gap-2" style="color: var(--text-primary);"><i class="fa-solid fa-user text-purple-500"></i> WHO?</h4>
+                                <p class="text-sm" style="color: var(--text-muted);">Students struggling to find reliable, centralized guidance</p>
+                            </div>
+                            <div class="p-4 rounded-lg" style="background: var(--bg-tertiary); border: 1px solid var(--border-color);">
+                                <h4 class="font-semibold mb-2 flex items-center gap-2" style="color: var(--text-primary);"><i class="fa-solid fa-question text-purple-500"></i> WHAT?</h4>
+                                <p class="text-sm" style="color: var(--text-muted);">Scattered information, no personalized AI mentorship</p>
+                            </div>
+                            <div class="p-4 rounded-lg" style="background: var(--bg-tertiary); border: 1px solid var(--border-color);">
+                                <h4 class="font-semibold mb-2 flex items-center gap-2" style="color: var(--text-primary);"><i class="fa-solid fa-location-dot text-purple-500"></i> WHERE?</h4>
+                                <p class="text-sm" style="color: var(--text-muted);">Academic environment — coursework, projects, career prep</p>
+                            </div>
+                            <div class="p-4 rounded-lg" style="background: var(--bg-tertiary); border: 1px solid var(--border-color);">
+                                <h4 class="font-semibold mb-2 flex items-center gap-2" style="color: var(--text-primary);"><i class="fa-solid fa-clock text-purple-500"></i> WHEN?</h4>
+                                <p class="text-sm" style="color: var(--text-muted);">Throughout academic journey — especially during projects</p>
+                            </div>
+                        </div>
+                        <div class="p-4 rounded-lg" style="background: var(--bg-tertiary); border: 1px solid var(--border-color);">
+                            <h4 class="font-semibold mb-2 flex items-center gap-2" style="color: var(--text-primary);"><i class="fa-solid fa-exclamation-triangle text-purple-500"></i> WHY?</h4>
+                            <p class="text-sm" style="color: var(--text-muted);">Existing solutions are fragmented, unreliable, or not AI-driven</p>
+                        </div>
+                        <div class="mt-4 p-3 rounded-lg" style="background: rgba(168,85,247,0.1); border: 1px solid rgba(168,85,247,0.2);">
+                            <p class="text-sm text-purple-700"><strong>Final Statement:</strong> "I need personalized guidance in one place." — Students</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Brainstorm & Prioritize -->
+                    <div class="journey-step glass-card p-8 rounded-2xl border-l-4 border-l-cyan-500 slide-in-left">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 rounded-full bg-cyan-500/15 flex items-center justify-center text-cyan-500 font-bold text-lg">3</div>
+                            <h3 class="text-2xl font-bold" style="color: var(--text-primary);">Brainstorm & Prioritize</h3>
+                        </div>
+                        <p class="mb-4" style="color: var(--text-secondary);">Explored 6 ideas, evaluated on User Value, Feasibility, Innovation, Impact, Sustainability.</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 mb-4">
+                            <div class="p-3 rounded-lg" style="background: var(--bg-tertiary); border: 1px solid var(--border-color);">
+                                <h4 class="font-semibold" style="color: var(--text-primary);">AI Study Assistant</h4>
+                                <p class="text-xs" style="color: var(--text-muted);">Personalized doubt solving & study material</p>
+                            </div>
+                            <div class="p-3 rounded-lg" style="background: var(--bg-tertiary); border: 1px solid var(--border-color);">
+                                <h4 class="font-semibold" style="color: var(--text-primary);">Collaboration Hub</h4>
+                                <p class="text-xs" style="color: var(--text-muted);">Connects students for notes & peer learning</p>
+                            </div>
+                            <div class="p-3 rounded-lg" style="background: var(--bg-tertiary); border: 1px solid var(--border-color);">
+                                <h4 class="font-semibold" style="color: var(--text-primary);">Smart Campus Organizer</h4>
+                                <p class="text-xs" style="color: var(--text-muted);">Manages timetables, events & reminders</p>
+                            </div>
+                            <div class="p-3 rounded-lg" style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-color: rgba(6,182,212,0.3);">
+                                <h4 class="font-semibold text-cyan-500">Resource Recommender ⭐</h4>
+                                <p class="text-xs" style="color: var(--text-muted);">AI-based suggestions for books & tools</p>
+                            </div>
+                            <div class="p-3 rounded-lg" style="background: var(--bg-tertiary); border: 1px solid var(--border-color);">
+                                <h4 class="font-semibold" style="color: var(--text-primary);">Performance Tracker</h4>
+                                <p class="text-xs" style="color: var(--text-muted);">Tracks progress with improvement tips</p>
+                            </div>
+                            <div class="p-3 rounded-lg" style="background: var(--bg-tertiary); border: 1px solid var(--border-color);">
+                                <h4 class="font-semibold" style="color: var(--text-primary);">Career Guidance Advisor</h4>
+                                <p class="text-xs" style="color: var(--text-muted);">Suggests internships & career paths</p>
+                            </div>
+                        </div>
+                        <div class="p-3 rounded-lg" style="background: rgba(6,182,212,0.1); border: 1px solid rgba(6,182,212,0.3);">
+                            <p class="text-sm text-cyan-700"><strong>Selected:</strong> Digital Ace — AI-powered student support companion. Highest user value, feasible, impactful.</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 4: Customer Journey -->
+                    <div class="journey-step glass-card p-8 rounded-2xl border-l-4 border-l-green-500 slide-in-right">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 rounded-full bg-green-500/15 flex items-center justify-center text-green-500 font-bold text-lg">4</div>
+                            <h3 class="text-2xl font-bold" style="color: var(--text-primary);">Customer Journey Mapping</h3>
+                        </div>
+                        <p class="mb-4" style="color: var(--text-secondary);">Mapped user touchpoints from problem awareness to advocacy.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 rounded-full text-xs font-medium" style="background: rgba(16,185,129,0.15); color: var(--accent-green); border: 1px solid rgba(16,185,129,0.3);">Awareness</span>
+                            <span class="px-3 py-1 rounded-full text-xs font-medium" style="background: rgba(16,185,129,0.15); color: var(--accent-green); border: 1px solid rgba(16,185,129,0.3);">Consideration</span>
+                            <span class="px-3 py-1 rounded-full text-xs font-medium" style="background: rgba(16,185,129,0.15); color: var(--accent-green); border: 1px solid rgba(16,185,129,0.3);">Onboarding</span>
+                            <span class="px-3 py-1 rounded-full text-xs font-medium" style="background: rgba(16,185,129,0.15); color: var(--accent-green); border: 1px solid rgba(16,185,129,0.3);">Active Use</span>
+                            <span class="px-3 py-1 rounded-full text-xs font-medium" style="background: rgba(16,185,129,0.15); color: var(--accept-green); border: 1px solid rgba(16,185,129,0.3);">Retention</span>
+                            <span class="px-3 py-1 rounded-full text-xs font-medium" style="background: rgba(16,185,129,0.15); color: var(--accent-green); border: 1px solid rgba(16,185,129,0.3);">Advocacy</span>
+                        </div>
+                    </div>
+
+                    <!-- Step 5: Requirements -->
+                    <div class="journey-step glass-card p-8 rounded-2xl border-l-4 border-l-amber-500 slide-in-left">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 rounded-full bg-amber-500/15 flex items-center justify-center text-amber-500 font-bold text-lg">5</div>
+                            <h3 class="text-2xl font-bold" style="color: var(--text-primary);">Requirements & Specifications</h3>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="p-4 rounded-lg" style="background: var(--bg-tertiary); border: 1px solid var(--border-color);">
+                                <h4 class="font-semibold mb-2 flex items-center gap-2" style="color: var(--text-primary);"><i class="fa-solid fa-list-check text-amber-500"></i> Functional</h4>
+                                <ul class="text-sm space-y-1" style="color: var(--text-muted);">
+                                    <li>• AI doubt-solving & resource recommendation</li>
+                                    <li>• Smart schedule & deadline reminders</li>
+                                    <li>• Collaboration hub for group study</li>
+                                    <li>• Progress tracking & insights</li>
+                                    <li>• AI career guidance & skill advisor</li>
+                                </ul>
+                            </div>
+                            <div class="p-4 rounded-lg" style="background: var(--bg-tertiary); border: 1px solid var(--border-color);">
+                                <h4 class="font-semibold mb-2 flex items-center gap-2" style="color: var(--text-primary);"><i class="fa-solid fa-cog text-amber-500"></i> Non-Functional</h4>
+                                <ul class="text-sm space-y-1" style="color: var(--text-muted);">
+                                    <li>• Real-time response < 2s</li>
+                                    <li>• 99.9% uptime</li>
+                                    <li>• Data privacy & security</li>
+                                    <li>• Mobile-responsive design</li>
+                                    <li>• Accessible (WCAG 2.1 AA)</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 6: Model the System -->
+                    <div class="journey-step glass-card p-8 rounded-2xl border-l-4 border-l-pink-500 slide-in-right">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 rounded-full bg-pink-500/15 flex items-center justify-center text-pink-500 font-bold text-lg">6</div>
+                            <h3 class="text-2xl font-bold" style="color: var(--text-primary);">Model the System</h3>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="p-4 rounded-lg" style="background: var(--bg-tertiary); border: 1px solid var(--border-color);">
+                                <h4 class="font-semibold mb-2 flex items-center gap-2" style="color: var(--text-primary);"><i class="fa-solid fa-database text-pink-500"></i> Data Model</h4>
+                                <p class="text-sm" style="color: var(--text-muted);">Profiles, Resources, Skills, Roadmaps, Progress and Feedback — PostgreSQL tables</p>
+                            </div>
+                            <div class="p-4 rounded-lg" style="background: var(--bg-tertiary); border: 1px solid var(--border-color);">
+                                <h4 class="font-semibold mb-2 flex items-center gap-2" style="color: var(--text-primary);"><i class="fa-solid fa-sitemap text-pink-500"></i> App Architecture</h4>
+                                <p class="text-sm" style="color: var(--text-muted);">React + TypeScript (Frontend) ↔ Python FastAPI (Backend) ↔ Supabase PostgreSQL/Auth ↔ AI provider API</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 7: MVP -->
+                    <div class="journey-step glass-card p-8 rounded-2xl border-l-4 border-l-red-500 slide-in-left">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 rounded-full bg-red-500/15 flex items-center justify-center text-red-500 font-bold text-lg">7</div>
+                            <h3 class="text-2xl font-bold" style="color: var(--text-primary);">Digital Ace MVP — Build, Test & Validate</h3>
+                        </div>
+                        <p class="mb-4" style="color: var(--text-secondary);">Prototype direction: complete core features, then test with target students and document the evidence before claiming real-world impact.</p>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+                            <div class="p-4 rounded-lg text-center" style="background: var(--bg-tertiary); border: 1px solid var(--border-color);">
+                                <h4 class="text-2xl font-bold text-sky-500">React.js</h4>
+                                <p class="text-xs" style="color: var(--text-muted);">Frontend</p>
+                            </div>
+                            <div class="p-4 rounded-lg text-center" style="background: var(--bg-tertiary); border: 1px solid var(--border-color);">
+                                <h4 class="text-2xl font-bold text-green-500">FastAPI</h4>
+                                <p class="text-xs" style="color: var(--text-muted);">Python backend</p>
+                            </div>
+                            <div class="p-4 rounded-lg text-center" style="background: var(--bg-tertiary); border: 1px solid var(--border-color);">
+                                <h4 class="text-2xl font-bold text-amber-500">Supabase</h4>
+                                <p class="text-xs" style="color: var(--text-muted);">PostgreSQL + Auth</p>
+                            </div>
+                            <div class="p-4 rounded-lg text-center" style="background: var(--bg-tertiary); border: 1px solid var(--border-color);">
+                                <h4 class="text-2xl font-bold text-purple-500">OpenAI / Gemini</h4>
+                                <p class="text-xs" style="color: var(--text-muted);">AI Integration</p>
+                            </div>
+                            <div class="p-4 rounded-lg text-center" style="background: var(--bg-tertiary); border: 1px solid var(--border-color);">
+                                <h4 class="text-2xl font-bold text-blue-500">Render / Vercel</h4>
+                                <p class="text-xs" style="color: var(--text-muted);">Deployment</p>
+                            </div>
+                        </div>
+                        <blockquote class="border-l-2 pl-4 italic text-sm" style="border-color: var(--accent-red); color: var(--text-muted);">
+                            "We didn't start by building an application. We started by understanding a real problem, converting findings into requirements, and modeling how the solution could address them."
+                        </blockquote>
+                    </div>
+
+                    <!-- Final Thank You -->
+                    <div class="text-center mt-16 slide-in-left">
+                        <h2 class="text-3xl font-bold gradient-text mb-4">Thank You</h2>
+                        <p class="text-lg mb-8" style="color: var(--text-muted);">Let's Build a Brighter Tomorrow, Together.</p>
+                        <p class="text-sm" style="color: var(--text-muted);">DIGITAL ACE | Team: Aradhya Gupta · Aayush Sharma · Aditya Mishra · Anubhav Sharma · Ankush Gupta | Section A</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VIEW: METRICS & IMPACT -->
+            <div id="view-metrics" class="view-section hidden p-6 md:p-10 fade-in">
+                <header class="mb-10">
+                    <h2 class="text-3xl font-bold mb-2" style="color: var(--text-primary);">Metrics & Impact</h2>
+                    <p style="color: var(--text-muted);">Draft success targets from the project concept. Replace them with measured results after documented student testing.</p>
+                </header>
+
+                <!-- zero-size but painted: display:none would break url(#metricGradient) -->
+                <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="metricGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" style="stop-color:var(--color-primary);stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:var(--color-accent);stop-opacity:1" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+
+                <div class="mb-12">
+                    <h3 class="text-xl font-bold text-sky-500 mb-6 border-b pb-2" style="border-color: var(--border-color);">Illustrative validation targets (not measured yet)</h3>
+                    <p class="text-sm mb-4" style="color: var(--text-muted);">The percentages below are placeholders carried over from the concept deck. They are not verified study findings. Record the sample size, task definition, and raw results before reporting impact.</p>
+                    <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
+                        <div class="glass-card p-6 rounded-2xl text-center slide-in-left">
+                            <svg width="100" height="100" class="mx-auto mb-4 metric-ring">
+                                <circle class="metric-ring-bg" cx="50" cy="50" r="45"></circle>
+                                <circle class="metric-ring-progress" cx="50" cy="50" r="45" id="metric1" data-target="85" data-r="45"></circle>
+                            </svg>
+                            <h4 class="text-3xl font-bold text-sky-500" id="metric1-value">85%</h4>
+                            <p class="text-xs mt-1" style="color: var(--text-muted);">Found it easy to use</p>
+                        </div>
+                        <div class="glass-card p-6 rounded-2xl text-center slide-in-left" style="animation-delay: 100ms;">
+                            <svg width="100" height="100" class="mx-auto mb-4 metric-ring">
+                                <circle class="metric-ring-bg" cx="50" cy="50" r="45"></circle>
+                                <circle class="metric-ring-progress" cx="50" cy="50" r="45" id="metric2" data-target="78" data-r="45"></circle>
+                            </svg>
+                            <h4 class="text-3xl font-bold text-sky-500" id="metric2-value">78%</h4>
+                            <p class="text-xs mt-1" style="color: var(--text-muted);">Tasks completed</p>
+                        </div>
+                        <div class="glass-card p-6 rounded-2xl text-center slide-in-left" style="animation-delay: 200ms;">
+                            <svg width="100" height="100" class="mx-auto mb-4 metric-ring">
+                                <circle class="metric-ring-bg" cx="50" cy="50" r="45"></circle>
+                                <circle class="metric-ring-progress" cx="50" cy="50" r="45" id="metric3" data-target="40" data-r="45"></circle>
+                            </svg>
+                            <h4 class="text-3xl font-bold text-sky-500" id="metric3-value">40%</h4>
+                            <p class="text-xs mt-1" style="color: var(--text-muted);">Search time reduced</p>
+                        </div>
+                        <div class="glass-card p-6 rounded-2xl text-center slide-in-left" style="animation-delay: 300ms;">
+                            <svg width="100" height="100" class="mx-auto mb-4 metric-ring">
+                                <circle class="metric-ring-bg" cx="50" cy="50" r="45"></circle>
+                                <circle class="metric-ring-progress" cx="50" cy="50" r="45" id="metric4" data-target="88" data-r="45"></circle>
+                            </svg>
+                            <h4 class="text-3xl font-bold text-sky-500" id="metric4-value">88%</h4>
+                            <p class="text-xs mt-1" style="color: var(--text-muted);">Would recommend</p>
+                        </div>
+                        <div class="glass-card p-6 rounded-2xl text-center slide-in-left" style="animation-delay: 400ms;">
+                            <svg width="100" height="100" class="mx-auto mb-4 metric-ring">
+                                <circle class="metric-ring-bg" cx="50" cy="50" r="45"></circle>
+                                <circle class="metric-ring-progress" cx="50" cy="50" r="45" id="metric5" data-target="90" data-r="45"></circle>
+                            </svg>
+                            <h4 class="text-3xl font-bold text-sky-500" id="metric5-value">4.5</h4>
+                            <p class="text-xs mt-1" style="color: var(--text-muted);">Overall rating / 5</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-12">
+                    <h3 class="text-xl font-bold text-green-500 mb-6 border-b pb-2" style="border-color: var(--border-color);">How We Will Test</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="glass-card p-5 rounded-xl">
+                            <div class="flex items-center gap-3 mb-3">
+                                <div class="w-8 h-8 rounded-full bg-green-500/15 flex items-center justify-center text-green-500"><i class="fa-solid fa-users"></i></div>
+                                <h4 class="font-semibold" style="color: var(--text-primary);">User Testing</h4>
+                            </div>
+                            <p class="text-sm" style="color: var(--text-muted);">Invite target students to complete comparable tasks using an agreed test script.</p>
+                        </div>
+                        <div class="glass-card p-5 rounded-xl">
+                            <div class="flex items-center gap-3 mb-3">
+                                <div class="w-8 h-8 rounded-full bg-sky-500/15 flex items-center justify-center text-sky-500"><i class="fa-solid fa-clipboard-check"></i></div>
+                                <h4 class="font-semibold" style="color: var(--text-primary);">Task-Based Evaluation</h4>
+                            </div>
+                            <p class="text-sm" style="color: var(--text-muted);">Measured completion rate & time per task</p>
+                        </div>
+                        <div class="glass-card p-5 rounded-xl">
+                            <div class="flex items-center gap-3 mb-3">
+                                <div class="w-8 h-8 rounded-full bg-purple-500/15 flex items-center justify-center text-purple-500"><i class="fa-solid fa-comments"></i></div>
+                                <h4 class="font-semibold" style="color: var(--text-primary);">Feedback Collection</h4>
+                            </div>
+                            <p class="text-sm" style="color: var(--text-muted);">Collect consented feedback using a short form and interview</p>
+                        </div>
+                        <div class="glass-card p-5 rounded-xl">
+                            <div class="flex items-center gap-3 mb-3">
+                                <div class="w-8 h-8 rounded-full bg-amber-500/15 flex items-center justify-center text-amber-500"><i class="fa-solid fa-chart-bar"></i></div>
+                                <h4 class="font-semibold" style="color: var(--text-primary);">Performance Analysis</h4>
+                            </div>
+                            <p class="text-sm" style="color: var(--text-muted);">Review recommendation relevance, AI source faithfulness and response time.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-12">
+                    <h3 class="text-xl font-bold text-purple-500 mb-6 border-b pb-2" style="border-color: var(--border-color);">Feedback placeholders — replace with real, consented quotes</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="glass-card p-6 rounded-2xl relative">
+                            <div class="absolute top-3 right-3 text-amber-400"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i></div>
+                            <p class="italic mb-4" style="color: var(--text-secondary);">"Add an exact, consented participant quote after the user test."</p>
+                            <p class="text-xs" style="color: var(--text-muted);">— Participant ID (replace)</p>
+                        </div>
+                        <div class="glass-card p-6 rounded-2xl relative">
+                            <div class="absolute top-3 right-3 text-amber-400"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                            <p class="italic mb-4" style="color: var(--text-secondary);">"Add an exact, consented participant quote about recommendations."</p>
+                            <p class="text-xs" style="color: var(--text-muted);">— Participant ID (replace)</p>
+                        </div>
+                        <div class="glass-card p-6 rounded-2xl relative">
+                            <div class="absolute top-3 right-3 text-amber-400"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                            <p class="italic mb-4" style="color: var(--text-secondary);">"Add an exact, consented participant quote about the mentor."</p>
+                            <p class="text-xs" style="color: var(--text-muted);">— Participant ID (replace)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-xl font-bold text-red-500 mb-6 border-b pb-2" style="border-color: var(--border-color);">Impact Areas (Metric 7)</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                        <div class="glass-card p-6 rounded-2xl text-center" style="border-top: 4px solid var(--accent-blue);">
+                            <div class="w-12 h-12 rounded-full bg-sky-500/15 flex items-center justify-center mx-auto mb-3 text-sky-500"><i class="fa-solid fa-user-graduate text-xl"></i></div>
+                            <h4 class="font-semibold mb-2" style="color: var(--text-primary);">Students</h4>
+                            <p class="text-sm" style="color: var(--text-muted);">Better learning support & personalized guidance</p>
+                        </div>
+                        <div class="glass-card p-6 rounded-2xl text-center" style="border-top: 4px solid var(--accent-green);">
+                            <div class="w-12 h-12 rounded-full bg-green-500/15 flex items-center justify-center mx-auto mb-3 text-green-500"><i class="fa-solid fa-university text-xl"></i></div>
+                            <h4 class="font-semibold mb-2" style="color: var(--text-primary);">Institutions</h4>
+                            <p class="text-sm" style="color: var(--text-muted);">Smarter campus ecosystem with AI integration</p>
+                        </div>
+                        <div class="glass-card p-6 rounded-2xl text-center" style="border-top: 4px solid var(--accent-purple);">
+                            <div class="w-12 h-12 rounded-full bg-purple-500/15 flex items-center justify-center mx-auto mb-3 text-purple-500"><i class="fa-solid fa-graduation-cap text-xl"></i></div>
+                            <h4 class="font-semibold mb-2" style="color: var(--text-primary);">Education System</h4>
+                            <p class="text-sm" style="color: var(--text-muted);">AI-driven digital transformation</p>
+                        </div>
+                        <div class="glass-card p-6 rounded-2xl text-center" style="border-top: 4px solid var(--accent-amber);">
+                            <div class="w-12 h-12 rounded-full bg-amber-500/15 flex items-center justify-center mx-auto mb-3 text-amber-500"><i class="fa-solid fa-earth-americas text-xl"></i></div>
+                            <h4 class="font-semibold mb-2" style="color: var(--text-primary);">Society</h4>
+                            <p class="text-sm" style="color: var(--text-muted);">Empowering a future-ready generation</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VIEW: PROJECT GUIDE (New - from the brief) -->
+            <div id="view-guide" class="view-section hidden p-6 md:p-10 fade-in">
+                <header class="mb-10">
+                    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+                        <div>
+                            <h2 class="text-3xl font-bold gradient-text mb-2">Project Guide</h2>
+                            <p style="color: var(--text-muted);">Complete Project-Based Learning specification — objectives, skills, Bloom's taxonomy, and evaluation criteria.</p>
+                        </div>
+                        <button onclick="window.print()" class="px-4 py-2 bg-sky-600 hover:bg-sky-500 text-white text-sm font-medium rounded-lg transition-colors flex items-center gap-2 no-print">
+                            <i class="fa-solid fa-print"></i> Print / Save PDF
+                        </button>
+                    </div>
+                </header>
+
+                <div class="max-w-4xl mx-auto space-y-10">
+                    <!-- Project Overview -->
+                    <div class="glass-card p-8 rounded-2xl stagger-1">
+                        <h3 class="text-2xl font-bold mb-4 flex items-center gap-3" style="color: var(--text-primary);"><i class="fa-solid fa-file-lines text-sky-500"></i> Project Overview</h3>
+                        <p class="text-lg leading-relaxed mb-4" style="color: var(--text-secondary);">A student-driven capstone project in which students identify a genuine real-world problem, conduct user research, analyze requirements, design a solution, and develop a functional AI-assisted software application. Students choose their own domain, problem, technology stack, and application idea while applying Python, AI, prompt engineering, Vibe Coding, software development, testing, and deployment practices.</p>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <div class="p-4 rounded-xl" style="background: var(--bg-tertiary); border: 1px solid var(--border-color);">
+                                <h4 class="font-semibold text-sky-500 mb-1">Duration</h4>
+                                <p class="text-lg font-bold" style="color: var(--text-primary);">4 Weeks</p>
+                            </div>
+                            <div class="p-4 rounded-xl" style="background: var(--bg-tertiary); border: 1px solid var(--border-color);">
+                                <h4 class="font-semibold text-purple-500 mb-1">Team Size</h4>
+                                <p class="text-lg font-bold" style="color: var(--text-primary);">4–5 Members</p>
+                            </div>
+                            <div class="p-4 rounded-xl" style="background: var(--bg-tertiary); border: 1px solid var(--border-color);">
+                                <h4 class="font-semibold text-green-500 mb-1">Domain</h4>
+                                <p class="text-lg font-bold" style="color: var(--text-primary);">Student Choice</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Problem Statement -->
+                    <div class="glass-card p-8 rounded-2xl stagger-2" style="border-left: 4px solid var(--accent-red);">
+                        <h3 class="text-2xl font-bold mb-4 flex items-center gap-3" style="color: var(--text-primary);"><i class="fa-solid fa-triangle-exclamation text-red-500"></i> Problem Statement</h3>
+                        <p class="leading-relaxed" style="color: var(--text-secondary);">Students are required to identify a genuine problem faced by a specific group of users and develop a technology-driven solution that addresses the identified problem. The project should demonstrate the complete journey from problem identification and requirements analysis to AI-assisted design, development, testing, deployment, and real-user validation.</p>
+                    </div>
+
+                    <!-- Skills Matrix -->
+                    <div class="glass-card p-8 rounded-2xl stagger-3">
+                        <h3 class="text-2xl font-bold mb-6 flex items-center gap-3" style="color: var(--text-primary);"><i class="fa-solid fa-code text-purple-500"></i> Required Skills</h3>
+                        <div class="space-y-6">
+                            <div>
+                                <h4 class="font-semibold text-sky-500 mb-3 flex items-center gap-2"><i class="fa-solid fa-laptop-code"></i> Technical Skills</h4>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="skill-tag tech">Python Programming</span>
+                                    <span class="skill-tag tech">Machine Learning</span>
+                                    <span class="skill-tag tech">AI Application Development</span>
+                                    <span class="skill-tag tech">Deployment</span>
+                                    <span class="skill-tag tech">Prompt Engineering</span>
+                                    <span class="skill-tag tech">Vibe Coding</span>
+                                    <span class="skill-tag tech">Scripting & Automation</span>
+                                    <span class="skill-tag tech">Model Benchmark Evaluation</span>
+                                    <span class="skill-tag tech">AI Safety & Bias Auditing</span>
+                                    <span class="skill-tag tech">TensorFlow</span>
+                                    <span class="skill-tag tech">Cloud Computing</span>
+                                    <span class="skill-tag tech">API Integration</span>
+                                    <span class="skill-tag tech">Version Control</span>
+                                    <span class="skill-tag tech">Database Management</span>
+                                </div>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-green-500 mb-3 flex items-center gap-2"><i class="fa-solid fa-brain"></i> Soft Skills</h4>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="skill-tag soft">Collaboration</span>
+                                    <span class="skill-tag soft">Problem Solving</span>
+                                    <span class="skill-tag soft">Critical Thinking</span>
+                                    <span class="skill-tag soft">Adaptability</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Objectives -->
+                    <div class="glass-card p-8 rounded-2xl stagger-4">
+                        <h3 class="text-2xl font-bold mb-6 flex items-center gap-3" style="color: var(--text-primary);"><i class="fa-solid fa-bullseye text-amber-500"></i> Learning Objectives</h3>
+                        <div class="space-y-4">
+                            <div class="objective-card p-5 rounded-xl" style="background: var(--bg-tertiary); border: 1px solid var(--border-color);">
+                                <div class="flex items-start gap-3">
+                                    <span class="text-2xl font-bold text-sky-500 flex-shrink-0">1</span>
+                                    <div>
+                                        <h4 class="font-semibold" style="color: var(--text-primary);">Analyze a Real-World Problem</h4>
+                                        <p class="text-sm mt-1" style="color: var(--text-muted);">Identify a genuine problem, target users, existing challenges, and relevant user needs through research and problem analysis.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="objective-card p-5 rounded-xl" style="background: var(--bg-tertiary); border: 1px solid var(--border-color);">
+                                <div class="flex items-start gap-3">
+                                    <span class="text-2xl font-bold text-sky-500 flex-shrink-0">2</span>
+                                    <div>
+                                        <h4 class="font-semibold" style="color: var(--text-primary);">Design a Problem-Solution Approach</h4>
+                                        <p class="text-sm mt-1" style="color: var(--text-muted);">Define requirements, user journeys, workflows, solution concepts, data requirements, and system architecture for the selected problem.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="objective-card p-5 rounded-xl" style="background: var(--bg-tertiary); border: 1px solid var(--border-color);">
+                                <div class="flex items-start gap-3">
+                                    <span class="text-2xl font-bold text-green-500 flex-shrink-0">3</span>
+                                    <div>
+                                        <h4 class="font-semibold" style="color: var(--text-primary);">Apply Python Programming</h4>
+                                        <p class="text-sm mt-1" style="color: var(--text-muted);">Apply Python concepts such as data processing, logic, functions, APIs, algorithms, or automation wherever relevant to the chosen solution.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="objective-card p-5 rounded-xl" style="background: var(--bg-tertiary); border: 1px solid var(--border-color);">
+                                <div class="flex items-start gap-3">
+                                    <span class="text-2xl font-bold text-purple-500 flex-shrink-0">4</span>
+                                    <div>
+                                        <h4 class="font-semibold" style="color: var(--text-primary);">Apply AI and Prompt Engineering</h4>
+                                        <p class="text-sm mt-1" style="color: var(--text-muted);">Use appropriate AI capabilities, structured prompting, prompt refinement, and AI-based workflows to support the application requirements.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="objective-card p-5 rounded-xl" style="background: var(--bg-tertiary); border: 1px solid var(--border-color);">
+                                <div class="flex items-start gap-3">
+                                    <span class="text-2xl font-bold text-amber-500 flex-shrink-0">5</span>
+                                    <div>
+                                        <h4 class="font-semibold" style="color: var(--text-primary);">Develop an AI-Assisted Application</h4>
+                                        <p class="text-sm mt-1" style="color: var(--text-muted);">Build a functional application using Vibe Coding and AI-assisted development practices with appropriate frontend, backend, APIs, databases, and AI services.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="objective-card p-5 rounded-xl" style="background: var(--bg-tertiary); border: 1px solid var(--border-color);">
+                                <div class="flex items-start gap-3">
+                                    <span class="text-2xl font-bold text-red-500 flex-shrink-0">6</span>
+                                    <div>
+                                        <h4 class="font-semibold" style="color: var(--text-primary);">Integrate Software Development Components</h4>
+                                        <p class="text-sm mt-1" style="color: var(--text-muted);">Integrate relevant programming, APIs, databases, AI services, user interfaces, authentication, or other technologies according to project requirements.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="objective-card p-5 rounded-xl" style="background: var(--bg-tertiary); border: 1px solid var(--border-color);">
+                                <div class="flex items-start gap-3">
+                                    <span class="text-2xl font-bold text-pink-500 flex-shrink-0">7</span>
+                                    <div>
+                                        <h4 class="font-semibold" style="color: var(--text-primary);">Evaluate the Developed Solution</h4>
+                                        <p class="text-sm mt-1" style="color: var(--text-muted);">Test functionality, AI outputs, usability, edge cases, errors, performance, and overall alignment with the identified user requirements.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="objective-card p-5 rounded-xl" style="background: var(--bg-tertiary); border: 1px solid var(--border-color);">
+                                <div class="flex items-start gap-3">
+                                    <span class="text-2xl font-bold text-cyan-500 flex-shrink-0">8</span>
+                                    <div>
+                                        <h4 class="font-semibold" style="color: var(--text-primary);">Demonstrate AI-Assisted Development Practices</h4>
+                                        <p class="text-sm mt-1" style="color: var(--text-muted);">Apply AI-assisted code generation, debugging, refactoring, testing, documentation, and iterative development throughout the project lifecycle.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="objective-card p-5 rounded-xl" style="background: var(--bg-tertiary); border: 1px solid var(--border-color);">
+                                <div class="flex items-start gap-3">
+                                    <span class="text-2xl font-bold text-green-500 flex-shrink-0">9</span>
+                                    <div>
+                                        <h4 class="font-semibold" style="color: var(--text-primary);">Validate and Deploy the Solution</h4>
+                                        <p class="text-sm mt-1" style="color: var(--text-muted);">Deploy or demonstrate the application and validate it using real users or a relevant real-world scenario, incorporating feedback for improvement.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bloom's Taxonomy Mapping -->
+                    <div class="glass-card p-8 rounded-2xl stagger-5">
+                        <h3 class="text-2xl font-bold mb-6 flex items-center gap-3" style="color: var(--text-primary);"><i class="fa-solid fa-sitemap text-pink-500"></i> Bloom's Taxonomy Mapping</h3>
+                        <p class="text-sm mb-6" style="color: var(--text-muted);">Each objective mapped to its cognitive level — Create (highest), Evaluate, Analyze, Apply.</p>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-sm">
+                                <thead>
+                                    <tr style="border-bottom: 2px solid var(--border-color);">
+                                        <th class="text-left p-3 font-semibold" style="color: var(--text-primary);">Objective</th>
+                                        <th class="text-left p-3 font-semibold" style="color: var(--text-primary);">Bloom's Level</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr style="border-bottom: 1px solid var(--border-color);">
+                                        <td class="p-3" style="color: var(--text-secondary);">Analyze a Real-World Problem</td>
+                                        <td class="p-3"><span class="bloom-badge bloom-analyze"><i class="fa-solid fa-magnifying-glass"></i> Analyze</span></td>
+                                    </tr>
+                                    <tr style="border-bottom: 1px solid var(--border-color);">
+                                        <td class="p-3" style="color: var(--text-secondary);">Design a Problem-Solution Approach</td>
+                                        <td class="p-3"><span class="bloom-badge bloom-create"><i class="fa-solid fa-lightbulb"></i> Create</span></td>
+                                    </tr>
+                                    <tr style="border-bottom: 1px solid var(--border-color);">
+                                        <td class="p-3" style="color: var(--text-secondary);">Apply Python Programming</td>
+                                        <td class="p-3"><span class="bloom-badge bloom-apply"><i class="fa-solid fa-code"></i> Apply</span></td>
+                                    </tr>
+                                    <tr style="border-bottom: 1px solid var(--border-color);">
+                                        <td class="p-3" style="color: var(--text-secondary);">Apply AI and Prompt Engineering</td>
+                                        <td class="p-3"><span class="bloom-badge bloom-apply"><i class="fa-solid fa-robot"></i> Apply</span></td>
+                                    </tr>
+                                    <tr style="border-bottom: 1px solid var(--border-color);">
+                                        <td class="p-3" style="color: var(--text-secondary);">Develop an AI-Assisted Application</td>
+                                        <td class="p-3"><span class="bloom-badge bloom-create"><i class="fa-solid fa-hammer"></i> Create</span></td>
+                                    </tr>
+                                    <tr style="border-bottom: 1px solid var(--border-color);">
+                                        <td class="p-3" style="color: var(--text-secondary);">Integrate Software Development Components</td>
+                                        <td class="p-3"><span class="bloom-badge bloom-apply"><i class="fa-solid fa-puzzle-piece"></i> Apply</span></td>
+                                    </tr>
+                                    <tr style="border-bottom: 1px solid var(--border-color);">
+                                        <td class="p-3" style="color: var(--text-secondary);">Evaluate the Developed Solution</td>
+                                        <td class="p-3"><span class="bloom-badge bloom-evaluate"><i class="fa-solid fa-chart-line"></i> Evaluate</span></td>
+                                    </tr>
+                                    <tr style="border-bottom: 1px solid var(--border-color);">
+                                        <td class="p-3" style="color: var(--text-secondary);">Demonstrate AI-Assisted Development Practices</td>
+                                        <td class="p-3"><span class="bloom-badge bloom-apply"><i class="fa-solid fa-wand-magic-sparkles"></i> Apply</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3" style="color: var(--text-secondary);">Validate and Deploy the Solution</td>
+                                        <td class="p-3"><span class="bloom-badge bloom-create"><i class="fa-solid fa-rocket"></i> Create</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="mt-6 p-4 rounded-xl" style="background: linear-gradient(135deg, rgba(14,165,233,0.1), rgba(168,85,247,0.1)); border: 1px solid rgba(14,165,233,0.2);">
+                            <h4 class="font-semibold mb-2 flex items-center gap-2" style="color: var(--text-primary);"><i class="fa-solid fa-chart-pie text-sky-500"></i> Taxonomy Distribution</h4>
+                            <div class="flex flex-wrap gap-2 text-sm">
+                                <span class="px-3 py-1 rounded-full" style="background: rgba(168,85,247,0.2); color: var(--accent-purple); border: 1px solid rgba(168,85,247,0.3);">Create: 3</span>
+                                <span class="px-3 py-1 rounded-full" style="background: rgba(245,158,11,0.2); color: var(--accent-amber); border: 1px solid rgba(245,158,11,0.3);">Evaluate: 1</span>
+                                <span class="px-3 py-1 rounded-full" style="background: rgba(14,165,233,0.2); color: var(--accent-blue); border: 1px solid rgba(14,165,233,0.3);">Analyze: 1</span>
+                                <span class="px-3 py-1 rounded-full" style="background: rgba(16,185,129,0.2); color: var(--accent-green); border: 1px solid rgba(16,185,129,0.3);">Apply: 4</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Timeline -->
+                    <div class="glass-card p-8 rounded-2xl stagger-6">
+                        <h3 class="text-2xl font-bold mb-6 flex items-center gap-3" style="color: var(--text-primary);"><i class="fa-solid fa-calendar-days text-amber-500"></i> 4-Week Timeline</h3>
+                        <div class="space-y-6">
+                            <div class="timeline-item">
+                                <h4 class="font-semibold text-sky-500 mb-1">Week 1: Empathise & Define</h4>
+                                <p class="text-sm" style="color: var(--text-muted);">User research, problem identification, requirement gathering, tech stack selection, team roles</p>
+                            </div>
+                            <div class="timeline-item">
+                                <h4 class="font-semibold text-purple-500 mb-1">Week 2: Design & Prototype</h4>
+                                <p class="text-sm" style="color: var(--text-muted);">Solution design, user journeys, wireframes, data models, API contracts, AI workflow design</p>
+                            </div>
+                            <div class="timeline-item">
+                                <h4 class="font-semibold text-green-500 mb-1">Week 3: Develop & Integrate</h4>
+                                <p class="text-sm" style="color: var(--text-muted);">Frontend/backend development, AI integration, database setup, authentication, Vibe Coding iterations</p>
+                            </div>
+                            <div class="timeline-item">
+                                <h4 class="font-semibold text-amber-500 mb-1">Week 4: Test, Deploy & Validate</h4>
+                                <p class="text-sm" style="color: var(--text-muted);">User testing, bug fixes, performance optimization, deployment (Vercel/Render), real-user validation, documentation</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Evaluation Criteria -->
+                    <div class="glass-card p-8 rounded-2xl stagger-1">
+                        <h3 class="text-2xl font-bold mb-6 flex items-center gap-3" style="color: var(--text-primary);"><i class="fa-solid fa-clipboard-check text-red-500"></i> Evaluation Criteria</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="p-4 rounded-xl" style="background: var(--bg-tertiary); border: 1px solid var(--border-color);">
+                                <h4 class="font-semibold text-sky-500 mb-2">Technical Excellence (30%)</h4>
+                                <ul class="text-sm space-y-1" style="color: var(--text-muted);">
+                                    <li>• Code quality, architecture, best practices</li>
+                                    <li>• AI integration effectiveness</li>
+                                    <li>• Performance & scalability</li>
+                                    <li>• Security & data privacy</li>
+                                </ul>
+                            </div>
+                            <div class="p-4 rounded-xl" style="background: var(--bg-tertiary); border: 1px solid var(--border-color);">
+                                <h4 class="font-semibold text-purple-500 mb-2">Problem-Solution Fit (25%)</h4>
+                                <ul class="text-sm space-y-1" style="color: var(--text-muted);">
+                                    <li>• Genuine problem identification</li>
+                                    <li>• User research depth</li>
+                                    <li>• Solution relevance & impact</li>
+                                    <li>• Requirements traceability</li>
+                                </ul>
+                            </div>
+                            <div class="p-4 rounded-xl" style="background: var(--bg-tertiary); border: 1px solid var(--border-color);">
+                                <h4 class="font-semibold text-green-500 mb-2">AI & Innovation (20%)</h4>
+                                <ul class="text-sm space-y-1" style="color: var(--text-muted);">
+                                    <li>• Prompt engineering quality</li>
+                                    <li>• AI workflow sophistication</li>
+                                    <li>• Model benchmarking</li>
+                                    <li>• Safety & bias considerations</li>
+                                </ul>
+                            </div>
+                            <div class="p-4 rounded-xl" style="background: var(--bg-tertiary); border: 1px solid var(--border-color);">
+                                <h4 class="font-semibold text-amber-500 mb-2">Validation & Deployment (15%)</h4>
+                                <ul class="text-sm space-y-1" style="color: var(--text-muted);">
+                                    <li>• Real-user testing</li>
+                                    <li>• Feedback incorporation</li>
+                                    <li>• Production deployment</li>
+                                    <li>• Monitoring & analytics</li>
+                                </ul>
+                            </div>
+                            <div class="p-4 rounded-xl" style="background: var(--bg-tertiary); border: 1px solid var(--border-color);">
+                                <h4 class="font-semibold text-pink-500 mb-2">Process & Documentation (10%)</h4>
+                                <ul class="text-sm space-y-1" style="color: var(--text-muted);">
+                                    <li>• Vibe Coding documentation</li>
+                                    <li>• Git history & collaboration</li>
+                                    <li>• Iterative development evidence</li>
+                                    <li>• Project presentation quality</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VIEW: TEAM -->
+            <div id="view-team" class="view-section hidden p-6 md:p-10 fade-in">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl font-bold gradient-text mb-4">The Team</h2>
+                    <p class="max-w-2xl mx-auto" style="color: var(--text-muted);">Five students from KIET University, Section A, Computer Applications — building Digital Ace for Project-Based Learning.</p>
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-6" id="teamGrid"></div>
+
+                <div class="mt-16 text-center">
+                    <div class="glass-card p-8 rounded-2xl max-w-2xl mx-auto">
+                        <h3 class="text-xl font-bold mb-4" style="color: var(--text-primary);">KIET University — Deemed to be University</h3>
+                        <p class="mb-2" style="color: var(--text-muted);">Delhi-NCR, Ghaziabad, UP (India)</p>
+                        <p class="text-sm" style="color: var(--text-muted);">Project-Based Learning | Section A</p>
+                        <div class="mt-6 flex flex-wrap justify-center gap-2 text-xs" style="color: var(--text-muted);">
+                            <span>Real Problems</span>
+                            <span class="text-sky-500">→</span>
+                            <span>Practical Solutions</span>
+                            <span class="text-sky-500">→</span>
+                            <span>Stronger Communities</span>
+                            <span class="text-sky-500">→</span>
+                            <span>Brighter Tomorrow</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- AI SETTINGS MODAL: provider secrets are configured on the server, never in this browser. -->
+    <div id="aiSettings" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="aiSettingsTitle" hidden>
+        <div class="modal-card">
+            <div class="brutal-label" style="color: var(--accent); margin-bottom: 0.5rem;">AI Mentor · Secure configuration</div>
+            <h3 id="aiSettingsTitle" class="font-display" style="font-size: 1.5rem; line-height: 1.15; margin-bottom: 0.75rem;">Model access is<br><em style="color: var(--accent);">managed by the backend.</em></h3>
+            <p class="text-sm" style="color: var(--text-secondary); margin-bottom: 1rem;">API keys must stay in server environment variables. The browser sends student questions to the Digital Ace API endpoint; when the backend is not running, the interface uses its clearly-limited demo responses.</p>
+            <div class="flex gap-2 flex-wrap">
+                <button type="button" id="closeAiSettings" class="btn-accent" style="padding: 0.55rem 1.1rem;">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // --- THEME ---
+        function initTheme() {
+            const saved = localStorage.getItem('theme');
+            if (saved === 'dark') document.body.setAttribute('data-theme', 'dark');
+            updateThemeToggle();
+            // Auto-login if valid session exists
+            const session = getSession();
+            updateUserLabel();
+            if (session && session.user) {
+                document.getElementById('loginScreen').classList.add('hidden');
+                document.getElementById('mainApp').classList.remove('hidden');
+                document.getElementById('mainApp').classList.add('fade-in');
+                animateMetricRings();
+            }
+        }
+
+        function updateThemeToggle() {
+            const toggle = document.getElementById('themeToggle');
+            const isDark = document.body.getAttribute('data-theme') === 'dark';
+            if (toggle) {
+                toggle.classList.toggle('active', isDark);
+                toggle.setAttribute('aria-checked', isDark);
+            }
+        }
+
+        function toggleTheme() {
+            const isDark = document.body.getAttribute('data-theme') === 'dark';
+            document.body.setAttribute('data-theme', isDark ? 'light' : 'dark');
+            localStorage.setItem('theme', isDark ? 'light' : 'dark');
+            updateThemeToggle();
+        }
+
+        // --- SESSION HELPERS ---
+        const SESSION_TTL_MS = 24 * 60 * 60 * 1000; // demo session expires after 24h
+        function saveSession(user) {
+            localStorage.setItem('da_session', JSON.stringify({ user: user, ts: Date.now() }));
+        }
+        function clearSession() {
+            localStorage.removeItem('da_session');
+        }
+        function getSession() {
+            try {
+                const s = JSON.parse(localStorage.getItem('da_session'));
+                if (!s || !s.user) return null;
+                if (Date.now() - (s.ts || 0) > SESSION_TTL_MS) { clearSession(); return null; } // expired
+                return s;
+            } catch { return null; }
+        }
+
+        function updateUserLabel() {
+            const session = getSession();
+            const nameEl = document.getElementById('currentUserName');
+            const idEl = document.getElementById('currentUserId');
+            if (nameEl) nameEl.textContent = session && session.user ? 'Student' : 'Guest';
+            if (idEl) idEl.textContent = session && session.user ? session.user : 'Demo account';
+        }
+
+        // --- LOGIN LOGIC ---
+        // Prototype-only identity check. Do not treat this as production authentication.
+        // ceiling: anyone can "log in"; upgrade path is a real auth provider (Firebase Auth, Auth0) or backend JWT with HttpOnly cookies.
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const identityInput = document.getElementById('studentId');
+            const identity = identityInput.value.trim();
+            const isCollegeEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(identity);
+            const isStudentRoll = /^26\d{2}mca\d{4}$/i.test(identity);
+            if (!identity || identity.length > 100 || (!isCollegeEmail && !isStudentRoll)) {
+                identityInput.setCustomValidity('Enter a valid college email or student roll number.');
+                identityInput.reportValidity();
+                return;
+            }
+            identityInput.setCustomValidity('');
+            saveSession(identity);
+            updateUserLabel();
+            document.getElementById('loginScreen').style.opacity = '0';
+            document.getElementById('loginScreen').style.transition = 'opacity 0.5s ease';
+            setTimeout(() => {
+                document.getElementById('loginScreen').classList.add('hidden');
+                document.getElementById('mainApp').classList.remove('hidden');
+                document.getElementById('mainApp').classList.add('fade-in');
+                animateMetricRings();
+            }, 500);
+        });
+
+        function logout() {
+            clearSession();
+            document.getElementById('mainApp').classList.add('hidden');
+            document.getElementById('loginScreen').classList.remove('hidden');
+            document.getElementById('loginScreen').style.opacity = '1';
+            switchTab('dashboard');
+        }
+
+        // --- DOM CACHE ---
+        const $ = id => document.getElementById(id);
+        const viewSections = () => document.querySelectorAll('.view-section');
+        const tabButtons = () => document.querySelectorAll('.tab-btn');
+
+        // --- TAB SWITCHING ---
+        function switchTab(tabId) {
+            // Clean up metric timers when leaving metrics tab
+            if (tabId !== 'metrics') {
+                metricTimers.forEach(clearTimeout);
+                metricTimers = [];
+            }
+
+            viewSections().forEach(view => view.classList.add('hidden'));
+            const target = $(`view-${tabId}`);
+            if (!target) return;
+            target.classList.remove('hidden');
+
+            tabButtons().forEach(btn => { btn.classList.remove('active'); btn.removeAttribute('aria-current'); });
+            const activeBtn = $(`btn-${tabId}`);
+            if (activeBtn) { activeBtn.classList.add('active'); activeBtn.setAttribute('aria-current', 'page'); }
+
+            const topbarTitle = document.getElementById('topbarTitle');
+            const tabTitles = { dashboard: 'Dashboard', profile: 'Learning Profile', chat: 'AI Mentor', resources: 'Resources Vault', journey: 'Project Journey', metrics: 'Metrics & Impact', guide: 'Project Guide', team: 'Team' };
+            if (topbarTitle && tabTitles[tabId]) topbarTitle.textContent = tabTitles[tabId];
+
+            if (tabId === 'metrics') setTimeout(animateMetricRings, 100);
+        }
+
+        // --- METRIC RING ANIMATION ---
+        // Reads everything from the SVG circles (data-target ring fill, data-r radius) and the h4 text — single source of truth in the markup.
+        // Animates once per page load; revisit shows final values without re-running.
+        let metricTimers = [];
+        let ringsAnimated = false;
+        function animateMetricRings() {
+            if (ringsAnimated) return;
+            ringsAnimated = true;
+            metricTimers.forEach(clearTimeout);
+            metricTimers.forEach(clearInterval);
+            metricTimers = [];
+
+            document.querySelectorAll('.metric-ring-progress').forEach((circle, i) => {
+                const r = parseFloat(circle.dataset.r || circle.getAttribute('r')) || 45;
+                const targetPct = parseFloat(circle.dataset.target) || 100;
+                const valueEl = document.getElementById(circle.id + '-value');
+                if (!valueEl) return;
+                const finalText = valueEl.textContent.trim();
+                const m = /^([\d.]+)(%?)$/.exec(finalText);
+                const finalNum = m ? parseFloat(m[1]) : 0;
+                const suffix = m ? m[2] : '';
+                const decimals = m && m[1].includes('.') ? m[1].split('.')[1].length : 0;
+
+                const circumference = 2 * Math.PI * r;
+                const offset = circumference * (1 - targetPct / 100);
+                const timeoutId = setTimeout(() => {
+                    circle.style.strokeDashoffset = offset;
+                    let current = 0;
+                    const step = finalNum / 30;
+                    const timer = setInterval(() => {
+                        current += step;
+                        if (current >= finalNum) { current = finalNum; clearInterval(timer); }
+                        valueEl.textContent = current.toFixed(decimals) + suffix;
+                    }, 30);
+                    metricTimers.push(timer);
+                }, i * 150);
+                metricTimers.push(timeoutId);
+            });
+        }
+
+        // --- RESOURCE SEARCH ---
+        const resourceSearch = document.getElementById('resourceSearch');
+        if (resourceSearch) {
+            // Pre-build the index once — avoids re-reading textContent on every keystroke
+            const searchIndex = Array.from(document.querySelectorAll('.resource-card')).map(card => ({
+                el: card,
+                haystack: ((card.dataset.tags || '') + ' ' + card.textContent).toLowerCase(),
+            }));
+            let searchTimer;
+            resourceSearch.addEventListener('input', function () {
+                clearTimeout(searchTimer);
+                searchTimer = setTimeout(() => {
+                    const q = this.value.toLowerCase().trim();
+                    for (const item of searchIndex) {
+                        item.el.style.display = !q || item.haystack.includes(q) ? '' : 'none';
+                    }
+                }, 150);
+            });
+        }
+
+        // --- AI CHAT SIMULATOR ---
+        const chatForm = document.getElementById('chatForm');
+        const chatInput = document.getElementById('chatInput');
+        const chatContainer = document.getElementById('chat-container');
+
+        chatInput.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                if (this.value.trim() !== '') chatForm.requestSubmit();
+            }
+        });
+
+        chatForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const message = chatInput.value.trim();
+            if (!message) return;
+
+            appendMessage('user', message);
+            chatInput.value = '';
+            chatInput.style.height = 'auto';
+
+            const typingId = showTypingIndicator();
+            scrollToBottom();
+
+            const response = await askMentor(message);
+            removeTypingIndicator(typingId);
+            appendMessage('bot', response);
+            scrollToBottom();
+        });
+
+        function makeAvatar(sender) {
+            if (sender !== 'user') {
+                // bot = the actual logo mark
+                const avatar = document.createElement('img');
+                avatar.src = 'assets/logo-mark.png';
+                avatar.alt = 'Digital Ace';
+                avatar.width = 32; avatar.height = 30;
+                avatar.className = 'rounded-lg object-cover flex-shrink-0 mt-1';
+                avatar.style.border = '1.5px solid var(--border-color)';
+                return avatar;
+            }
+            const avatar = document.createElement('div');
+            avatar.className = 'w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 mt-1';
+            avatar.style.cssText = 'background: var(--bg-tertiary); border: 1.5px solid var(--border-color);';
+            const icon = document.createElement('i');
+            icon.className = 'fa-solid fa-user text-xs';
+            icon.style.color = 'var(--text-muted)';
+            avatar.appendChild(icon);
+            return avatar;
+        }
+
+        function appendMessage(sender, text) {
+            const msgDiv = document.createElement('div');
+            msgDiv.className = sender === 'user' ? 'flex gap-4 flex-row-reverse' : 'flex gap-4';
+
+            const bubble = document.createElement('div');
+            bubble.className = sender === 'user'
+                ? 'bg-sky-600 text-white rounded-2xl rounded-tr-none p-4 max-w-[80%] text-sm shadow-lg shadow-sky-500/20'
+                : 'glass-card border rounded-2xl rounded-tl-none p-4 max-w-[80%] text-sm shadow-md';
+            bubble.style.borderColor = 'var(--border-color)';
+            bubble.textContent = text; // user/bot text never touches innerHTML
+
+            msgDiv.append(makeAvatar(sender), bubble);
+            chatContainer.appendChild(msgDiv);
+        }
+
+        function showTypingIndicator() {
+            const id = 'typing-' + Date.now();
+            const msgDiv = document.createElement('div');
+            msgDiv.id = id;
+            msgDiv.className = 'flex gap-4';
+
+            const bubble = document.createElement('div');
+            bubble.className = 'glass-card border rounded-2xl rounded-tl-none px-4 py-5 max-w-[80%] flex items-center typing-indicator';
+            bubble.style.borderColor = 'var(--border-color)';
+            bubble.append(document.createElement('span'), document.createElement('span'), document.createElement('span'));
+
+            msgDiv.append(makeAvatar('bot'), bubble);
+            chatContainer.appendChild(msgDiv);
+            return id;
+        }
+
+        function removeTypingIndicator(id) {
+            const indicator = document.getElementById(id);
+            if (indicator) indicator.remove();
+        }
+
+        function scrollToBottom() {
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+        }
+
+        // shortcut: scripted keyword matching, not a model — ceiling: it will not answer real questions;
+        // upgrade path: swap generateAIResponse for a real LLM call (keep this as offline fallback).
+        // Intent map for demo responses — easy to extend, no fragile if/else chain.
+        const intents = [
+            { keywords: ['python', 'async', 'decorator'], response: "Python 3.11 introduced great features! For your project, I recommend looking into native `asyncio` updates for handling multiple API calls efficiently. Check the Resources vault for tutorials." },
+            { keywords: ['team', 'member', 'aradhya', 'aayush', 'aditya', 'anubhav', 'ankush'], response: "Your team: Aradhya Gupta (2628mca0174), Aayush Sharma (2628mca0097), Aditya Mishra (2628mca0318), Anubhav Sharma (2628mca0196), Ankush Gupta (2628mca0243). Collaboration is key to Digital Ace!" },
+            { keywords: ['problem', 'scattered', 'guidance'], response: "The core problem: students face scattered information and lack personalized guidance. Digital Ace solves this by consolidating resources and offering AI-driven mentorship through a 7-step journey." },
+            { keywords: ['vibe coding', 'vibe'], response: "Vibe Coding is a fantastic approach! It involves using AI collaboratively to generate, test, and iterate on code rapidly. Review 'The Art of Vibe Coding' in the Resources vault." },
+            { keywords: ['journey', 'step', 'metric', '7-step'], response: "Digital Ace follows a 7-step journey: 1) Empathise & Discover, 2) Define Problem, 3) Brainstorm & Prioritize, 4) Customer Journey, 5) Requirements, 6) Model System, 7) MVP. The concept deck lists draft targets of 85%, 78%, 40%, 88% and 4.5/5; these are unverified and must not be reported as measured results until user testing is documented." },
+            { keywords: ['tech', 'stack', 'react', 'node', 'mongo', 'deploy'], response: "Proposed stack: React + TypeScript (frontend), Python FastAPI (backend), Supabase PostgreSQL/Auth (data and identity), server-side AI provider adapter, and Vercel/Render deployment. Confirm this Python-first stack with faculty." },
+            { keywords: ['feature', 'schedule', 'reminder', 'collab', 'progress', 'career'], response: "Key Features: Personalized Learning Support, Smart Schedule & Reminders, Collaboration Hub, Resource Recommendations, Progress Tracking, AI Career Guidance. See Journey tab, Step 6 (MVP)." },
+            { keywords: ['guide', 'objective', 'bloom', 'skill', 'taxonomy', 'timeline', 'criteria'], response: "The Project Guide tab has all 9 objectives, 18 technical + 4 soft skills, Bloom's taxonomy mapping (3 Create, 1 Evaluate, 1 Analyze, 4 Apply), 4-week timeline, and evaluation criteria. Check it out!" }
+        ];
+
+        // --- TEAM GRID ---
+        const team = [
+            { name: 'Aradhya Gupta', roll: '2628mca0174', border: 'var(--accent-blue)' },
+            { name: 'Aayush Sharma', roll: '2628mca0097', border: 'var(--accent-purple)' },
+            { name: 'Aditya Mishra', roll: '2628mca0318', border: 'var(--accent-green)' },
+            { name: 'Anubhav Sharma', roll: '2628mca0196', border: 'var(--accent-amber)' },
+            { name: 'Ankush Gupta', roll: '2628mca0243', border: 'var(--accent-pink)' },
+        ];
+        const teamGrid = document.getElementById('teamGrid');
+        if (teamGrid) {
+            teamGrid.innerHTML = team.map((m, i) => `
+                <div class="glass-card p-6 rounded-2xl w-48 text-center slide-in-left" style="animation-delay: ${i * 100}ms;">
+                    <div class="w-20 h-20 bg-slate-200 rounded-full mx-auto mb-4 flex items-center justify-center border-2" style="border-color: ${m.border}; color: var(--text-primary);"><i class="fa-solid fa-user text-2xl"></i></div>
+                    <h4 class="text-sm font-bold" style="color: var(--text-primary);">${m.name}</h4>
+                    <p class="text-[10px]" style="color: var(--text-muted);">${m.roll}</p>
+                </div>`).join('');
+        }
+
+        function generateAIResponse(userText) {
+            const text = userText.toLowerCase();
+            for (const intent of intents) {
+                if (intent.keywords.some(k => text.includes(k))) return intent.response;
+            }
+            return "Great question! As your Digital Ace companion, I suggest breaking that down into smaller tasks. You can ask me about Python, AI, the 7-step project journey, our tech stack, key features, team, test metrics, or the complete project guide with objectives and Bloom's taxonomy.";
+        }
+
+        // Live AI calls go through the backend. Provider keys never enter browser storage.
+        function refreshQuotaUI() {
+            const mode = document.getElementById('mentorMode');
+            if (mode) mode.textContent = 'Secure backend endpoint · demo fallback when unavailable';
+        }
+
+        async function askMentor(message) {
+            const live = await askBackendMentor(message);
+            if (live) return live;
+            await new Promise(r => setTimeout(r, 400));
+            return generateAIResponse(message);
+        }
+
+        async function askBackendMentor(message) {
+            try {
+                const res = await fetch('/api/mentor/chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'same-origin',
+                    body: JSON.stringify({ message: String(message).slice(0, 4000) }),
+                });
+                if (!res.ok) return null;
+                const data = await res.json();
+                return data && typeof data.answer === 'string' ? data.answer.trim() || null : null;
+            } catch (err) {
+                console.warn('Digital Ace API unavailable; using demo response.', err);
+                return null;
+            }
+        }
+
+        // --- STUDENT NEEDS PROFILE + TRANSPARENT RECOMMENDATION DEMO ---
+        const learnerResources = [
+            { title: 'Python Tutorial', provider: 'Python Software Foundation', url: 'https://docs.python.org/3/tutorial/', skill: 'python', goals: ['data-analyst', 'software-dev', 'ai-ml'], level: 'beginner', format: 'docs', hours: 2, free: true },
+            { title: 'SQLBolt: Interactive SQL Lessons', provider: 'SQLBolt', url: 'https://sqlbolt.com/', skill: 'sql', goals: ['data-analyst', 'software-dev'], level: 'beginner', format: 'project', hours: 2, free: true },
+            { title: 'Power BI Learning Paths', provider: 'Microsoft Learn', url: 'https://learn.microsoft.com/en-us/training/powerplatform/power-bi/', skill: 'powerbi', goals: ['data-analyst'], level: 'beginner', format: 'docs', hours: 4, free: true },
+            { title: 'Excel Help & Training', provider: 'Microsoft Support', url: 'https://support.microsoft.com/en-us/excel', skill: 'excel', goals: ['data-analyst'], level: 'beginner', format: 'docs', hours: 3, free: true },
+            { title: 'React Learn', provider: 'React Documentation', url: 'https://react.dev/learn', skill: 'react', goals: ['web-dev'], level: 'beginner', format: 'docs', hours: 3, free: true },
+            { title: 'JavaScript Guide', provider: 'MDN Web Docs', url: 'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide', skill: 'javascript', goals: ['web-dev', 'software-dev'], level: 'beginner', format: 'docs', hours: 3, free: true },
+            { title: 'TensorFlow Tutorials', provider: 'TensorFlow', url: 'https://www.tensorflow.org/tutorials', skill: 'ml', goals: ['ai-ml'], level: 'intermediate', format: 'project', hours: 5, free: true },
+            { title: 'Git Documentation', provider: 'Git SCM', url: 'https://git-scm.com/doc', skill: 'git', goals: ['data-analyst', 'web-dev', 'software-dev', 'ai-ml'], level: 'beginner', format: 'docs', hours: 2, free: true }
+        ];
+        const goalSkills = {
+            'data-analyst': ['excel', 'sql', 'python', 'powerbi'],
+            'web-dev': ['javascript', 'react', 'git'],
+            'software-dev': ['python', 'sql', 'javascript', 'git'],
+            'ai-ml': ['python', 'ml', 'git'],
+            'undecided': ['python', 'sql', 'javascript', 'git']
+        };
+        const goalLabels = {
+            'data-analyst': 'Data Analyst', 'web-dev': 'Web Developer',
+            'software-dev': 'Software Developer', 'ai-ml': 'AI / Machine Learning', 'undecided': 'Explore options'
+        };
+
+        function scoreLearnerResources(profile) {
+            const needed = goalSkills[profile.goal] || goalSkills.undecided;
+            const known = String(profile.knownSkills || '').toLowerCase().split(/[;,]/).map(x => x.trim()).filter(Boolean);
+            const hours = Number(profile.hours) || 3;
+            return learnerResources.map(resource => {
+                const goalMatch = resource.goals.includes(profile.goal) || profile.goal === 'undecided' ? 25 : 8;
+                const isKnown = known.some(skill => skill === resource.skill || skill.includes(resource.skill));
+                const gapFit = needed.includes(resource.skill) && !isKnown ? 25 : (needed.includes(resource.skill) ? 4 : 0);
+                const levelFit = resource.level === 'beginner' && profile.level === 'beginner' ? 20
+                    : resource.level === 'intermediate' && profile.level === 'intermediate' ? 20
+                    : resource.level === 'beginner' && profile.level === 'intermediate' ? 15
+                    : profile.level === 'advanced' && resource.level === 'intermediate' ? 15 : 10;
+                const timeFit = resource.hours <= hours ? 15 : Math.max(0, 15 - (resource.hours - hours) * 2);
+                const formatFit = profile.format === 'mixed' || profile.format === resource.format ? 10 : 5;
+                const budgetFit = profile.budget === 'any' || resource.free ? 5 : 0;
+                const score = Math.min(100, goalMatch + gapFit + levelFit + timeFit + formatFit + budgetFit);
+                const reasons = [];
+                if (goalMatch >= 25) reasons.push('matches your goal');
+                if (gapFit >= 25) reasons.push('covers a skill in your learning gap');
+                if (levelFit >= 15) reasons.push('fits your current level');
+                if (timeFit >= 12) reasons.push('fits your weekly time');
+                if (formatFit >= 10) reasons.push('matches your preferred format');
+                if (budgetFit >= 5) reasons.push('free to access');
+                return { ...resource, score, reasons };
+            }).filter(item => item.score > 0 && !String(profile.knownSkills || '').toLowerCase().includes(item.skill))
+              .sort((a, b) => b.score - a.score).slice(0, 4);
+        }
+
+        function renderLearnerRecommendations(profile) {
+            const container = document.getElementById('recommendationResults');
+            if (!container) return;
+            const items = scoreLearnerResources(profile);
+            if (!items.length) {
+                container.innerHTML = '<p class="text-sm" style="color:var(--text-muted);">No new recommendations yet. Clear one known skill or choose another goal.</p>';
+                return;
+            }
+            container.innerHTML = items.map((item, index) => `
+                <article class="p-4 rounded-xl" style="background:var(--color-surface-elevated);border:1px solid var(--color-border);">
+                    <div class="flex items-start justify-between gap-3">
+                        <div><p class="text-xs font-bold" style="color:var(--color-primary);">MATCH ${index + 1} · ${item.score}/100</p>
+                        <h4 class="font-semibold mt-1" style="color:var(--text-primary);">${item.title}</h4>
+                        <p class="text-xs mt-1" style="color:var(--text-muted);">${item.provider} · ${item.hours} estimated hours</p></div>
+                        <span class="skill-tag tech px-2 py-1">${item.skill}</span>
+                    </div>
+                    <p class="text-xs mt-3 mb-3" style="color:var(--text-secondary);">Why: ${item.reasons.join(' · ')}.</p>
+                    <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold" style="color:var(--color-primary);">Open learning resource ↗</a>
+                </article>`).join('');
+        }
+
+        function initializeLearnerProfile() {
+            const form = document.getElementById('profileForm');
+            if (!form) return;
+            try {
+                const saved = JSON.parse(localStorage.getItem('da_student_profile') || 'null');
+                if (saved) {
+                    for (const [key, value] of Object.entries(saved)) {
+                        if (form.elements[key]) form.elements[key].value = value;
+                    }
+                    renderLearnerRecommendations(saved);
+                }
+            } catch (error) {
+                console.warn('Could not load the saved learner profile.', error);
+            }
+            form.addEventListener('submit', (event) => {
+                event.preventDefault();
+                const formData = new FormData(form);
+                const profile = Object.fromEntries(formData.entries());
+                if (!profile.goal || !profile.level || !profile.hours || !profile.format || !profile.budget) return;
+                localStorage.setItem('da_student_profile', JSON.stringify(profile));
+                renderLearnerRecommendations(profile);
+                const status = document.getElementById('profileSaveStatus');
+                if (status) status.textContent = `Profile saved locally. Starter path: ${goalLabels[profile.goal] || 'Explore options'}.`;
+            });
+        }
+
+        // --- CMD-K palette ---
+        const cmdActions = [
+            { label: 'Go to Dashboard', icon: 'fa-house', run: () => switchTab('dashboard') },
+            { label: 'Go to Learning Profile', icon: 'fa-user-gear', run: () => switchTab('profile') },
+            { label: 'Go to AI Mentor', icon: 'fa-robot', run: () => switchTab('chat') },
+            { label: 'Go to Resources', icon: 'fa-book-bookmark', run: () => switchTab('resources') },
+            { label: 'Go to Project Journey', icon: 'fa-map-location-dot', run: () => switchTab('journey') },
+            { label: 'Go to Metrics & Impact', icon: 'fa-chart-line', run: () => switchTab('metrics') },
+            { label: 'Go to Project Guide', icon: 'fa-book-open', run: () => switchTab('guide') },
+            { label: 'Go to Team', icon: 'fa-users', run: () => switchTab('team') },
+            { label: 'Open mentor settings', icon: 'fa-key', run: () => openAiSettings() },
+            { label: 'Toggle dark mode', icon: 'fa-moon', run: () => toggleTheme() },
+            { label: 'Log out', icon: 'fa-right-from-bracket', run: () => logout() },
+        ];
+        const cmdkInput = document.getElementById('cmdkInput');
+        const cmdkMenu = document.getElementById('cmdkMenu');
+        function renderCmdk(filter) {
+            const q = String(filter || '').toLowerCase().trim();
+            const hits = cmdActions.filter(a => !q || a.label.toLowerCase().includes(q));
+            cmdkMenu.innerHTML = hits.length
+                ? hits.map(a => `<button type="button" role="listbox" class="cmd-item" data-i="${cmdActions.indexOf(a)}"><i class="fa-solid ${a.icon} w-4"></i>${a.label}<kbd class="kbd">↵</kbd></button>`).join('')
+                : '<p class="px-4 py-3 text-xs" style="color: var(--text-muted);">No matches</p>';
+            cmdkMenu.classList.remove('hidden');
+        }
+        cmdkInput.addEventListener('input', e => renderCmdk(e.target.value));
+        cmdkInput.addEventListener('focus', () => renderCmdk(cmdkInput.value));
+        cmdkInput.addEventListener('keydown', e => {
+            if (e.key === 'Escape') { cmdkMenu.classList.add('hidden'); cmdkInput.blur(); return; }
+            if (e.key === 'Enter') {
+                const first = cmdkMenu.querySelector('.cmd-item');
+                if (first) { cmdActions[+first.dataset.i].run(); cmdkMenu.classList.add('hidden'); cmdkInput.blur(); }
+            }
+        });
+        cmdkMenu.addEventListener('click', e => {
+            const b = e.target.closest('.cmd-item');
+            if (b) { cmdActions[+b.dataset.i].run(); cmdkMenu.classList.add('hidden'); cmdkInput.blur(); }
+        });
+        document.addEventListener('click', e => { if (!e.target.closest('#cmdkInput') && !e.target.closest('#cmdkMenu')) cmdkMenu.classList.add('hidden'); });
+        document.addEventListener('keydown', e => {
+            if ((e.metaKey || e.ctrlKey) && String(e.key).toLowerCase() === 'k') { e.preventDefault(); cmdkInput.focus(); }
+        });
+
+        // --- Notifications bell ---
+        const bellBtn = document.getElementById('bellBtn');
+        const bellPanel = document.getElementById('bellPanel');
+        const bellBadge = document.getElementById('bellBadge');
+        bellBtn.addEventListener('click', () => {
+            bellPanel.classList.toggle('hidden');
+            if (!bellPanel.classList.contains('hidden')) bellBadge.style.visibility = 'hidden';
+        });
+        document.getElementById('bellClear').addEventListener('click', () => { bellBadge.style.visibility = 'hidden'; });
+        document.getElementById('msgBtn').addEventListener('click', () => switchTab('chat'));
+        document.addEventListener('click', e => { if (!e.target.closest('#bellPanel') && !e.target.closest('#bellBtn')) bellPanel.classList.add('hidden'); });
+
+
+        // --- AI SETTINGS MODAL ---
+        function openAiSettings() {
+            refreshQuotaUI();
+            document.getElementById('aiSettings').hidden = false;
+        }
+        function closeAiSettings() { document.getElementById('aiSettings').hidden = true; }
+        document.getElementById('closeAiSettings').addEventListener('click', closeAiSettings);
+        document.getElementById('aiSettings').addEventListener('click', (e) => { if (e.target.id === 'aiSettings') closeAiSettings(); });
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAiSettings(); });
+
+        // --- TUBES BACKGROUND (login-hero) - lightweight Canvas 2D ---
+        document.addEventListener('DOMContentLoaded', function() {
+            const canvas = document.getElementById('tubesCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            if (!ctx) return;
+
+            let width = 0, height = 0, dpr = window.devicePixelRatio || 1;
+            let mouseX = 0.5, mouseY = 0.5, targetX = 0.5, targetY = 0.5;
+            let tubes = [], animationId = null;
+
+            function resize() {
+                const rect = canvas.parentElement.getBoundingClientRect();
+                width = rect.width; height = rect.height;
+                canvas.width = width * dpr; canvas.height = height * dpr;
+                canvas.style.width = width + 'px'; canvas.style.height = height + 'px';
+                ctx.scale(dpr, dpr);
+            }
+
+            function randomColor() {
+                const hues = [260, 180, 30, 330, 60];
+                const h = hues[Math.floor(Math.random() * hues.length)];
+                return 'hsl(' + h + ', 80%, 65%)';
+            }
+
+            function createTubes(count) {
+                tubes = [];
+                for (let i = 0; i < count; i++) {
+                    var segments = 20;
+                    var points = [];
+                    for (var j = 0; j <= segments; j++) {
+                        var t = j / segments;
+                        points.push({ x: 0, y: 0, baseX: 0, baseY: 0 });
+                    }
+                    tubes.push({
+                        points: points,
+                        color: 'hsl(' + (Math.random() * 60 + 240) + ', 80%, 65%)',
+                        phase: Math.random() * Math.PI * 2,
+                        speed: 0.5 + Math.random() * 0.5,
+                        amplitude: 30 + Math.random() * 40,
+                        frequency: 0.5 + Math.random() * 0.5,
+                        offsetX: Math.random() * 0.5 + 0.25,
+                        offsetY: Math.random() * 0.5 + 0.25,
+                        thickness: 1.5 + Math.random() * 2,
+                        glow: 10 + Math.random() * 15
+                    });
+                }
+            }
+
+            function updateTubes(dt) {
+                var w = canvas.width / dpr, h = canvas.height / dpr;
+                mouseX += (targetX - mouseX) * 0.08;
+                mouseY += (targetY - mouseY) * 0.08;
+
+                for (var i = 0; i < tubes.length; i++) {
+                    var tube = tubes[i];
+                    tube.phase += tube.speed * dt * 0.001;
+                    var points = tube.points;
+                    var w = canvas.width / dpr, h = canvas.height / dpr;
+
+                    for (var i = 0; i < points.length; i++) {
+                        var t = i / (points.length - 1);
+                        var wave = Math.sin(tube.phase + t * Math.PI * 2 * tube.frequency) * tube.amplitude;
+                        var wave2 = Math.cos(tube.phase * 0.7 + t * Math.PI * 2 * tube.frequency * 1.3) * tube.amplitude * 0.5;
+
+                        var baseX = tube.offsetX * w + Math.cos(tube.phase * 0.3) * 50;
+                        var baseY = tube.offsetY * h + Math.sin(tube.phase * 0.3) * 30;
+
+                        var mx = (mouseX - 0.5) * 200;
+                        var my = (mouseY - 0.5) * 150;
+
+                        points[i].x = baseX + wave + mx * t;
+                        points[i].y = baseY + wave2 + my * t;
+                    }
+                }
+            }
+
+            function draw() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                for (var i = 0; i < tubes.length; i++) {
+                    var tube = tubes[i];
+                    var points = tube.points;
+                    if (points.length < 2) continue;
+
+                    ctx.beginPath();
+                    ctx.moveTo(points[0].x, points[0].y);
+
+                    for (var i = 1; i < points.length; i++) {
+                        var xc = (points[i - 1].x + points[i].x) / 2;
+                        var yc = (points[i - 1].y + points[i].y) / 2;
+                        ctx.quadraticCurveTo(points[i - 1].x, points[i - 1].y, xc, yc);
+                    }
+                    ctx.lineTo(points[points.length - 1].x, points[points.length - 1].y);
+
+                    ctx.shadowColor = tube.color;
+                    ctx.shadowBlur = tube.glow;
+                    ctx.strokeStyle = tube.color;
+                    ctx.lineWidth = tube.thickness;
+                    ctx.lineCap = 'round';
+                    ctx.lineJoin = 'round';
+                    ctx.stroke();
+                    ctx.shadowBlur = 0;
+                }
+            }
+
+            function loop(time) {
+                var dt = time - (draw.lastTime || time);
+                draw.lastTime = time;
+                updateTubes(dt);
+                draw();
+                animationId = requestAnimationFrame(loop);
+            }
+
+            function onMove(e) {
+                var rect = canvas.getBoundingClientRect();
+                targetX = (e.clientX - canvas.getBoundingClientRect().left) / canvas.clientWidth;
+                targetY = (e.clientY - canvas.getBoundingClientRect().top) / canvas.clientHeight;
+                targetX = Math.max(0, Math.min(1, targetX));
+                targetY = Math.max(0, Math.min(1, targetY));
+            }
+
+            function onClick() {
+                for (var i = 0; i < tubes.length; i++) {
+                    tubes[i].color = 'hsl(' + (Math.random() * 60 + 240) + ', 80%, 65%)';
+                }
+            }
+
+            function init() {
+                resize();
+                createTubes(12);
+                window.addEventListener('resize', resize);
+                canvas.addEventListener('mousemove', onMove);
+                canvas.addEventListener('click', onClick);
+                document.addEventListener('mousemove', function(e) {
+                    var rect = canvas.getBoundingClientRect();
+                    if (e.clientX >= rect.left && e.clientX <= rect.right && e.clientY >= rect.top && e.clientY <= rect.bottom) {
+                        onMove(e);
+                    }
+                });
+                requestAnimationFrame(loop);
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', init);
+            } else {
+                init();
+            }
+        });
+
+        // --- START NOW BUTTON ---
+        document.addEventListener('DOMContentLoaded', function() {
+            var startBtn = document.getElementById('startNowBtn');
+            if (startBtn) {
+                startBtn.addEventListener('click', function() {
+                    var overlay = document.getElementById('introOverlay');
+                    if (overlay) {
+                        overlay.classList.add('intro-done');
+                        var cleanup = function(e) {
+                            if (e && e.target !== overlay) return; // child animations bubble
+                            overlay.remove();
+                        };
+                        overlay.addEventListener('animationend', cleanup);
+                        setTimeout(function() { overlay.remove(); }, 800);
+                    }
+                    // Returning users go straight to the app; first-timers see the login form.
+                    var loggedIn = !!getSession();
+                    document.getElementById('loginScreen').classList.toggle('hidden', loggedIn);
+                    document.getElementById('mainApp').classList.toggle('hidden', !loggedIn);
+                    if (loggedIn) {
+                        document.getElementById('mainApp').classList.add('fade-in');
+                        animateMetricRings();
+                    }
+                });
+            }
+        });
+
+        // Init
+        initTheme();
+        initializeLearnerProfile();
+        refreshQuotaUI();
+    </script>
+</body>
+</html>
