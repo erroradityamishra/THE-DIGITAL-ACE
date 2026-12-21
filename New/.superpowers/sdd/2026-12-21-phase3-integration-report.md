@@ -70,6 +70,6 @@ The first full backend run after the four merges ran 77 tests and ended `FAILED 
 
 ## Commit and push
 
-- Integration commit: pending final commit.
-- Report/documentation commit: pending final commit.
-- Push result: pending.
+- Integration commit: `d6c51bd38f958837a781a18bacef4962da921a37` (`feat: integrate phase 3 resources mentor progress`).
+- The integration branch was pushed successfully to `origin/feat/phase3-integration`; GitHub returned a pull-request link: https://github.com/erroradityamishra/digital-ace/pull/new/feat/phase3-integration.
+- This report is being finalized in a separate documentation-only commit so the recorded push result and integration SHA are accurate. `main` was not pushed or modified.
