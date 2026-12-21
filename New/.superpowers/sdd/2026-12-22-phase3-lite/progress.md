@@ -16,3 +16,5 @@ Workspace: isolated worktree `.worktrees/phase3-lite`, branch `feat/phase3-lite`
 - Frontend: `npm exec vitest run` → 9 files / 30 tests passed; `npm run build` → 106 modules, PASS; `npm run lint` → PASS; `npm audit --audit-level=high` → 0 vulnerabilities.
 - `git diff --check` → PASS.
 - No new package dependencies. Local env setup used existing `requirements.txt` and `npm ci`; lockfiles unchanged.
+- Final review finding: architecture API table listed disabled Mentor/Progress routes without status despite rules precedence. Updated the contract to mark those routes deferred, corrected the active resource filter query, documented exact Phase 4 reactivation/migration-0004 conditions, and clarified placeholder copy.
+- Post-review verification: frontend Vitest 9 files / 30 tests passed; build passed (106 modules); lint passed; audit 0 vulnerabilities; `git diff --check` passed.

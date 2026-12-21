@@ -110,17 +110,19 @@ Use UUID primary keys, foreign keys, indexes on `goal_key`, `skill_tags`, `profi
 
 All endpoints use JSON over HTTPS. Protected endpoints require a valid authenticated user token; backend must derive the user ID from the verified token rather than trusting a `user_id` supplied in the request body.
 
-| Method | Endpoint | Purpose |
-|---|---|---|
-| `GET` | `/api/health` | Health check. |
-| `GET` | `/api/profile` | Return the current user's profile and preferences. |
-| `PUT` | `/api/profile` | Validate and save learner preferences. |
-| `GET` | `/api/roadmap` | Return the goal-specific roadmap and completion status. |
-| `GET` | `/api/resources?goal=&skill=&level=&format=` | Search/filter the curated catalogue. |
-| `GET` | `/api/recommendations` | Return ranked resources, scores and reasons for the current profile. |
-| `POST` | `/api/progress` | Create/update a roadmap-step completion state. |
-| `POST` | `/api/mentor/chat` | Ask a mentor question and receive an answer with approved source links. |
-| `POST` | `/api/mentor/feedback` | Record helpful/not-helpful and optional rating. |
+| Method | Endpoint | Purpose | Phase 3 Lite status |
+|---|---|---|---|
+| `GET` | `/api/health` | Health check. | Active |
+| `GET` | `/api/profile` | Return the current user's profile and preferences. | Active |
+| `PUT` | `/api/profile` | Validate and save learner preferences. | Active |
+| `GET` | `/api/resources?topic=&skill=&level=&format=&cost=` | Search/filter the curated catalogue. | Active |
+| `GET` | `/api/recommendations` | Return ranked resources, scores and reasons for the current profile. | Active |
+| `GET` | `/api/roadmap` | Return the goal-specific roadmap and completion status. | Deferred to Phase 4; not mounted |
+| `POST` | `/api/progress` | Create/update a roadmap-step completion state. | Deferred to Phase 4; not mounted |
+| `POST` | `/api/mentor/chat` | Ask a mentor question and receive an answer with approved source links. | Deferred to Phase 4; not mounted |
+| `POST` | `/api/mentor/feedback` | Record helpful/not-helpful and optional rating. | Deferred to Phase 4; not mounted |
+
+Rows marked “Deferred” describe future contracts only; those routes are not available in the Phase 3 Lite application. |
 
 ### `/api/mentor/chat` request
 

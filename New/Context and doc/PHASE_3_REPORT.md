@@ -9,6 +9,7 @@
 - Resource cards/links come only from the approved, verified catalogue. The UI shows honest loading, empty, error, and success states.
 - `POST /api/mentor/chat`, `GET /api/roadmap`, and `POST /api/progress` are not mounted by the active FastAPI application. `/mentor`, `/roadmap`, and `/progress` show Phase 4 placeholders.
 - Mentor and Progress source files, tests, and migrations remain preserved on this branch for later reactivation. Migrations `0003_student_progress.sql` and `0004_resource_content_snippets.sql` are deferred and must not be applied for this lite release.
+- To reactivate in Phase 4: register the Mentor and Progress routers in `backend/app/main.py`; restore their page routes in `frontend/src/app/routes.tsx`; apply migration `0003` before enabling progress writes; configure server-side Gemini credentials before enabling Mentor. The current `0002` includes `content_snippet` for fresh databases. Apply migration `0004` only to an existing database whose earlier `0002` was applied without that column. Then verify Supabase RLS/PostgREST and Gemini behavior live.
 - Existing-profile resave uses grant-safe insert/update behavior; recommendation resources with other goal tags remain eligible with zero goal-match points.
 
 ## Setup for active release
