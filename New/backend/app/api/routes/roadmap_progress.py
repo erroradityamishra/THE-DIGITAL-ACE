@@ -200,14 +200,22 @@ async def post_progress(
     step_ids = {step['id'] for step in current['steps']}
     if str(payload.step_id) not in step_ids:
         raise HTTPException(status_code=422, detail='Step is outside the selected roadmap')
-    await client.upsert(
+    progress_filter = {
+        'profile_id': f'eq.{profile_id}',
+        'roadmap_step_id': f'eq.{payload.step_id}',
+    }
+    existing = await client.select(
         'student_progress',
-        [{
+        params={**progress_filter, 'limit': '1'},
+        single=True,
+    )
+    if existing:
+        await client.update('student_progress', {'status': payload.status}, params=progress_filter)
+    else:
+        await client.insert('student_progress', [{
             'profile_id': profile_id,
             'roadmap_step_id': str(payload.step_id),
             'status': payload.status,
-        }],
-        on_conflict='profile_id,roadmap_step_id',
-    )
+        }])
     roadmap, _ = await _roadmap(client, user)
     return roadmap

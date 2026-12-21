@@ -5,21 +5,22 @@ Personalized learning-path web app for Digital ACE students. Built phase-by-phas
 ## Status
 - Phase 0 (foundation): complete.
 - Phase 1 (login + application shell): complete, independently re-reviewed.
-- Phase 2 (learning profile + explainable recommender): frontend slice complete; backend frozen while the live profile-resave fix is deferred. See `Context and doc/PHASE_2_REPORT.md`.
+- Phase 2 (learning profile + explainable recommender): complete; first/subsequent profile saves use grant-safe insert/update semantics.
+- Phase 3 (resources, AI mentor, roadmap/progress): implementation and automated verification complete. Live Supabase/RLS, Gemini, and browser checks remain unverified; see `Context and doc/PHASE_3_REPORT.md`.
 - See `Context and doc/PROGRESS.md` and `Context and doc/STEP_BY_STEP_PROCESS.md`.
 
 ## Stack (architecture default)
 - Frontend: React + Vite + TypeScript + Tailwind CSS
 - Backend: Python FastAPI + Pydantic
-- DB/Auth (planned): PostgreSQL + Supabase Auth
-- AI (planned): Gemini API via backend only
+- DB/Auth: PostgreSQL + Supabase Auth
+- AI mentor: Gemini API through the backend only; the app remains usable when provider credentials are absent.
 
 ## Repo structure
 ```text
 Context and doc/   # PRD, rules, architecture, phase, design, progress
 frontend/          # React app
 backend/           # FastAPI app
-supabase/          # migrations/seed (planned)
+supabase/          # schema migrations and catalogue seeds
 .env.example
 ```
 
@@ -32,6 +33,7 @@ supabase/          # migrations/seed (planned)
    - Windows PowerShell: `Copy-Item .env.example .env`
    - macOS/Linux: `cp .env.example .env`
 2. Fill local values only in `.env` (never commit secrets).
+3. In Supabase, apply `supabase/migrations/0001_auth_profiles.sql`, `0002_profile_recommendations.sql`, and `0003_student_progress.sql` in order before using saved profiles, recommendations, or progress. Keep `GEMINI_API_KEY` server-side; it is optional for setup, but required for live mentor answers.
 
 ## Run frontend
 ```bash
@@ -53,18 +55,20 @@ uvicorn app.main:app --reload --port 8000
 API health: http://localhost:8000/health
 
 ## Tests
-Backend (no extra deps):
-```bash
+Backend (after creating `.venv` and installing `requirements.txt`):
+```powershell
 cd backend
-python -m unittest discover -s tests -p "test_*.py"
+.\.venv\Scripts\python -m unittest discover -s tests -p "test_*.py" -v
+.\.venv\Scripts\python -m compileall app
 ```
 
-Frontend (after install):
+Frontend (after `npm ci`):
 ```bash
 cd frontend
-npm test -- --run
+npx vitest run
 npm run build
 npm run lint
+npm audit --audit-level=high
 ```
 
 ## Environment notes

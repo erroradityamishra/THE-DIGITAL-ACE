@@ -73,31 +73,35 @@ class RoadmapProgressApiTest(unittest.TestCase):
                 rows = [row for row in STEPS if row['template_id'] == (params or {}).get('template_id', '').removeprefix('eq.')]
             elif table == 'student_progress':
                 rows = [row for row in state['progress'] if row.get('profile_id') == (params or {}).get('profile_id', '').removeprefix('eq.')]
+                if 'roadmap_step_id' in (params or {}):
+                    step_id = params['roadmap_step_id'].removeprefix('eq.')
+                    rows = [row for row in rows if row.get('roadmap_step_id') == step_id]
             else:
                 raise AssertionError(f'unexpected table {table}')
             return (rows[0] if rows else {}) if single else rows
 
-        async def upsert(table, rows, *, on_conflict):
+        async def insert(table, rows):
             self.assertEqual(table, 'student_progress')
-            self.assertEqual(on_conflict, 'profile_id,roadmap_step_id')
             saved = []
             for row in rows:
-                existing = next((
-                    item for item in state['progress']
-                    if item['profile_id'] == row['profile_id'] and item['roadmap_step_id'] == row['roadmap_step_id']
-                ), None)
-                if existing:
-                    existing.update(row)
-                    saved.append(existing.copy())
-                else:
-                    saved_row = {'id': '88888888-8888-4888-8888-888888888888', **row}
-                    state['progress'].append(saved_row)
-                    saved.append(saved_row.copy())
+                saved_row = {'id': '88888888-8888-4888-8888-888888888888', **row}
+                state['progress'].append(saved_row)
+                saved.append(saved_row.copy())
+            return saved
+
+        async def update(table, values, *, params):
+            self.assertEqual(table, 'student_progress')
+            saved = []
+            for row in state['progress']:
+                if all(row.get(key) == value.removeprefix('eq.') for key, value in params.items()):
+                    row.update(values)
+                    saved.append(row.copy())
             return saved
 
         client = AsyncMock()
         client.select = AsyncMock(side_effect=select)
-        client.upsert = AsyncMock(side_effect=upsert)
+        client.insert = AsyncMock(side_effect=insert)
+        client.update = AsyncMock(side_effect=update)
         return client, state, calls
 
     def test_roadmap_requires_authentication(self) -> None:
@@ -149,17 +153,47 @@ class RoadmapProgressApiTest(unittest.TestCase):
         self.assertEqual(body['steps'][0]['status'], 'completed')
         self.assertEqual(body['completion_percentage'], 50)
         self.assertEqual(body['next_action']['id'], STEPS[1]['id'])
-        mock_client.upsert.assert_awaited_once_with('student_progress', [{
+        mock_client.insert.assert_awaited_once_with('student_progress', [{
             'profile_id': PROFILE['id'],
             'roadmap_step_id': STEPS[0]['id'],
             'status': 'completed',
-        }], on_conflict='profile_id,roadmap_step_id')
+        }])
+        mock_client.update.assert_not_awaited()
         profile_queries = [params for table, params in calls if table == 'profiles']
         self.assertTrue(profile_queries)
         self.assertTrue(all(query.get('auth_user_id') == f"eq.{USER.id}" for query in profile_queries))
         progress_queries = [params for table, params in calls if table == 'student_progress']
         self.assertTrue(progress_queries)
         self.assertTrue(all(query.get('profile_id') == f"eq.{PROFILE['id']}" for query in progress_queries))
+
+    def test_existing_progress_updates_status_without_resending_conflict_keys(self) -> None:
+        existing = {
+            'id': '88888888-8888-4888-8888-888888888888',
+            'profile_id': PROFILE['id'],
+            'roadmap_step_id': STEPS[0]['id'],
+            'status': 'completed',
+            'completed_at': '2026-12-21T00:00:00+00:00',
+        }
+        mock_client, _, _ = self.make_client(progress_rows=[existing])
+        with patch('app.api.routes.roadmap_progress.SupabaseDataClient', return_value=mock_client):
+            response = self.client.post(
+                '/api/progress',
+                json={'step_id': STEPS[0]['id'], 'status': 'not_started'},
+                headers={'Authorization': 'Bearer token-123'},
+            )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()['steps'][0]['status'], 'not_started')
+        self.assertEqual(response.json()['completion_percentage'], 0)
+        mock_client.insert.assert_not_awaited()
+        mock_client.update.assert_awaited_once_with(
+            'student_progress',
+            {'status': 'not_started'},
+            params={
+                'profile_id': f"eq.{PROFILE['id']}",
+                'roadmap_step_id': f"eq.{STEPS[0]['id']}",
+            },
+        )
 
     def test_progress_requires_authentication(self) -> None:
         app.dependency_overrides.clear()
@@ -179,7 +213,8 @@ class RoadmapProgressApiTest(unittest.TestCase):
             )
 
         self.assertEqual(response.status_code, 422)
-        mock_client.upsert.assert_not_awaited()
+        mock_client.insert.assert_not_awaited()
+        mock_client.update.assert_not_awaited()
 
     def test_rejects_invalid_status(self) -> None:
         mock_client, _, _ = self.make_client()
@@ -191,7 +226,8 @@ class RoadmapProgressApiTest(unittest.TestCase):
             )
 
         self.assertEqual(response.status_code, 422)
-        mock_client.upsert.assert_not_awaited()
+        mock_client.insert.assert_not_awaited()
+        mock_client.update.assert_not_awaited()
 
     def test_rejects_unknown_step_id(self) -> None:
         mock_client, _, _ = self.make_client()
@@ -203,7 +239,8 @@ class RoadmapProgressApiTest(unittest.TestCase):
             )
 
         self.assertEqual(response.status_code, 422)
-        mock_client.upsert.assert_not_awaited()
+        mock_client.insert.assert_not_awaited()
+        mock_client.update.assert_not_awaited()
 
     def test_request_cannot_choose_another_users_profile(self) -> None:
         mock_client, _, _ = self.make_client()
@@ -220,7 +257,8 @@ class RoadmapProgressApiTest(unittest.TestCase):
             )
 
         self.assertEqual(response.status_code, 422)
-        mock_client.upsert.assert_not_awaited()
+        mock_client.insert.assert_not_awaited()
+        mock_client.update.assert_not_awaited()
 
 
 class RoadmapProgressMigrationTest(unittest.TestCase):

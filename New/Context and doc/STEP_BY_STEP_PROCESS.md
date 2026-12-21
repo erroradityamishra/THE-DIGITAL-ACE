@@ -32,14 +32,14 @@ Source of truth (precedence): `rules.md` > `PRD.md` > `architecture.md` > `phase
 - [x] Exit: a saved learner profile returns a stable, explainable ranked list and the top results open valid resources. (Automated checks pass; live persistence/RLS is not verified.)
 - [x] Update `PROGRESS.md`; stop for approval.
 
-## 4. Resources, AI mentor, and progress (Phase 3)
-- [ ] Resource Library: search/filter approved resources by topic, skill, level, format, and cost; show provider labels and verified outbound links.
-- [ ] AI Mentor: implement `POST /api/mentor/chat` through FastAPI; retrieve approved resource context; validate inputs and response shape; keep API keys server-side; handle timeouts, rate limits, and provider errors.
-- [ ] Roadmap and Progress: show ordered steps for the selected roadmap, persist completion, and show a small progress indicator and next suggested action.
-- [ ] Keep Phase 3 functionality grounded in saved profile and catalogue data; no invented links, statistics, or credentials.
-- [ ] Test resource filtering, mentor grounding/safety/fallbacks, roadmap/progress persistence, and the end-to-end learner loop.
-- [ ] Exit: a student can go from profile to recommended resources, get a mentor explanation, update progress, and still see progress after reload.
-- [ ] Update `PROGRESS.md`; stop for approval.
+## 4. Resources, AI mentor, and progress (Phase 3) — IMPLEMENTED; AUTOMATED CHECKS PASS (2026-12-21)
+- [x] Resource Library: search/filter approved resources by topic, skill, level, format, and cost; show provider labels and verified outbound links.
+- [x] AI Mentor: implement `POST /api/mentor/chat` through FastAPI; retrieve approved resource context; validate inputs and response shape; keep API keys server-side; handle timeouts, rate limits, and provider errors.
+- [x] Roadmap and Progress: show ordered steps for the selected roadmap, persist completion, and show a small progress indicator and next suggested action.
+- [x] Keep Phase 3 functionality grounded in saved profile and catalogue data; no invented links, statistics, or credentials.
+- [x] Test resource filtering, mentor grounding/safety/fallbacks, roadmap/progress persistence, and the end-to-end learner loop (automated contract coverage).
+- [x] Exit: a student can go from profile to recommended resources, get a mentor explanation, update progress, and still see progress after reload in automated tests.
+- [x] Update `PROGRESS.md`; live Supabase/RLS, Gemini, and browser behavior remain unverified. See `PHASE_3_REPORT.md`.
 
 ## 5. Testing, validation, deployment, and final demonstration (Phase 4)
 - [ ] Run functional tests for login, profile, ranking, resources, AI, progress, and error states.
