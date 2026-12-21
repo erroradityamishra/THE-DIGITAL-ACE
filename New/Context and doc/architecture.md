@@ -122,7 +122,7 @@ All endpoints use JSON over HTTPS. Protected endpoints require a valid authentic
 | `POST` | `/api/mentor/chat` | Ask a mentor question and receive an answer with approved source links. | Deferred to Phase 4; not mounted |
 | `POST` | `/api/mentor/feedback` | Record helpful/not-helpful and optional rating. | Deferred to Phase 4; not mounted |
 
-Rows marked “Deferred” describe future contracts only; those routes are not available in the Phase 3 Lite application. |
+Rows marked “Deferred” describe future contracts only; those routes are not available in the Phase 3 Lite application.
 
 ### `/api/mentor/chat` request
 
