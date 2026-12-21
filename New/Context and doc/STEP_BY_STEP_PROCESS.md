@@ -32,16 +32,16 @@ Source of truth (precedence): `rules.md` > `PRD.md` > `architecture.md` > `phase
 - [x] Exit: a saved learner profile returns a stable, explainable ranked list and the top results open valid resources. (Automated checks pass; live persistence/RLS is not verified.)
 - [x] Update `PROGRESS.md`; stop for approval.
 
-## 4. Resources, AI mentor, and progress (Phase 3)
-- [ ] Resource Library: search/filter approved resources by topic, skill, level, format, and cost; show provider labels and verified outbound links.
-- [ ] AI Mentor: implement `POST /api/mentor/chat` through FastAPI; retrieve approved resource context; validate inputs and response shape; keep API keys server-side; handle timeouts, rate limits, and provider errors.
-- [ ] Roadmap and Progress: show ordered steps for the selected roadmap, persist completion, and show a small progress indicator and next suggested action.
-- [ ] Keep Phase 3 functionality grounded in saved profile and catalogue data; no invented links, statistics, or credentials.
-- [ ] Test resource filtering, mentor grounding/safety/fallbacks, roadmap/progress persistence, and the end-to-end learner loop.
-- [ ] Exit: a student can go from profile to recommended resources, get a mentor explanation, update progress, and still see progress after reload.
-- [ ] Update `PROGRESS.md`; stop for approval.
+## 4. Resource Library release slice (Phase 3)
+- [x] Resource Library: search/filter approved resources by topic, skill, level, format, and cost; show provider labels and verified outbound links.
+- [x] Phase 2 profile-resave fix: update existing preferences without changing immutable profile identity fields or broadening grants.
+- [x] Keep the release slice grounded in the saved catalogue; no invented links, statistics, credentials, or fallback data.
+- [x] Test resource filtering, approved links, and existing-profile resaves with backend/frontend regression tests.
+- [x] Release scope: Resource Library is the current Phase 3 slice. AI Mentor and Roadmap/Progress are deferred to Phase 4 or later and remain honest placeholders in this branch; their implementation stays on `feat/phase3-integration`.
+- [x] Update `PROGRESS.md`; stop for approval.
 
-## 5. Testing, validation, deployment, and final demonstration (Phase 4)
+## 5. Deferred features, testing, validation, deployment, and final demonstration (Phase 4 or later)
+- [ ] Implement and verify AI Mentor and Roadmap/Progress before claiming their end-to-end learner loop is available.
 - [ ] Run functional tests for login, profile, ranking, resources, AI, progress, and error states.
 - [ ] Compare candidate LLM configurations on fixed evaluation questions; check source faithfulness, bias, clarity, latency, and cost using measured results only.
 - [ ] Test with target students using consented feedback and anonymised task outcomes; do not invent metrics or quotes.

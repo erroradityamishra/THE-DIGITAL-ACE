@@ -1,9 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import {
-  buildResourcePath,
-  isApprovedResourceUrl,
-  validateMentorMessage,
-} from './presentation';
+import { buildResourcePath, isApprovedResourceUrl } from './presentation';
 
 describe('buildResourcePath', () => {
   it('encodes only the supplied non-empty filters', () => {
@@ -19,14 +15,6 @@ describe('buildResourcePath', () => {
   it('leaves the catalogue path clean when no filters are selected', () => {
     expect(buildResourcePath({ topic: ' ', skill: '', level: '', format: '', cost: '' }))
       .toBe('/api/resources');
-  });
-});
-
-describe('validateMentorMessage', () => {
-  it('requires a non-blank question and enforces the message limit', () => {
-    expect(validateMentorMessage('  ')).toBe('Enter a question for the AI Mentor.');
-    expect(validateMentorMessage('x'.repeat(1001))).toBe('Keep your question to 1,000 characters or fewer.');
-    expect(validateMentorMessage('  How do I join two tables?  ')).toBeNull();
   });
 });
 

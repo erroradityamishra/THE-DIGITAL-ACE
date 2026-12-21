@@ -55,29 +55,31 @@ Capture only fields used by the recommender:
 
 **Exit criteria:** a saved learner profile returns a stable, explainable ranked list and the top results open valid resources.
 
-## Phase 3 — Resources, AI mentor and progress (Week 3)
+## Phase 3 — Resource Library release slice (Week 3)
+
+**Current Phase 3 scope: Resource Library + the Phase 2 profile-resave fix.** This is the lean release slice; it does not claim that every originally planned Phase 3 feature is complete.
 
 **Page 4: Resource Library**
 
-- Search and filter resources by topic, skill, level, format and cost.
-- Add verified outbound links and clear provider labels.
+- Search and filter approved resources by topic, skill, level, format and cost.
+- Show provider details and allow only verified catalogue links.
+- Keep filtering grounded in the saved catalogue; do not add fallback or invented resource data.
 
-**Page 5: AI Mentor**
+**Phase 2 persistence correction included in this release**
 
-- Implement `POST /api/mentor/chat` through FastAPI.
-- Retrieve relevant approved resource records/snippets and pass them as context to the model.
-- Use a structured prompt and response schema; render sources and graceful provider errors.
-- Keep API keys server-side; add timeout, rate limit and input validation.
+- Allow existing learner preferences to be resaved without changing immutable profile identity fields or broadening database grants.
 
-**Page 6: Roadmap and Progress**
+**Deferred to Phase 4 or later**
 
-- Show ordered skills/steps from the selected roadmap.
-- Allow users to mark a step complete and persist it.
-- Show a small progress indicator and next suggested action.
+- AI Mentor and its backend endpoint.
+- Roadmap view and persisted progress tracking.
+- Their routes remain honest Phase 4 placeholders in this release; their implementation is retained on `feat/phase3-integration` and is not part of this branch.
 
-**Exit criteria:** a student can complete the loop: profile → recommended resources → mentor explanation → progress update → reload and still see progress.
+**Exit criteria for this release slice:** a signed-in student can load and filter the approved Resource Library, and profile persistence regression tests cover resaving existing preferences. Live Supabase/RLS behavior remains unverified.
 
-## Phase 4 — Testing, validation, deployment and final demonstration (Week 4)
+## Phase 4 — Deferred features, testing, validation, deployment and final demonstration (Week 4 or later)
+
+- Implement and validate the deferred AI Mentor and Roadmap/Progress features before claiming their end-to-end loop is complete.
 
 - Run functional tests for login, profile, ranking, resources, AI, progress and error states.
 - Compare two candidate LLM configurations on the same fixed evaluation questions.
@@ -94,13 +96,13 @@ Capture only fields used by the recommender:
 
 | Order | Page / module | Build dependency | Status |
 |---:|---|---|---|
-| 1 | Login / Register | Auth provider and route protection | P0 |
-| 2 | Dashboard | Authenticated layout and navigation | P0 |
-| 3 | Student Requirements / Learning Profile | Profile schema and validation | P0 |
-| 4 | Recommendation results / roadmap | Roadmap templates + Python scoring API | P0 |
-| 5 | Resource Library | Curated resource catalogue | P0 |
-| 6 | AI Mentor | Backend provider adapter + resource retrieval | P0 |
-| 7 | Progress tracking | Roadmap steps + progress persistence | P0 |
+| 1 | Login / Register | Auth provider and route protection | Complete |
+| 2 | Dashboard | Authenticated layout and navigation | Complete |
+| 3 | Student Requirements / Learning Profile | Profile schema and validation | Complete |
+| 4 | Recommendations / roadmap templates | Roadmap templates + Python scoring API | Phase 2 complete; roadmap screen deferred |
+| 5 | Resource Library | Curated resource catalogue | Current Phase 3 release slice |
+| 6 | AI Mentor | Backend provider adapter + resource retrieval | Deferred to Phase 4 or later |
+| 7 | Roadmap and Progress UI | Roadmap steps + progress persistence | Deferred to Phase 4 or later |
 | 8 | Study Planner / reminders | Profile + progress | P1 |
 | 9 | Collaboration Hub | Real-time infrastructure and moderation | Later |
 | 10 | Advanced analytics / admin | Real usage data | Later |

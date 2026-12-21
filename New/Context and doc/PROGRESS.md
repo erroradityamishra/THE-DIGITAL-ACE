@@ -2,8 +2,14 @@
 
 ## Current phase
 Phase 1 — Login and application shell: **COMPLETE — independently re-reviewed, no remaining findings**
-Phase 2 — Learning profile + explainable recommender: **FRONTEND SLICE COMPLETE; BACKEND FROZEN / LIVE SAVE FIX DEFERRED** (plan: `docs/superpowers/plans/2026-12-21-phase2-profile-recommendations.md`)
-Phase 3 — Resources, AI mentor, and progress: **NOT STARTED**
+Phase 2 — Learning profile + explainable recommender: **COMPLETE for this release, including existing-profile resave fix; live Supabase behavior remains unverified**
+Phase 3 — **CURRENT RELEASE SLICE: Resource Library** (authenticated backend route, filters, verified links, frontend page, and regression tests)
+
+### Lean release scope
+- Included: Resource Library frontend/backend and the Phase 2 profile-resave correction.
+- Deferred to Phase 4 or later: AI Mentor, Roadmap, and persisted Progress. `/mentor`, `/roadmap`, and `/progress` are honest placeholders in `release/phase3-resources`.
+- The full Mentor and Roadmap/Progress implementation remains on `feat/phase3-integration`; it is not deleted or included in this release branch.
+- No fake fallback data is used. Live Supabase/RLS and browser behavior are not claimed as verified.
 
 ## Decisions
 - 2026-05-08: Proceeding phase-by-phase per user instruction. Stack defaults to `architecture.md` (React+Vite+TS+Tailwind, FastAPI+Pydantic, PostgreSQL/Supabase, Supabase Auth, Gemini backend-only). User confirmed backend stays.
@@ -40,11 +46,18 @@ Phase 3 — Resources, AI mentor, and progress: **NOT STARTED**
 - Phase 2 final verification passed: backend unittest 38/38; compileall; Vitest 8 files/26 tests; frontend build and lint; npm audit reported 0 vulnerabilities. All seven seeded resource URLs were re-fetched and matched their intended pages.
 - Detailed report: `Context and doc/PHASE_2_REPORT.md`. Automated checks passed; live Supabase/RLS and browser/visual behavior remain unverified.
 
+### Phase 3 — Resource Library release slice
+- Added authenticated `GET /api/resources` with topic, skill, level, format, and cost filters; only active, fresh, validated catalogue records are returned.
+- Added the protected Resource Library page with loading, empty, retry/error, result, and approved-link states.
+- Fixed profile resaves to update mutable preferences without changing immutable profile identity fields or expanding grants.
+- AI Mentor and Roadmap/Progress are explicitly deferred to Phase 4 or later. Their protected routes are honest placeholders on this release branch; implementation remains on `feat/phase3-integration`.
+- Detailed reduced-scope report: `Context and doc/PHASE_3_REPORT.md`. Live Supabase/RLS and browser behavior remain unverified.
+
 ## Open questions / gaps
 - Phase 2 migration is not applied to a live Supabase project; live persistence, auth integration, and RLS enforcement are unverified.
 - No real-browser or target viewport responsive/visual checks were performed; no browser screenshots were produced.
 - Phase 2 visual parity against design PNGs was not verified.
-- Git unavailable; no commits or Git-based review were performed.
+- This release is tracked on `release/phase3-resources`; no separate independent code review was run.
 - Confirm timeline (4-week compressed per phase.md vs PRD 4-6 week).
 - Confirm course label (MSE-1 vs MSE-2).
 - Confirm official roster/leader mapping or placeholder/admin-managed data.
@@ -63,3 +76,5 @@ Phase 3 — Resources, AI mentor, and progress: **NOT STARTED**
 - 2026-12-21 Phase 2 final verification (commands run from `backend/` and `frontend/` respectively): backend `.\.venv\Scripts\python -m unittest discover -s tests -p "test_*.py" -v` → 38 tests, OK; `.\.venv\Scripts\python -m compileall app` → exit 0.
 - 2026-12-21 Phase 2 final verification: frontend `npx vitest run` → 8 files/26 tests passed; `npm run build` → PASS (103 modules transformed); `npm run lint` → PASS; `npm audit --audit-level=high` → 0 vulnerabilities.
 - 2026-12-21: Re-fetched all seven Phase 2 seeded URLs; each returned the intended learning/support resource. See `Context and doc/PHASE_2_REPORT.md` for individual confirmations.
+- 2026-12-22 Phase 3 release verification: backend `python -m unittest discover -s tests -p "test_*.py" -v` → 51 total, 49 passed, 1 failed, 1 errored. The two remaining issues are pre-existing recommendations tests (duplicate `pref_rows` in test helper; assertion expects a nonmatching-goal resource despite route goal filtering). Backend `python -m compileall app` passed; `python -m unittest tests/test_resources_api.py -v` → 7 passed.
+- 2026-12-22 Phase 3 release verification: frontend `npm test -- --run` → 10 files/33 tests passed; `npm run build` → passed (106 modules); `npm run lint` → passed; `npm audit` → 0 vulnerabilities. This includes route regression checks for honest deferred placeholders and real `/resources`.

@@ -6,7 +6,7 @@
 
 Phase 2 delivers the learner profile and recommendation flow together, following `Context and doc/phase.md`. A signed-in learner can save the seven profile preferences and request deterministic, explainable recommendations from the seeded verified-resource catalogue.
 
-**Exit-criteria verdict: FRONTEND SLICE PASS; BACKEND LIVE-SAVE FIX DEFERRED.** The automated tests cover the current profile/recommendation API contracts, scorer behavior, frontend flow, and resource URL validity/content. The final review found that resaving an existing profile may conflict with the current immutable-key grants; backend work is intentionally frozen per the current scope. A live Supabase-backed saved-profile-to-recommendation journey was not exercised, so this is not a live deployment sign-off.
+**Original Phase 2 verdict: FRONTEND SLICE PASS; BACKEND LIVE-SAVE FIX DEFERRED.** The original report identified a possible existing-profile resave conflict with immutable-key grants. The Phase 3 Resource Library release includes the targeted backend resave correction without broadening grants or changing profile identity fields; see `Context and doc/PHASE_3_REPORT.md`. A live Supabase-backed saved-profile-to-recommendation journey was not exercised, so this is not a live deployment sign-off.
 
 ## Files and features
 
@@ -15,7 +15,7 @@ Phase 2 delivers the learner profile and recommendation flow together, following
 - `backend/app/services/recommender.py`: deterministic scoring and hard filters; `backend/app/api/routes/recommendations.py`: authenticated recommendations endpoint and selected roadmap template.
 - `frontend/src/features/profile/`: profile form, validation, and save/error states.
 - `frontend/src/features/recommendations/`: typed recommendation view, score reasons, and loading/empty/error/success states.
-- Route/dashboard wiring and tests are included in the Phase 2 implementation. Phase 3 routes remain placeholders.
+- Route/dashboard wiring and tests are included in the Phase 2 implementation. The Resource Library route is real in the current release; AI Mentor and Roadmap/Progress remain placeholders until Phase 4 or later.
 
 ## Scoring decisions
 
@@ -62,7 +62,7 @@ Fetched each exact URL on 2026-12-21. The returned page content matched the inte
 ## Open gaps and limits
 
 - The migration was not applied to a live Supabase project; live PostgREST persistence, authentication integration, and RLS enforcement remain unverified. Backend tests use mocked data access.
-- Backend work is frozen by scope. Before live use, fix and verify the existing-profile resave path against the migration grants, then re-run the final review.
+- The existing-profile resave path is fixed in the current release and continues to use the existing grants. Verify it against a live Supabase project before relying on live persistence.
 - No real-browser run or screenshots were produced; responsive behavior and visual states were not checked at target viewport sizes.
 - Design PNG parity was not visually verified in this session.
 - Git was unavailable; no commits were made and no Git-based diff/review verification is claimed.

@@ -5,8 +5,9 @@ Personalized learning-path web app for Digital ACE students. Built phase-by-phas
 ## Status
 - Phase 0 (foundation): complete.
 - Phase 1 (login + application shell): complete, independently re-reviewed.
-- Phase 2 (learning profile + explainable recommender): frontend slice complete; backend frozen while the live profile-resave fix is deferred. See `Context and doc/PHASE_2_REPORT.md`.
-- See `Context and doc/PROGRESS.md` and `Context and doc/STEP_BY_STEP_PROCESS.md`.
+- Phase 2 (learning profile + explainable recommender): complete for this release, including the profile-resave fix; live Supabase/RLS behavior remains unverified. See `Context and doc/PHASE_2_REPORT.md`.
+- Phase 3 current release slice: authenticated Resource Library with catalogue filtering and approved links. AI Mentor and Roadmap/Progress are deferred to Phase 4 or later and remain honest placeholders in this branch. Their implementation is retained on `feat/phase3-integration`.
+- See `Context and doc/PROGRESS.md`, `Context and doc/PHASE_3_REPORT.md`, and `Context and doc/STEP_BY_STEP_PROCESS.md`.
 
 ## Stack (architecture default)
 - Frontend: React + Vite + TypeScript + Tailwind CSS
@@ -51,6 +52,8 @@ pip install -r requirements.txt
 uvicorn app.main:app --reload --port 8000
 ```
 API health: http://localhost:8000/health
+
+The Resource Library at `/resources` needs both servers running and valid Supabase environment values; Vite proxies `/api` requests to `http://localhost:8000`. `/mentor`, `/roadmap`, and `/progress` are intentionally Phase 4/later placeholders in this release.
 
 ## Tests
 Backend (no extra deps):
