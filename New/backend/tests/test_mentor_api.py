@@ -25,6 +25,7 @@ RESOURCES = [
         'estimated_hours': 10,
         'status': 'active',
         'last_verified_at': '2026-12-21',
+        'content_snippet': 'SQLBolt is a series of interactive lessons and exercises to learn SQL in your browser.',
     },
     {
         'id': 'react',
@@ -39,6 +40,7 @@ RESOURCES = [
         'estimated_hours': 12,
         'status': 'active',
         'last_verified_at': '2026-12-21',
+        'content_snippet': 'React apps are made out of components. A component is a piece of the UI that has its own logic and appearance.',
     },
 ]
 
@@ -88,10 +90,43 @@ class MentorApiTest(unittest.TestCase):
             'confidence': 'high',
         })
         self.assertEqual(self.data_client.select.await_args.args, ('resources',))
-        self.assertEqual(self.data_client.select.await_args.kwargs['params']['status'], 'eq.active')
+        params = self.data_client.select.await_args.kwargs['params']
+        self.assertEqual(params['status'], 'eq.active')
+        self.assertIn('last_verified_at', params['select'])
+        self.assertIn('content_snippet', params['select'])
         self.provider.generate.assert_awaited_once()
         self.assertEqual(self.provider.generate.await_args.kwargs['resources'][0]['id'], 'sqlbolt')
+        self.assertEqual(
+            self.provider.generate.await_args.kwargs['resources'][0]['content_snippet'],
+            RESOURCES[0]['content_snippet'],
+        )
         self.assertNotEqual(self.provider.generate.await_args.kwargs.get('user_id'), str(USER.id))
+
+    def test_returns_provider_abstention_without_an_ungrounded_claim(self) -> None:
+        self.provider.generate.return_value = {
+            'answer': 'I cannot confirm that from the supplied context.',
+            'source_ids': ['sqlbolt'],
+            'confidence': 'low',
+        }
+
+        response = self._post({'message': 'What is SQLBolt’s refund policy?'})
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()['answer'], 'I cannot confirm that from the supplied context.')
+        self.assertEqual(response.json()['confidence'], 'low')
+        self.assertEqual([source['id'] for source in response.json()['sources']], ['sqlbolt'])
+
+    def test_does_not_send_stale_unverified_or_unparseable_resources_to_provider(self) -> None:
+        self.data_client.select.return_value = [
+            {**RESOURCES[0], 'id': 'stale-sql', 'last_verified_at': '2025-12-20'},
+            {**RESOURCES[0], 'id': 'unverified-sql', 'last_verified_at': None},
+            {**RESOURCES[0], 'id': 'bad-date-sql', 'last_verified_at': 'not-a-date'},
+        ]
+
+        response = self._post()
+
+        self.assertEqual(response.status_code, 503)
+        self.provider.generate.assert_not_awaited()
 
     def test_requires_verified_authentication(self) -> None:
         app.dependency_overrides.clear()

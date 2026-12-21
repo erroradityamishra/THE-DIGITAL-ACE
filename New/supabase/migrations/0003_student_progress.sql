@@ -35,9 +35,15 @@ create policy "student_progress_insert_own"
   on public.student_progress for insert
   to authenticated
   with check (
-    auth.uid() = (
-      select p.auth_user_id from public.profiles p
+    exists (
+      select 1
+      from public.profiles p
+      join public.student_preferences pref on pref.profile_id = p.id
+      join public.roadmap_steps rs on rs.id = student_progress.roadmap_step_id
+      join public.roadmap_templates rt on rt.id = rs.template_id
       where p.id = student_progress.profile_id
+        and p.auth_user_id = auth.uid()
+        and rt.goal_key = pref.goal
     )
   );
 
@@ -52,9 +58,15 @@ create policy "student_progress_update_own"
     )
   )
   with check (
-    auth.uid() = (
-      select p.auth_user_id from public.profiles p
+    exists (
+      select 1
+      from public.profiles p
+      join public.student_preferences pref on pref.profile_id = p.id
+      join public.roadmap_steps rs on rs.id = student_progress.roadmap_step_id
+      join public.roadmap_templates rt on rt.id = rs.template_id
       where p.id = student_progress.profile_id
+        and p.auth_user_id = auth.uid()
+        and rt.goal_key = pref.goal
     )
   );
 

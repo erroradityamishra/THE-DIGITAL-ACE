@@ -274,6 +274,17 @@ class RoadmapProgressMigrationTest(unittest.TestCase):
         self.assertIn('create policy "student_progress_insert_own"', migration)
         self.assertIn('create policy "student_progress_update_own"', migration)
         self.assertEqual(migration.count('auth.uid()'), 4)
+        insert_check = migration.split('create policy "student_progress_insert_own"', 1)[1].split(';', 1)[0]
+        update_check = migration.split('create policy "student_progress_update_own"', 1)[1].split(';', 1)[0]
+        for policy in (insert_check, update_check):
+            self.assertIn('exists (', policy.lower())
+            self.assertIn('public.profiles', policy)
+            self.assertIn('public.student_preferences', policy)
+            self.assertIn('public.roadmap_steps', policy)
+            self.assertIn('public.roadmap_templates', policy)
+            self.assertIn('p.auth_user_id = auth.uid()', policy)
+            self.assertIn('rt.goal_key = pref.goal', policy)
+            self.assertIn('rs.id = student_progress.roadmap_step_id', policy)
         self.assertIn('grant insert (profile_id, roadmap_step_id, status) on public.student_progress to authenticated', migration)
         self.assertIn('grant update (status) on public.student_progress to authenticated', migration)
         self.assertNotIn('grant delete on public.student_progress to authenticated', migration)

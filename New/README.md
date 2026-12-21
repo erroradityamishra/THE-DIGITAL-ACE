@@ -33,7 +33,7 @@ supabase/          # schema migrations and catalogue seeds
    - Windows PowerShell: `Copy-Item .env.example .env`
    - macOS/Linux: `cp .env.example .env`
 2. Fill local values only in `.env` (never commit secrets).
-3. In Supabase, apply `supabase/migrations/0001_auth_profiles.sql`, `0002_profile_recommendations.sql`, and `0003_student_progress.sql` in order before using saved profiles, recommendations, or progress. Keep `GEMINI_API_KEY` server-side; it is optional for setup, but required for live mentor answers.
+3. In Supabase, apply `supabase/migrations/0001_auth_profiles.sql` through `0004_resource_content_snippets.sql` in order before using saved profiles, recommendations, progress, or snippet-grounded mentor context. Migration 0004 adds/backfills snippets for databases that already applied 0002. Keep `GEMINI_API_KEY` server-side; it is optional for setup, but required for live mentor answers.
 
 ## Run frontend
 ```bash

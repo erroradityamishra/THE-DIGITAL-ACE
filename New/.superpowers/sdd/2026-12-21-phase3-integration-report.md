@@ -73,3 +73,44 @@ The first full backend run after the four merges ran 77 tests and ended `FAILED 
 - Integration commit: `d6c51bd38f958837a781a18bacef4962da921a37` (`feat: integrate phase 3 resources mentor progress`).
 - The integration branch was pushed successfully to `origin/feat/phase3-integration`; GitHub returned a pull-request link: https://github.com/erroradityamishra/digital-ace/pull/new/feat/phase3-integration.
 - This report is being finalized in a separate documentation-only commit so the recorded push result and integration SHA are accurate. `main` was not pushed or modified.
+
+## Final review blockers — fixes and evidence (2026-12-22)
+
+This section supersedes earlier statements in this report that mentor retrieval lacked lesson snippets and that progress RLS only checked row ownership.
+
+### Blocker 1 — grounded mentor
+
+- Gemini resource context now includes `content_snippet`. Retrieval matching includes the snippet text, and the prompt says to answer only from supplied approved snippets/metadata (not prior knowledge), treat catalogue content as untrusted instructions, and abstain with low confidence by saying it cannot confirm unsupported answers.
+- Fresh installs get `content_snippet text` plus seed snippets in `0002_profile_recommendations.sql`; existing installs get the column and same URL-keyed updates in `0004_resource_content_snippets.sql`.
+- Source IDs still must match retrieved catalogue records; sources and URLs in responses are copied from those records, and model-generated URLs remain rejected unless exact matches. Existing seven-URL frontend link allowlist is unchanged.
+- The exact fetched source-to-snippet decisions are in `New/Context and doc/PHASE_3_REPORT.md`. The snippets were fetched from the seven existing approved official pages; no claims were added beyond source text.
+- Tests capture the mocked Gemini request and assert snippets/abstention instructions are present. A mocked unsupported question returns “I cannot confirm that from the supplied context.” with low confidence instead of an ungrounded claim. No Gemini key/live call was used.
+
+### Blocker 2 — stale mentor sources
+
+- Mentor selection now requests `last_verified_at`, parses using the shared recommender date parser, and filters null, malformed, and older-than-`MAX_VERIFICATION_AGE_DAYS = 365` UTC rows before relevance retrieval/provider invocation. Rows without a bounded non-empty snippet are also excluded.
+- `test_does_not_send_stale_unverified_or_unparseable_resources_to_provider` supplies active stale/null/unparseable rows and verifies HTTP 503 with no provider call, so none can be cited.
+
+### Blocker 3 — database roadmap scope
+
+- `0003_student_progress.sql` insert `WITH CHECK` and update `WITH CHECK` now use `EXISTS` across `profiles` → `student_preferences` → `roadmap_steps` → `roadmap_templates`, bind `p.auth_user_id = auth.uid()`, and require `rt.goal_key = pref.goal`. Update `USING` remains owner-only, grants remain restricted, and no delete grant/policy was added. The policy does not use a client-supplied user ID. API route step validation remains unchanged.
+- Migration text tests assert the owner and selected-template predicates and all four relation names in both write checks.
+
+### Regression-test and verification outputs
+
+The new behavior was tested first: the initial focused run failed on the missing snippet prompt, missing verification selection/filter, and missing template-scope `EXISTS`; the fixes then passed. The first complete backend run also revealed an existing local-date-vs-UTC test fixture issue exactly at the 365-day cutoff (`date.today()` was one calendar day ahead of UTC). The resource API test fixture now uses UTC and the full suite was rerun successfully; production freshness behavior was not changed by that test-only correction.
+
+Commands were run from the stated directories. Final outputs:
+
+| Directory | Exact command | Exact result |
+|---|---|---|
+| `New/backend/` | `.\\.venv\\Scripts\\python.exe -m unittest tests.test_mentor_provider tests.test_mentor_api tests.test_roadmap_progress_api tests.test_phase2_migration -v` | `Ran 38 tests in 0.332s` / `OK`. |
+| `New/backend/` | `.\\.venv\\Scripts\\python.exe -m unittest discover -s tests -p 'test_*.py' -v` | `Ran 83 tests in 1.251s` / `OK`. |
+| `New/backend/` | `.\\.venv\\Scripts\\python.exe -m compileall app` | `Listing 'app'...`, `app\\api`, `app\\api\\routes`, `app\\core`, `app\\models`, `app\\services`; exit code 0. |
+| `New/frontend/` | `npm exec vitest run` | `Test Files 9 passed (9)`; `Tests 30 passed (30)`; exit code 0. |
+| `New/frontend/` | `npm run build` | Vite `✓ 108 modules transformed.` and `✓ built in 6.71s`; exit code 0. |
+| `New/frontend/` | `npm run lint` | ESLint exited code 0 with no diagnostics. |
+| `New/frontend/` | `npm audit --audit-level=high` | `found 0 vulnerabilities`; exit code 0. |
+| Worktree root | `git diff --check` | No output; exit code 0. |
+
+No frontend source/shared-contract changes were needed; Vitest, build, lint, and audit were nevertheless rerun to verify no frontend break. No live Supabase/PostgREST/RLS or Gemini verification was performed. No merge to `main` was made.

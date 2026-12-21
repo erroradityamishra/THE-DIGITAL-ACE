@@ -64,6 +64,26 @@ class Phase2MigrationTest(unittest.TestCase):
         block = self.migration.split('insert into public.resources', 1)[1].split(';', 1)[0]
         self.assertEqual(block.count("'2026-12-21'"), len(CANONICAL_URLS))
 
+    def test_resource_schema_and_seed_include_curated_content_snippets(self) -> None:
+        self.assertIn('content_snippet text', self.migration)
+        block = self.migration.split('insert into public.resources', 1)[1].split(';', 1)[0]
+        self.assertIn('content_snippet', block.split(') values', 1)[0])
+        self.assertEqual(block.count("'Python is an easy to learn"), 1)
+        self.assertEqual(block.count("'Welcome to SQLBolt, a series of interactive lessons"), 1)
+        self.assertEqual(block.count("'Learn how to connect to and visualize data, growing skills"), 1)
+        self.assertEqual(block.count("'Find a value in a table or range by row and return a matching result.'"), 1)
+        self.assertEqual(block.count("A component is a piece of the UI (user interface)"), 1)
+        self.assertEqual(block.count("'The JavaScript Guide shows you how to use JavaScript"), 1)
+        self.assertEqual(block.count("'This resource provides a structured set of tutorials teaching the essential skills and practices"), 1)
+
+    def test_existing_resource_tables_get_the_same_snippet_migration(self) -> None:
+        upgrade = (ROOT / 'supabase' / 'migrations' / '0004_resource_content_snippets.sql').read_text(encoding='utf-8')
+        self.assertIn('add column if not exists content_snippet text', upgrade)
+        self.assertIn('update public.resources', upgrade)
+        for url in CANONICAL_URLS:
+            with self.subTest(url=url):
+                self.assertIn(url, upgrade)
+
 
 if __name__ == '__main__':
     unittest.main()

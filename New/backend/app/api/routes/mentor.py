@@ -3,6 +3,7 @@ from __future__ import annotations
 import re
 import time
 from collections import deque
+from datetime import datetime, timedelta, timezone
 from urllib.parse import urlsplit
 
 from fastapi import APIRouter, Depends, HTTPException
@@ -18,6 +19,7 @@ from app.services.mentor import (
     ProviderTimeout,
     ProviderUnavailable,
 )
+from app.services.recommender import MAX_VERIFICATION_AGE_DAYS, _verified_at
 from app.services.supabase_data import SupabaseDataClient
 
 
@@ -63,10 +65,13 @@ def _approved_resources(rows: object) -> list[dict]:
         raise HTTPException(status_code=502, detail='Invalid resources response')
 
     approved = []
+    verification_cutoff = datetime.now(timezone.utc) - timedelta(days=MAX_VERIFICATION_AGE_DAYS)
     for row in rows:
         resource_id, title, provider, url = (row.get(field) for field in ('id', 'title', 'provider', 'canonical_url'))
         tags = row.get('skill_tags')
         goal_tags = row.get('goal_tags', [])
+        snippet = row.get('content_snippet')
+        verified_at = _verified_at(row.get('last_verified_at'))
         try:
             parsed_url = urlsplit(url) if isinstance(url, str) else None
         except ValueError:
@@ -74,6 +79,11 @@ def _approved_resources(rows: object) -> list[dict]:
         if (
             row.get('status') != 'active'
             or any(not isinstance(value, str) or not value.strip() for value in (resource_id, title, provider, url))
+            or not isinstance(snippet, str)
+            or not snippet.strip()
+            or len(snippet) > 1200
+            or verified_at is None
+            or verified_at < verification_cutoff
             or not isinstance(tags, list)
             or any(not isinstance(tag, str) for tag in tags)
             or not isinstance(goal_tags, list)
@@ -98,7 +108,7 @@ def _relevant_resources(message: str, context, resources: list[dict]) -> list[di
     ranked = []
     for resource in resources:
         terms = _tokens(' '.join([
-            resource['title'], resource['provider'], *resource['skill_tags'],
+            resource['title'], resource['provider'], resource['content_snippet'], *resource['skill_tags'],
             *[tag for tag in resource.get('goal_tags', []) if isinstance(tag, str)],
         ]))
         score = len(query & terms)
@@ -131,7 +141,7 @@ async def chat_with_mentor(
     rows = await client.select(
         'resources',
         params={
-            'select': 'id,title,provider,canonical_url,skill_tags,goal_tags,level,format,status',
+            'select': 'id,title,provider,canonical_url,skill_tags,goal_tags,level,format,status,last_verified_at,content_snippet',
             'status': 'eq.active',
             'limit': '100',
         },
