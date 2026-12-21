@@ -3,7 +3,7 @@
 ## Current phase
 Phase 1 — Login and application shell: **COMPLETE — independently re-reviewed, no remaining findings**
 Phase 2 — Learning profile + explainable recommender: **COMPLETE — grant-safe first and subsequent saves verified by tests** (plan: `docs/superpowers/plans/2026-12-21-phase2-profile-recommendations.md`)
-Phase 3 — Resources, AI mentor, and progress: **IMPLEMENTED — automated backend/frontend checks pass; live integrations remain unverified** (report: `Context and doc/PHASE_3_REPORT.md`)
+Phase 3 Lite — Resource Library: **COMPLETE — automated checks pass; live Supabase/browser checks remain** (Mentor/Roadmap/Progress deferred to Phase 4; report: `Context and doc/PHASE_3_REPORT.md`)
 
 ## Decisions
 - 2026-05-08: Proceeding phase-by-phase per user instruction. Stack defaults to `architecture.md` (React+Vite+TS+Tailwind, FastAPI+Pydantic, PostgreSQL/Supabase, Supabase Auth, Gemini backend-only). User confirmed backend stays.
@@ -18,6 +18,7 @@ Phase 3 — Resources, AI mentor, and progress: **IMPLEMENTED — automated back
 - 2026-12-21: Phase 2 data access uses the verified user's bearer token with Supabase PostgREST; ownership is intended to be enforced by RLS. Live Supabase/RLS behavior remains unverified because no live project was exercised.
 - 2026-12-21: Seven seeded resource URLs re-fetched and matched their intended learning/support pages; detailed page confirmations are in `Context and doc/PHASE_2_REPORT.md`.
 - 2026-12-21: Git unavailable; no commits made. Phase 2 execution ledger: `.superpowers/sdd/2026-12-21-phase2-profile-recommendations/progress.md`.
+- 2026-12-22: User approved Phase 3 Lite on isolated `feat/phase3-lite`: Resource Library remains active; Mentor and Roadmap/Progress are deferred to Phase 4. Their code/migrations are preserved but not mounted/applied.
 
 ## Completed
 ### Phase 0 — Foundation
@@ -40,17 +41,15 @@ Phase 3 — Resources, AI mentor, and progress: **IMPLEMENTED — automated back
 - Phase 2 final verification passed: backend unittest 38/38; compileall; Vitest 8 files/26 tests; frontend build and lint; npm audit reported 0 vulnerabilities. All seven seeded resource URLs were re-fetched and matched their intended pages.
 - Detailed report: `Context and doc/PHASE_2_REPORT.md`. Automated checks passed; live Supabase/RLS and browser/visual behavior remain unverified.
 
-### Phase 3 — Resources, AI mentor, and progress
-- Added authenticated resource filtering, mentor chat grounded by short snippets fetched from the approved catalogue pages, and roadmap/progress endpoints with selected-roadmap step validation.
-- Added owner-only progress storage policy and restricted grants; insert/update RLS now also binds each step to the selected preference template, and no delete policy is granted.
-- Added the `content_snippet` column and curated seed data for fresh installs plus migration 0004 to upgrade databases that already applied migration 0002. Mentor retrieval rejects null, malformed, or older-than-365-day UTC records before provider invocation.
-- Added Resource Library, AI Mentor, and Roadmap/Progress screens with honest async states and exact approved-URL link checks.
-- Integration also fixed recommendations malformed-row handling and includes eligible nonmatching-goal resources with a zero goal score.
-- Detailed report: `Context and doc/PHASE_3_REPORT.md`; integration evidence: `.superpowers/sdd/2026-12-21-phase3-integration-report.md`.
+### Phase 3 Lite — Resource Library active; Mentor and Progress deferred
+- Active in this release: authenticated Resource Library filtering with verified catalogue links; Phase 2 profile and recommendations remain active.
+- AI Mentor and Roadmap/Progress code, tests, and migrations are preserved but not mounted or linked as active features. Their frontend routes show Phase 4 placeholders, and backend router registrations are disabled.
+- Do not apply migrations 0003 or 0004 for Phase 3 Lite. The full Phase 3 implementation/report remains on `feat/phase3-integration` for later reactivation.
+- Detailed active-scope report: `Context and doc/PHASE_3_REPORT.md`; full implementation record: `.superpowers/sdd/2026-12-21-phase3-integration-report.md`.
 
 ## Open questions / gaps
-- Phase 1–3 migrations (including Phase 3 migration 0004) have not been applied to a live Supabase project; PostgREST persistence, authentication integration, and RLS enforcement are unverified.
-- Live Gemini behavior was not tested; a server-side `GEMINI_API_KEY` is required for mentor answers. Prompt grounding and abstention are only covered with a mocked provider. The current rate limit is process-local and needs shared storage for multi-worker deployments.
+- Active migrations 0001–0002 have not been applied to live Supabase; profile/resource PostgREST persistence and RLS remain unverified. Migrations 0003–0004 are deferred and must not be applied for Phase 3 Lite.
+- Mentor and Progress are intentionally inactive, not release blockers. Before Phase 4 reactivation, live Gemini grounding, process-local rate limiting, progress RLS, and migration behavior must be tested.
 - No real-browser or target-viewport responsive/visual checks were performed; visual parity against design PNGs remains unverified.
 - Confirm timeline (4-week compressed per phase.md vs PRD 4-6 week).
 - Confirm course label (MSE-1 vs MSE-2).
@@ -72,4 +71,6 @@ Phase 3 — Resources, AI mentor, and progress: **IMPLEMENTED — automated back
 - 2026-12-21: Re-fetched all seven Phase 2 seeded URLs; each returned the intended learning/support resource. See `Context and doc/PHASE_2_REPORT.md` for individual confirmations.
 - 2026-12-22 Phase 3 review fixes: backend focused mentor/progress/migration suite → 38 tests, OK; full `.\\.venv\\Scripts\\python.exe -m unittest discover -s tests -p 'test_*.py' -v` → 83 tests, OK; `.\\.venv\\Scripts\\python.exe -m compileall app` → exit 0.
 - 2026-12-22 Phase 3 frontend no-break verification: `npm exec vitest run` → 9 files/30 tests passed; `npm run build` → PASS (108 modules); `npm run lint` → PASS; `npm audit --audit-level=high` → 0 vulnerabilities.
-- 2026-12-22: Phase 3 automated results and live gaps: `Context and doc/PHASE_3_REPORT.md`; integration merge/fix record: `.superpowers/sdd/2026-12-21-phase3-integration-report.md`.
+- 2026-12-22: Full Phase 3 integration branch checks: backend 83 tests, frontend 9 files/30 tests, build/lint/audit passed; see the integration report. Mentor and Progress are deferred on this Lite branch.
+- 2026-12-22 Phase 3 Lite: backend `python -m unittest discover -s tests -p "test_*.py" -v` → 84 tests, OK; `python -m compileall app` → exit 0. Frontend `npm exec vitest run` → 9 files/30 tests passed; `npm run build` → 106 modules, PASS; `npm run lint` → PASS; `npm audit --audit-level=high` → 0 vulnerabilities.
+- 2026-12-22: Phase 3 Lite scope and live gaps: `Context and doc/PHASE_3_REPORT.md`; full implementation history remains on `feat/phase3-integration`.

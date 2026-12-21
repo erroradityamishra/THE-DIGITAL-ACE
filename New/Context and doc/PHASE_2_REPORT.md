@@ -68,6 +68,6 @@ Fetched each exact URL on 2026-12-21. The returned page content matched the inte
 - Integration is on `feat/phase3-integration`; it has not been merged to `main`.
 - The earlier project questions about delivery timeline, MSE-1 vs MSE-2 course label, and official roster/leader mapping remain open; they do not block this Phase 2 implementation.
 
-## Integration follow-up (2026-12-21)
+## Integration follow-up (2026-12-22)
 
-The Phase 3 integration completed the deferred persistence path and re-ran the complete backend suite. `PUT /api/profile` inserts profile/preferences rows when absent and patches only mutable preference fields when present; `profile_id` is used as a filter, not sent in the update body. The migration grants were not broadened. Regression tests cover first save, resave, preservation of profile fields, and malformed profile/preference responses. The full integrated backend suite passed 78 tests; see `Context and doc/PHASE_3_REPORT.md` for exact commands and Phase 3 coverage.
+The Phase 3 integration completed the deferred persistence path. `PUT /api/profile` inserts profile/preferences rows when absent and patches only mutable preference fields when present; `profile_id` is used as a filter, not sent in the update body. The migration grants were not broadened. Regression tests cover first save, resave, preservation of profile fields, and malformed profile/preference responses. The integrated branch passed 83 backend tests; the Phase 3 Lite branch verification is listed in `Context and doc/PHASE_3_REPORT.md`.

@@ -55,40 +55,31 @@ Capture only fields used by the recommender:
 
 **Exit criteria:** a saved learner profile returns a stable, explainable ranked list and the top results open valid resources.
 
-## Phase 3 — Resources, AI mentor and progress (Week 3)
+## Phase 3 — Resource Library (Week 3, Lite release)
 
 **Page 4: Resource Library**
 
 - Search and filter resources by topic, skill, level, format and cost.
-- Add verified outbound links and clear provider labels.
+- Show provider labels and verified outbound links only.
+- Keep loading, empty, error, and success states honest; never invent catalogue entries.
 
-**Page 5: AI Mentor**
+**Deferred from this release:** AI Mentor and Roadmap/Progress are shown as planned Phase 4 placeholders. Their existing code and migrations are preserved but not registered or required for this release. Do not apply migrations `0003_student_progress.sql` or `0004_resource_content_snippets.sql` yet.
 
-- Implement `POST /api/mentor/chat` through FastAPI.
-- Retrieve relevant approved resource records/snippets and pass them as context to the model.
-- Use a structured prompt and response schema; render sources and graceful provider errors.
-- Keep API keys server-side; add timeout, rate limit and input validation.
+**Exit criteria:** an authenticated student can browse and filter the approved catalogue and open verified resource links; Phase 2 profile and recommendations remain available.
 
-**Page 6: Roadmap and Progress**
+## Phase 4 — AI Mentor, Roadmap/Progress, validation, deployment and final demonstration (later)
 
-- Show ordered skills/steps from the selected roadmap.
-- Allow users to mark a step complete and persist it.
-- Show a small progress indicator and next suggested action.
+Complete the deferred features before final deployment/evaluation:
 
-**Exit criteria:** a student can complete the loop: profile → recommended resources → mentor explanation → progress update → reload and still see progress.
+- Enable `POST /api/mentor/chat` through FastAPI only after live Gemini configuration and grounding evaluation are ready; retrieve approved, fresh content, cite sources, and fail safely.
+- Enable roadmap completion persistence only after applying and live-verifying owner-only, selected-roadmap RLS policies.
+- Run functional tests for login, profile, ranking, resources, AI, progress, and error states.
+- Compare two candidate LLM configurations on the same fixed evaluation questions; check hallucinations, source faithfulness, bias, language clarity, response time and cost.
+- Test with at least five target students using consented feedback and anonymised task outcomes.
+- Fix critical issues and accessibility/responsive defects; deploy frontend, FastAPI backend and database only after production URLs and CORS are verified.
+- Prepare architecture diagram, PRD traceability, prompt examples, test evidence, feedback summary, and demo script. Replace placeholder metrics/quotes with measured results or remove them.
 
-## Phase 4 — Testing, validation, deployment and final demonstration (Week 4)
-
-- Run functional tests for login, profile, ranking, resources, AI, progress and error states.
-- Compare two candidate LLM configurations on the same fixed evaluation questions.
-- Check hallucinations, source faithfulness, bias, language clarity, response time and cost.
-- Test with at least five target students; collect consented feedback and anonymised task outcomes.
-- Fix critical issues and accessibility/responsive defects.
-- Deploy frontend, FastAPI backend and database; test production URLs and CORS.
-- Prepare architecture diagram, PRD traceability, prompt examples, test evidence, feedback summary and demo script.
-- Replace every placeholder metric/quote with measured results or remove it.
-
-**Exit criteria:** live or demonstrable deployed app, reproducible setup instructions, test report, real-user feedback and honest final metrics.
+**Exit criteria:** full learner loop can use profile → resources → grounded mentor → persisted progress after reload, and the deployed/demonstrable app has reproducible setup, test evidence, consented user feedback, and honest metrics.
 
 ## Suggested page order (what to ask the coding agent to build)
 
@@ -97,10 +88,10 @@ Capture only fields used by the recommender:
 | 1 | Login / Register | Auth provider and route protection | P0 |
 | 2 | Dashboard | Authenticated layout and navigation | P0 |
 | 3 | Student Requirements / Learning Profile | Profile schema and validation | P0 |
-| 4 | Recommendation results / roadmap | Roadmap templates + Python scoring API | P0 |
-| 5 | Resource Library | Curated resource catalogue | P0 |
-| 6 | AI Mentor | Backend provider adapter + resource retrieval | P0 |
-| 7 | Progress tracking | Roadmap steps + progress persistence | P0 |
+| 4 | Recommendation results | Roadmap templates + Python scoring API | P0 — Phase 2 complete |
+| 5 | Resource Library | Curated resource catalogue | P0 — Phase 3 Lite active |
+| 6 | AI Mentor | Backend provider adapter + grounded resource retrieval | Deferred to Phase 4 |
+| 7 | Roadmap and Progress | Selected roadmap + owner-scoped persistence | Deferred to Phase 4 |
 | 8 | Study Planner / reminders | Profile + progress | P1 |
 | 9 | Collaboration Hub | Real-time infrastructure and moderation | Later |
 | 10 | Advanced analytics / admin | Real usage data | Later |

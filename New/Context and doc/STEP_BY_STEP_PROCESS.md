@@ -32,16 +32,18 @@ Source of truth (precedence): `rules.md` > `PRD.md` > `architecture.md` > `phase
 - [x] Exit: a saved learner profile returns a stable, explainable ranked list and the top results open valid resources. (Automated checks pass; live persistence/RLS is not verified.)
 - [x] Update `PROGRESS.md`; stop for approval.
 
-## 4. Resources, AI mentor, and progress (Phase 3) — IMPLEMENTED; AUTOMATED CHECKS PASS (2026-12-21)
-- [x] Resource Library: search/filter approved resources by topic, skill, level, format, and cost; show provider labels and verified outbound links.
-- [x] AI Mentor: implement `POST /api/mentor/chat` through FastAPI; retrieve approved resource context; validate inputs and response shape; keep API keys server-side; handle timeouts, rate limits, and provider errors.
-- [x] Roadmap and Progress: show ordered steps for the selected roadmap, persist completion, and show a small progress indicator and next suggested action.
-- [x] Keep Phase 3 functionality grounded in saved profile and catalogue data; no invented links, statistics, or credentials.
-- [x] Test resource filtering, mentor grounding/safety/fallbacks, roadmap/progress persistence, and the end-to-end learner loop (automated contract coverage).
-- [x] Exit: a student can go from profile to recommended resources, get a mentor explanation, update progress, and still see progress after reload in automated tests.
-- [x] Update `PROGRESS.md`; live Supabase/RLS, Gemini, and browser behavior remain unverified. See `PHASE_3_REPORT.md`.
+## 4. Resource Library (Phase 3 Lite) — ACTIVE
+- [x] Search/filter approved resources by topic, skill, level, format, and cost; show provider labels and verified outbound links.
+- [x] Keep Phase 2 profile and recommendations active; do not invent resource entries or activity.
+- [x] Automated checks pass for the active Resource Library and Phase 2 flows. Live Supabase/RLS and browser behavior remain unverified.
+- [ ] Phase 3 Lite exit: a signed-in student can browse/filter the approved catalogue and open verified links.
+- [x] Update `PROGRESS.md`; see `PHASE_3_REPORT.md`.
 
-## 5. Testing, validation, deployment, and final demonstration (Phase 4)
+**Deferred:** AI Mentor, Roadmap, and Progress UI/API routes show Phase 4 placeholders. Their code and migrations are preserved but inactive. Do not apply migrations `0003_student_progress.sql` or `0004_resource_content_snippets.sql` for the Lite release.
+
+## 5. AI Mentor, Roadmap/Progress, testing, validation, deployment and final demonstration (Phase 4)
+- [ ] Enable and live-verify `POST /api/mentor/chat`, approved fresh-source grounding, and graceful provider errors.
+- [ ] Enable and live-verify roadmap completion persistence, owner-only RLS, and selected-roadmap scoping.
 - [ ] Run functional tests for login, profile, ranking, resources, AI, progress, and error states.
 - [ ] Compare candidate LLM configurations on fixed evaluation questions; check source faithfulness, bias, clarity, latency, and cost using measured results only.
 - [ ] Test with target students using consented feedback and anonymised task outcomes; do not invent metrics or quotes.
@@ -49,7 +51,7 @@ Source of truth (precedence): `rules.md` > `PRD.md` > `architecture.md` > `phase
 - [ ] Deploy frontend, FastAPI backend, and database; verify production URLs, environment, and CORS.
 - [ ] Prepare architecture diagram, PRD traceability, prompt examples, test evidence, feedback summary, and demo script.
 - [ ] Replace placeholder metrics/quotes with measured results or remove them; update `PROGRESS.md`, runbook, known gaps, and final report.
-- [ ] Exit: deployed or demonstrable app, reproducible setup instructions, test report, real-user feedback, and honest final metrics.
+- [ ] Exit: complete learner loop, reproducible setup, test report, real-user feedback, and honest final metrics.
 
 ## UI quality bar (apply during build, web — ui-ux-pro-max informed)
 - Use design tokens from `design.md` / design system (Plus Jakarta Sans, indigo primary, semantic colors) — do not substitute conflicting palettes/fonts.

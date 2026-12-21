@@ -1,12 +1,15 @@
 import unittest
 from unittest.mock import AsyncMock, patch
 
+from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
 from app.api.routes.auth_context import get_bearer_token, get_current_user
 from app.api.routes import mentor as mentor_route
-from app.main import app
 from app.models.user import AuthenticatedUser
+
+mentor_test_app = FastAPI()
+mentor_test_app.include_router(mentor_route.router)
 from app.services.mentor import ProviderError, ProviderTimeout
 
 
@@ -47,9 +50,9 @@ RESOURCES = [
 
 class MentorApiTest(unittest.TestCase):
     def setUp(self) -> None:
-        self.client = TestClient(app)
-        app.dependency_overrides[get_current_user] = lambda: USER
-        app.dependency_overrides[get_bearer_token] = lambda: 'token-123'
+        self.client = TestClient(mentor_test_app)
+        mentor_test_app.dependency_overrides[get_current_user] = lambda: USER
+        mentor_test_app.dependency_overrides[get_bearer_token] = lambda: 'token-123'
         mentor_route._requests_by_user.clear()
         self.data_client = AsyncMock()
         self.data_client.select = AsyncMock(return_value=RESOURCES)
@@ -61,7 +64,7 @@ class MentorApiTest(unittest.TestCase):
         })
 
     def tearDown(self) -> None:
-        app.dependency_overrides.clear()
+        mentor_test_app.dependency_overrides.clear()
         mentor_route._requests_by_user.clear()
 
     def _post(self, payload=None):
@@ -129,7 +132,7 @@ class MentorApiTest(unittest.TestCase):
         self.provider.generate.assert_not_awaited()
 
     def test_requires_verified_authentication(self) -> None:
-        app.dependency_overrides.clear()
+        mentor_test_app.dependency_overrides.clear()
 
         response = self.client.post('/api/mentor/chat', json={'message': 'SQL help'})
 

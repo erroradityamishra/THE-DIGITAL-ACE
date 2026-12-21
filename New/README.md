@@ -6,14 +6,14 @@ Personalized learning-path web app for Digital ACE students. Built phase-by-phas
 - Phase 0 (foundation): complete.
 - Phase 1 (login + application shell): complete, independently re-reviewed.
 - Phase 2 (learning profile + explainable recommender): complete; first/subsequent profile saves use grant-safe insert/update semantics.
-- Phase 3 (resources, AI mentor, roadmap/progress): implementation and automated verification complete. Live Supabase/RLS, Gemini, and browser checks remain unverified; see `Context and doc/PHASE_3_REPORT.md`.
+- Phase 3 Lite: Resource Library active; AI Mentor, Roadmap, and Progress are deferred to Phase 4 and shown as placeholders. See `Context and doc/PHASE_3_REPORT.md`.
 - See `Context and doc/PROGRESS.md` and `Context and doc/STEP_BY_STEP_PROCESS.md`.
 
 ## Stack (architecture default)
 - Frontend: React + Vite + TypeScript + Tailwind CSS
 - Backend: Python FastAPI + Pydantic
 - DB/Auth: PostgreSQL + Supabase Auth
-- AI mentor: Gemini API through the backend only; the app remains usable when provider credentials are absent.
+- Deferred AI mentor: Gemini API will remain backend-only when reactivated in Phase 4.
 
 ## Repo structure
 ```text
@@ -33,7 +33,7 @@ supabase/          # schema migrations and catalogue seeds
    - Windows PowerShell: `Copy-Item .env.example .env`
    - macOS/Linux: `cp .env.example .env`
 2. Fill local values only in `.env` (never commit secrets).
-3. In Supabase, apply `supabase/migrations/0001_auth_profiles.sql` through `0004_resource_content_snippets.sql` in order before using saved profiles, recommendations, progress, or snippet-grounded mentor context. Migration 0004 adds/backfills snippets for databases that already applied 0002. Keep `GEMINI_API_KEY` server-side; it is optional for setup, but required for live mentor answers.
+3. In Supabase, apply `supabase/migrations/0001_auth_profiles.sql` and `0002_profile_recommendations.sql` in order for active profile, recommendation, and resource features. Migrations `0003_student_progress.sql` and `0004_resource_content_snippets.sql` are deferred with Mentor/Progress; do not apply them for Phase 3 Lite.
 
 ## Run frontend
 ```bash

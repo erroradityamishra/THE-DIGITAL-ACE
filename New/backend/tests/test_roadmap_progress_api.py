@@ -3,11 +3,15 @@ from pathlib import Path
 from unittest.mock import AsyncMock, patch
 from uuid import UUID
 
+from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
 from app.api.routes.auth_context import get_bearer_token, get_current_user
-from app.main import app
+from app.api.routes import roadmap_progress as roadmap_progress_route
 from app.models.user import AuthenticatedUser
+
+progress_test_app = FastAPI()
+progress_test_app.include_router(roadmap_progress_route.router)
 
 
 USER = AuthenticatedUser(id=UUID('11111111-1111-4111-8111-111111111111'), email='student@example.com')
@@ -48,12 +52,12 @@ STEPS = [
 
 class RoadmapProgressApiTest(unittest.TestCase):
     def setUp(self) -> None:
-        self.client = TestClient(app)
-        app.dependency_overrides[get_current_user] = lambda: USER
-        app.dependency_overrides[get_bearer_token] = lambda: 'token-123'
+        self.client = TestClient(progress_test_app)
+        progress_test_app.dependency_overrides[get_current_user] = lambda: USER
+        progress_test_app.dependency_overrides[get_bearer_token] = lambda: 'token-123'
 
     def tearDown(self) -> None:
-        app.dependency_overrides.clear()
+        progress_test_app.dependency_overrides.clear()
 
     def make_client(self, *, profile_rows=None, preference_rows=None, progress_rows=None):
         state = {'progress': list(progress_rows or [])}
@@ -105,7 +109,7 @@ class RoadmapProgressApiTest(unittest.TestCase):
         return client, state, calls
 
     def test_roadmap_requires_authentication(self) -> None:
-        app.dependency_overrides.clear()
+        progress_test_app.dependency_overrides.clear()
         response = self.client.get('/api/roadmap')
         self.assertEqual(response.status_code, 401)
 
@@ -196,7 +200,7 @@ class RoadmapProgressApiTest(unittest.TestCase):
         )
 
     def test_progress_requires_authentication(self) -> None:
-        app.dependency_overrides.clear()
+        progress_test_app.dependency_overrides.clear()
         response = self.client.post('/api/progress', json={
             'step_id': STEPS[0]['id'],
             'status': 'completed',
