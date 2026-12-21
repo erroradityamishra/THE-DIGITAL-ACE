@@ -114,7 +114,7 @@ class ProfileApiTest(unittest.TestCase):
         }]))
         mock_client.update.assert_not_awaited()
 
-    def test_existing_profile_and_preferences_use_mutable_patch_fields_only(self) -> None:
+    def test_existing_profile_updates_preferences_without_immutable_keys(self) -> None:
         existing_profile = {
             **PROFILE_ROW,
             'display_name': 'Ada Lovelace',
@@ -122,7 +122,7 @@ class ProfileApiTest(unittest.TestCase):
         }
         mock_client = AsyncMock()
         mock_client.select = make_select(profile_rows=[existing_profile], pref_rows=[PREF_ROW])
-        mock_client.update = AsyncMock(side_effect=[[existing_profile], [PREF_ROW]])
+        mock_client.update = AsyncMock(return_value=[PREF_ROW])
         payload = {
             'goal': 'data_analyst',
             'current_level': 'beginner',
@@ -138,14 +138,11 @@ class ProfileApiTest(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.json()['profile']['display_name'], 'Ada Lovelace')
         self.assertEqual(response.json()['profile']['course'], 'Applied Mathematics')
-        self.assertEqual(mock_client.update.await_count, 2)
-        profile_patch, pref_patch = mock_client.update.await_args_list
-        self.assertEqual(profile_patch.args, ('profiles', {'display_name': 'Ada Lovelace', 'course': 'Applied Mathematics'}))
-        self.assertEqual(profile_patch.kwargs['params'], {'auth_user_id': f'eq.{USER.id}'})
-        self.assertNotIn('auth_user_id', profile_patch.args[1])
-        self.assertEqual(pref_patch.args, ('student_preferences', payload))
-        self.assertEqual(pref_patch.kwargs['params'], {'profile_id': f"eq.{PROFILE_ROW['id']}"})
-        self.assertNotIn('profile_id', pref_patch.args[1])
+        mock_client.update.assert_awaited_once_with(
+            'student_preferences', payload, params={'profile_id': f"eq.{PROFILE_ROW['id']}"},
+        )
+        self.assertNotIn('profile_id', mock_client.update.await_args.args[1])
+        self.assertNotIn('auth_user_id', mock_client.update.await_args.args[1])
         mock_client.insert.assert_not_awaited()
 
     def test_put_profile_preserves_existing_profile_fields(self) -> None:
@@ -173,8 +170,7 @@ class ProfileApiTest(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.json()['profile']['display_name'], 'Ada Lovelace')
         self.assertEqual(response.json()['profile']['course'], 'Applied Mathematics')
-        profile_patch = mock_client.update.await_args
-        self.assertEqual(profile_patch.args[1], {'display_name': 'Ada Lovelace', 'course': 'Applied Mathematics'})
+        mock_client.update.assert_not_awaited()
         mock_client.insert.assert_awaited_once_with('student_preferences', [{
             'profile_id': PROFILE_ROW['id'],
             **payload,
