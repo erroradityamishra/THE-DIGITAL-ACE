@@ -78,12 +78,18 @@ class SupabaseDataClient:
         rows = self._rows(await self._request('GET', table, params=params))
         return (rows[0] if rows else {}) if single else rows
 
-    async def upsert(self, table: str, rows: list[dict[str, Any]], *, on_conflict: str) -> list[dict[str, Any]]:
+    async def insert(self, table: str, rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+        payload = await self._request('POST', table, json=rows, prefer='return=representation')
+        return self._rows(payload)
+
+    async def update(
+        self,
+        table: str,
+        values: dict[str, Any],
+        *,
+        params: dict[str, str],
+    ) -> list[dict[str, Any]]:
         payload = await self._request(
-            'POST',
-            table,
-            params={'on_conflict': on_conflict},
-            json=rows,
-            prefer='resolution=merge-duplicates,return=representation',
+            'PATCH', table, params=params, json=values, prefer='return=representation',
         )
         return self._rows(payload)

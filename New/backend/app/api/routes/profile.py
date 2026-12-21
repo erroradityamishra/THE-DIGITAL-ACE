@@ -1,6 +1,7 @@
 ﻿from __future__ import annotations
 
 from fastapi import APIRouter, Depends, HTTPException
+from pydantic import ValidationError
 
 from app.api.routes.auth_context import get_bearer_token, get_current_user
 from app.core.config import settings
@@ -65,6 +66,20 @@ def _one(rows: list[dict] | dict) -> dict | None:
     return rows[0] if rows else None
 
 
+def _profile_record(row: dict) -> ProfileRecord:
+    try:
+        return ProfileRecord.model_validate(row)
+    except ValidationError as exc:
+        raise HTTPException(status_code=502, detail='Invalid profile response') from exc
+
+
+def _preference_record(row: dict) -> PreferenceRecord:
+    try:
+        return PreferenceRecord.model_validate(row)
+    except ValidationError as exc:
+        raise HTTPException(status_code=502, detail='Invalid preference response') from exc
+
+
 @router.get('/profile', response_model=ProfileResponse)
 async def get_profile(
     user: AuthenticatedUser = Depends(get_current_user),
@@ -76,7 +91,7 @@ async def get_profile(
         params={'select': '*', 'auth_user_id': f'eq.{user.id}', 'limit': '1'},
     )
     profile_row = _one(profile_rows)
-    profile = ProfileRecord.model_validate(profile_row) if profile_row else None
+    profile = _profile_record(profile_row) if profile_row else None
 
     preferences = None
     if profile is not None:
@@ -85,7 +100,7 @@ async def get_profile(
             params={'select': '*', 'profile_id': f'eq.{profile.id}', 'limit': '1'},
         )
         pref_row = _one(pref_rows)
-        preferences = PreferenceRecord.model_validate(pref_row) if pref_row else None
+        preferences = _preference_record(pref_row) if pref_row else None
 
     options = await load_profile_options(client)
     return ProfileResponse(profile=profile, preferences=preferences, options=options)
@@ -105,48 +120,46 @@ async def put_profile(
     if unknown:
         raise HTTPException(status_code=422, detail='Unknown known_skills for selected goal')
 
-    profile_rows = await client.upsert(
+    profile_rows = await client.select(
         'profiles',
-        [{'auth_user_id': str(user.id)}],
-        on_conflict='auth_user_id',
+        params={'select': '*', 'auth_user_id': f'eq.{user.id}', 'limit': '1'},
     )
     profile_row = _one(profile_rows)
-    if not profile_row:
-        # fallback: re-select if upsert returned no representation
-        selected = await client.select(
-            'profiles',
-            params={'select': '*', 'auth_user_id': f'eq.{user.id}', 'limit': '1'},
-        )
-        profile_row = _one(selected)
-    if not profile_row:
-        raise HTTPException(status_code=502, detail='Profile upsert failed')
-    profile = ProfileRecord.model_validate(profile_row)
+    if profile_row is None:
+        profile_row = _one(await client.insert('profiles', [{'auth_user_id': str(user.id)}]))
+        if profile_row is None:
+            profile_row = _one(await client.select(
+                'profiles',
+                params={'select': '*', 'auth_user_id': f'eq.{user.id}', 'limit': '1'},
+            ))
+    if profile_row is None:
+        raise HTTPException(status_code=502, detail='Profile save failed')
+    profile = _profile_record(profile_row)
 
-    pref_rows = await client.upsert(
+    pref_rows = await client.select(
         'student_preferences',
-        [
-            {
-                'profile_id': str(profile.id),
-                'goal': payload.goal,
-                'current_level': payload.current_level,
-                'known_skills': payload.known_skills,
-                'weekly_hours': payload.weekly_hours,
-                'format': payload.format,
-                'language': payload.language,
-                'budget': payload.budget,
-            }
-        ],
-        on_conflict='profile_id',
+        params={'select': '*', 'profile_id': f'eq.{profile.id}', 'limit': '1'},
     )
     pref_row = _one(pref_rows)
-    if not pref_row:
-        selected = await client.select(
+    values = payload.model_dump()
+    if pref_row is None:
+        pref_row = _one(await client.insert(
+            'student_preferences',
+            [{'profile_id': str(profile.id), **values}],
+        ))
+    else:
+        pref_row = _one(await client.update(
+            'student_preferences',
+            values,
+            params={'profile_id': f'eq.{profile.id}'},
+        ))
+    if pref_row is None:
+        pref_row = _one(await client.select(
             'student_preferences',
             params={'select': '*', 'profile_id': f'eq.{profile.id}', 'limit': '1'},
-        )
-        pref_row = _one(selected)
-    if not pref_row:
-        raise HTTPException(status_code=502, detail='Preference upsert failed')
+        ))
+    if pref_row is None:
+        raise HTTPException(status_code=502, detail='Preference save failed')
 
-    preferences = PreferenceRecord.model_validate(pref_row)
+    preferences = _preference_record(pref_row)
     return ProfileResponse(profile=profile, preferences=preferences, options=options)

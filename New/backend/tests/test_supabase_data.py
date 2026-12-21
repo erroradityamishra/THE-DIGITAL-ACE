@@ -41,12 +41,12 @@ class SupabaseDataClientTest(unittest.IsolatedAsyncioTestCase):
             'PATCH', 'profiles', params=params, json=values, prefer='return=representation',
         )
 
-    async def test_upsert_rejects_non_row_payload(self) -> None:
+    async def test_update_rejects_non_row_payload(self) -> None:
         client = SupabaseDataClient('https://example.supabase.co', 'anon-key', 'token')
         client._request = AsyncMock(return_value='not a row')
 
         with self.assertRaises(HTTPException) as ctx:
-            await client.upsert('profiles', [{'auth_user_id': 'user-id'}], on_conflict='auth_user_id')
+            await client.update('student_preferences', {'goal': 'data_analyst'}, params={'profile_id': 'eq.profile-id'})
 
         self.assertEqual(ctx.exception.status_code, 502)
 
