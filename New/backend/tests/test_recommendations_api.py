@@ -89,7 +89,9 @@ class RecommendationsApiTest(unittest.TestCase):
 
     def _get_with_rows(self, **row_overrides):
         mock_client = AsyncMock()
-        mock_client.select = make_select(profile_rows=[PROFILE_ROW], pref_rows=[PREF_ROW], **row_overrides)
+        rows = {'profile_rows': [PROFILE_ROW], 'pref_rows': [PREF_ROW]}
+        rows.update(row_overrides)
+        mock_client.select = make_select(**rows)
         with patch('app.api.routes.recommendations.SupabaseDataClient', return_value=mock_client):
             return self.client.get('/api/recommendations', headers={'Authorization': 'Bearer token-123'})
 
@@ -143,7 +145,7 @@ class RecommendationsApiTest(unittest.TestCase):
                 response = self._get_with_rows(**row_overrides)
                 self.assertEqual(response.status_code, 502)
 
-    def test_returns_ranked_goal_recommendations_and_selected_template(self) -> None:
+    def test_nonmatching_goal_resource_remains_eligible_with_zero_goal_points(self) -> None:
         mock_client = AsyncMock()
         mock_client.select = make_select(profile_rows=[PROFILE_ROW], pref_rows=[PREF_ROW])
         with patch('app.api.routes.recommendations.SupabaseDataClient', return_value=mock_client):

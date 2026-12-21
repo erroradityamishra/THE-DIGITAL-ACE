@@ -1,6 +1,7 @@
 from datetime import datetime, timezone
 
 from fastapi import APIRouter, Depends, HTTPException
+from pydantic import ValidationError
 
 from app.api.routes.auth_context import get_bearer_token, get_current_user
 from app.core.config import settings
@@ -69,7 +70,10 @@ async def get_recommendations(
     )
     if not preference_row:
         raise HTTPException(status_code=404, detail='Saved preferences not found')
-    preferences = PreferenceRecord.model_validate(preference_row)
+    try:
+        preferences = PreferenceRecord.model_validate(preference_row)
+    except ValidationError as exc:
+        raise HTTPException(status_code=502, detail='Invalid saved preferences response') from exc
 
     template_rows = _catalog_rows(
         await client.select(
@@ -116,13 +120,11 @@ async def get_recommendations(
         hours = row.get('estimated_hours')
         if isinstance(hours, bool) or not isinstance(hours, int) or hours < 1:
             raise HTTPException(status_code=502, detail='Invalid resources response')
-    resources = [row for row in resource_rows if preferences.goal in row['goal_tags']]
-
     generated_at = datetime.now(timezone.utc)
     items = recommend(
         preferences.model_dump(),
         steps,
-        resources,
+        resource_rows,
         now=generated_at,
     )
     return {
