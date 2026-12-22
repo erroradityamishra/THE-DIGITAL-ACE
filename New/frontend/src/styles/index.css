@@ -3,6 +3,7 @@
 @tailwind utilities;
 
 :root {
+  /* Design.md tokens (primary) */
   --bg: #f7f7f2;
   --surface: #ffffff;
   --text: #101114;
@@ -11,6 +12,136 @@
   --focal: #101114;
   --mint: #7cffb2;
   --danger: #b42318;
+
+  --bg-rgb: 247 247 242;
+  --surface-rgb: 255 255 255;
+  --text-rgb: 16 17 20;
+  --muted-rgb: 86 90 99;
+  --border-rgb: 222 222 213;
+  --focal-rgb: 16 17 20;
+  --mint-rgb: 124 255 178;
+  --danger-rgb: 180 35 24;
+
+  /* Extended design system palette - Light mode */
+  --emerald-primary: #087a55;
+  --emerald-deep: #07543d;
+  --acid-mint: #b8f2d6;
+  --light-mint: #e8f5ef;
+  --soft-green: #f3f6f4;
+  --navy: #0f172a;
+  --info-blue: #3b82f6;
+  --accent-purple: #8b5cf6;
+  --warning-amber: #f59e0b;
+  --danger-red: #ef4444;
+
+  /* Light mode semantic colors */
+  --light-primary: #087a55;
+  --light-on-primary: #ffffff;
+  --light-primary-container: #e8f5ef;
+  --light-on-primary-container: #07543d;
+  --light-secondary: #0f172a;
+  --light-on-secondary: #ffffff;
+  --light-secondary-container: #f1f5f9;
+  --light-on-secondary-container: #0f172a;
+  --light-tertiary: #004fab;
+  --light-on-tertiary: #ffffff;
+  --light-tertiary-container: #e0ecff;
+  --light-on-tertiary-container: #001a42;
+  --light-error: #b91a24;
+  --light-on-error: #ffffff;
+  --light-error-container: #ffdad7;
+  --light-on-error-container: #930013;
+  --light-warning: #855300;
+  --light-on-warning: #ffffff;
+  --light-warning-container: #fef3c7;
+  --light-on-warning-container: #472a00;
+  --light-purple: #6d3bd7;
+  --light-on-purple: #ffffff;
+  --light-purple-container: #f3eeff;
+  --light-on-purple-container: #23005c;
+  --light-background: #fafafa;
+  --light-on-background: #0f172a;
+  --light-surface: #fafafa;
+  --light-surface-dim: #e4e4e7;
+  --light-surface-bright: #ffffff;
+  --light-surface-container-lowest: #ffffff;
+  --light-surface-container-low: #f3f6f4;
+  --light-surface-container: #e8f5ef;
+  --light-surface-container-high: #dcece4;
+  --light-surface-container-highest: #d0e8dd;
+  --light-on-surface: #0f172a;
+  --light-surface-variant: #e8f5ef;
+  --light-on-surface-variant: #475569;
+  --light-outline: #64748b;
+  --light-outline-variant: #e4e4e7;
+  --light-inverse-surface: #0f172a;
+  --light-inverse-on-surface: #fafafa;
+  --light-inverse-primary: #6ee7b7;
+}
+
+.dark {
+  /* Extended design system palette - Dark mode */
+  --dark-primary: #6ee7b7;
+  --dark-on-primary: #003825;
+  --dark-primary-container: #087a55;
+  --dark-on-primary-container: #e8f5ef;
+  --dark-secondary: #e2e8f0;
+  --dark-on-secondary: #0f172a;
+  --dark-secondary-container: #1e293b;
+  --dark-on-secondary-container: #f1f5f9;
+  --dark-tertiary: #adc6ff;
+  --dark-on-tertiary: #002e6a;
+  --dark-tertiary-container: #004fab;
+  --dark-on-tertiary-container: #d8e2ff;
+  --dark-error: #ffb3ad;
+  --dark-on-error: #68000a;
+  --dark-error-container: #930013;
+  --dark-on-error-container: #ffdad7;
+  --dark-warning: #fcd34d;
+  --dark-on-warning: #472a00;
+  --dark-warning-container: #653e00;
+  --dark-on-warning-container: #fef3c7;
+  --dark-purple: #d0bcff;
+  --dark-on-purple: #3c0091;
+  --dark-purple-container: #5516be;
+  --dark-on-purple-container: #f3eeff;
+  --dark-background: #090d0c;
+  --dark-on-background: #e8f5ef;
+  --dark-surface: #090d0c;
+  --dark-surface-dim: #050807;
+  --dark-surface-bright: #1a2220;
+  --dark-surface-container-lowest: #111615;
+  --dark-surface-container-low: #161d1b;
+  --dark-surface-container: #1c2522;
+  --dark-surface-container-high: #232e2a;
+  --dark-surface-container-highest: #2b3833;
+  --dark-on-surface: #f1f5f9;
+  --dark-surface-variant: #1c2522;
+  --dark-on-surface-variant: #94a3b8;
+  --dark-outline: #94a3b8;
+  --dark-outline-variant: #1e2925;
+  --dark-inverse-surface: #f1f5f9;
+  --dark-inverse-on-surface: #0f172a;
+  --dark-inverse-primary: #087a55;
+
+  /* Override design.md tokens for dark mode */
+  --bg: var(--dark-background);
+  --surface: var(--dark-surface);
+  --text: var(--dark-on-surface);
+  --muted: var(--dark-on-surface-variant);
+  --border: var(--dark-outline-variant);
+  --focal: var(--dark-surface-container);
+  --mint: var(--dark-primary);
+  --danger: var(--dark-error);
+
+  --bg-rgb: 9 13 12;
+  --surface-rgb: 9 13 12;
+  --text-rgb: 241 245 249;
+  --muted-rgb: 148 163 184;
+  --border-rgb: 30 41 37;
+  --focal-rgb: 28 37 34;
+  --mint-rgb: 110 231 183;
+  --danger-rgb: 255 179 173;
 }
 
 html {
@@ -20,7 +151,7 @@ html {
 body {
   margin: 0;
   min-width: 320px;
-  font-family: Inter, system-ui, sans-serif;
+  font-family: var(--font-body), system-ui, sans-serif;
   background: var(--bg);
   color: var(--text);
   line-height: 1.55;
@@ -28,13 +159,33 @@ body {
 
 h1,
 h2,
-h3 {
-  font-family: 'Space Grotesk', system-ui, sans-serif;
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-display), system-ui, sans-serif;
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
 }
 
 :focus-visible {
   outline: 2px solid var(--text);
   outline-offset: 2px;
+}
+
+.dark :focus-visible {
+  outline-color: var(--mint);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -46,4 +197,41 @@ h3 {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Tabular numbers for metrics */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+  font-family: var(--font-mono), monospace;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--surface);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted);
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: var(--dark-surface);
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: var(--dark-outline-variant);
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: var(--dark-on-surface-variant);
 }

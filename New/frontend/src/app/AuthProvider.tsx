@@ -9,6 +9,7 @@ import {
 } from 'react';
 import type { Session, User } from '@supabase/supabase-js';
 import { supabase } from '../lib/supabase';
+import { useMockApi } from '../lib/apiClient';
 
 export interface AuthContextValue {
   session: Session | null;
@@ -25,15 +26,48 @@ const AuthContext = createContext<AuthContextValue | null>(null);
 
 const CONFIG_ERROR =
   'Supabase is not configured. Add VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY to your environment.';
+const MOCK_SESSION_KEY = 'digital-ace:mock-user-email';
+const DEMO_EMAIL = 'student@digitalace.edu';
+
+function createMockSession(email: string): Session {
+  const user = {
+    id: 'mock-user-1',
+    email,
+    aud: 'authenticated',
+    role: 'authenticated',
+    app_metadata: {},
+    user_metadata: {},
+    created_at: new Date().toISOString(),
+  } as User;
+  return {
+    access_token: 'mock-access-token',
+    token_type: 'bearer',
+    expires_in: 3600,
+    expires_at: Math.floor(Date.now() / 1000) + 3600,
+    refresh_token: 'mock-refresh-token',
+    user,
+  } as Session;
+}
+
+function getMockSession(): Session | null {
+  try {
+    const saved = localStorage.getItem(MOCK_SESSION_KEY);
+    return createMockSession(saved ?? DEMO_EMAIL);
+  } catch {
+    return createMockSession(DEMO_EMAIL);
+  }
+}
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [session, setSession] = useState<Session | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [session, setSession] = useState<Session | null>(() =>
+    supabase ? null : useMockApi ? getMockSession() : null,
+  );
+  const [loading, setLoading] = useState(() => Boolean(supabase));
   const [configError, setConfigError] = useState<string | null>(null);
 
   useEffect(() => {
     if (!supabase) {
-      setConfigError(CONFIG_ERROR);
+      setConfigError(useMockApi ? null : CONFIG_ERROR);
       setLoading(false);
       return;
     }
@@ -65,6 +99,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const signIn = useCallback(
     async (email: string, password: string) => {
+      if (!supabase && useMockApi) {
+        if (!email.includes('@') || password.length < 6) throw new Error('Enter a valid email and a password of at least 6 characters.');
+        localStorage.setItem(MOCK_SESSION_KEY, email);
+        setSession(createMockSession(email));
+        return;
+      }
       const { error } = await requireClient().auth.signInWithPassword({ email, password });
       if (error) throw new Error(error.message);
     },
@@ -73,6 +113,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const signUp = useCallback(
     async (email: string, password: string) => {
+      if (!supabase && useMockApi) return signIn(email, password);
       const { error } = await requireClient().auth.signUp({
         email,
         password,
@@ -80,19 +121,25 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       });
       if (error) throw new Error(error.message);
     },
-    [requireClient],
+    [requireClient, signIn],
   );
 
   const signOut = useCallback(async () => {
+    if (!supabase && useMockApi) {
+      localStorage.removeItem(MOCK_SESSION_KEY);
+      setSession(null);
+      return;
+    }
     const { error } = await requireClient().auth.signOut();
     if (error) throw new Error(error.message);
   }, [requireClient]);
 
   const getAccessToken = useCallback(async () => {
+    if (!supabase && useMockApi) return session ? 'mock-access-token' : null;
     if (!supabase) return null;
     const { data } = await supabase.auth.getSession();
     return data.session?.access_token ?? null;
-  }, []);
+  }, [session]);
 
   const value = useMemo<AuthContextValue>(
     () => ({

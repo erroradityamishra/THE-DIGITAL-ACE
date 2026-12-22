@@ -3,6 +3,8 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../app/AuthProvider';
 import { resolveAuthRedirect, type AuthRedirectState } from './redirect';
 import { normalizeCredentials, validateCredentials, type AuthMode } from './validation';
+import { Input } from '../../components/ui/Input';
+import { Button } from '../../components/ui/Button';
 
 interface AuthFormProps {
   mode: AuthMode;
@@ -14,11 +16,14 @@ export function AuthForm({ mode }: AuthFormProps) {
   const location = useLocation();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
+  const [rememberMe, setRememberMe] = useState(mode === 'login');
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const summaryRef = useRef<HTMLDivElement>(null);
+  const passwordInputRef = useRef<HTMLInputElement>(null);
 
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -49,12 +54,17 @@ export function AuthForm({ mode }: AuthFormProps) {
     }
   };
 
+  const togglePasswordVisibility = () => {
+    setShowPassword(!showPassword);
+    passwordInputRef.current?.focus();
+  };
+
   const hasFieldErrors = Object.keys(errors).length > 0;
 
   return (
     <div className="space-y-5">
       {configError ? (
-        <div role="alert" className="rounded-2xl border border-[#FF8A80] bg-[#B42318] p-4 text-sm text-white">
+        <div role="alert" className="rounded-card border border-danger bg-danger/10 p-4 text-sm text-danger">
           {configError}
         </div>
       ) : null}
@@ -65,11 +75,9 @@ export function AuthForm({ mode }: AuthFormProps) {
           role="alert"
           tabIndex={-1}
           aria-labelledby="auth-error-title"
-          className="rounded-2xl border border-[#FF8A80] bg-[#B42318] p-4 text-sm text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          className="rounded-card border border-danger bg-danger/10 p-4 text-sm text-danger focus:outline-none focus-visible:ring-2 focus-visible:ring-focal"
         >
-          <h2 id="auth-error-title" className="font-semibold">
-            There is a problem
-          </h2>
+          <h2 id="auth-error-title" className="font-semibold">There is a problem</h2>
           <ul className="mt-2 list-disc space-y-1 pl-5">
             {Object.entries(errors).map(([field, message]) => (
               <li key={field}>
@@ -83,71 +91,101 @@ export function AuthForm({ mode }: AuthFormProps) {
       ) : null}
 
       {submitError ? (
-        <div role="alert" className="rounded-2xl border border-[#FF8A80] bg-[#B42318] p-4 text-sm text-white">
+        <div role="alert" className="rounded-card border border-danger bg-danger/10 p-4 text-sm text-danger">
           {submitError}
         </div>
       ) : null}
 
       {success ? (
-        <div role="status" aria-live="polite" className="rounded-2xl bg-[#7CFFB2] p-4 text-sm font-semibold text-[#101114]">
+        <div role="status" aria-live="polite" className="rounded-card bg-mint p-4 text-sm font-semibold text-text">
           {success}
         </div>
       ) : null}
 
-      <form noValidate onSubmit={submit} className="space-y-5">
+      <form noValidate onSubmit={submit} className="space-y-4">
         <div>
-          <label htmlFor="auth-email" className="block text-sm font-semibold">
-            Email address
+          <label htmlFor="auth-email" className="block text-label-md font-semibold text-text">
+            Student email or college ID
           </label>
-          <input
+          <Input
             id="auth-email"
             name="email"
             type="email"
             autoComplete="email"
             value={email}
             onChange={(event) => setEmail(event.target.value)}
+            placeholder="you@university.edu"
+            required
             aria-invalid={Boolean(errors.email)}
             aria-describedby={errors.email ? 'auth-email-error' : undefined}
-            placeholder="you@example.com"
-            className="mt-2 h-12 w-full rounded-full border border-white/20 bg-white px-5 text-[#101114] focus-visible:ring-2 focus-visible:ring-[#7CFFB2]"
+            leftIcon={<span className="material-symbols-outlined text-[18px]" aria-hidden="true">mail</span>}
+            error={errors.email}
+            className="h-12"
           />
-          {errors.email ? (
-            <p id="auth-email-error" className="mt-2 text-sm text-[#FF8A80]">
-              {errors.email}
-            </p>
-          ) : null}
         </div>
 
         <div>
-          <label htmlFor="auth-password" className="block text-sm font-semibold">
-            Password
-          </label>
-          <input
+          <div className="flex items-center justify-between">
+            <label htmlFor="auth-password" className="block text-label-md font-semibold text-text">
+              Password
+            </label>
+            <a href="#forgot" className="text-label-sm text-emerald-primary hover:underline font-label">
+              Forgot password?
+            </a>
+          </div>
+          <Input
+            ref={passwordInputRef}
             id="auth-password"
             name="password"
-            type="password"
+            type={showPassword ? 'text' : 'password'}
             autoComplete={mode === 'register' ? 'new-password' : 'current-password'}
             value={password}
             onChange={(event) => setPassword(event.target.value)}
+            placeholder={mode === 'register' ? 'Minimum 8 characters' : 'Enter your password'}
+            required
             aria-invalid={Boolean(errors.password)}
             aria-describedby={errors.password ? 'auth-password-error' : undefined}
-            placeholder={mode === 'register' ? 'At least 8 characters' : 'Your password'}
-            className="mt-2 h-12 w-full rounded-full border border-white/20 bg-white px-5 text-[#101114] focus-visible:ring-2 focus-visible:ring-[#7CFFB2]"
+            leftIcon={<span className="material-symbols-outlined text-[18px]" aria-hidden="true">lock</span>}
+            rightIcon={
+              <button
+                type="button"
+                onClick={togglePasswordVisibility}
+                aria-label={showPassword ? 'Hide password' : 'Show password'}
+                className="text-muted hover:text-text transition-colors duration-state-change"
+              >
+                <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
+                  {showPassword ? 'visibility_off' : 'visibility'}
+                </span>
+              </button>
+            }
+            error={errors.password}
+            className="h-12"
           />
-          {errors.password ? (
-            <p id="auth-password-error" className="mt-2 text-sm text-[#FF8A80]">
-              {errors.password}
-            </p>
-          ) : null}
         </div>
 
-        <button
+        {mode === 'login' && (
+          <div className="flex items-center justify-between pt-1">
+            <label className="inline-flex items-center gap-2 cursor-pointer">
+              <input
+                type="checkbox"
+                checked={rememberMe}
+                onChange={(e) => setRememberMe(e.target.checked)}
+                className="rounded-sm border-border text-emerald-primary focus:ring-emerald-primary h-4 w-4"
+              />
+              <span className="font-body text-body-sm text-muted">Remember me for 30 days</span>
+            </label>
+          </div>
+        )}
+
+        <Button
           type="submit"
           disabled={submitting || Boolean(configError)}
-          className="h-12 w-full rounded-full bg-[#7CFFB2] px-6 font-semibold text-[#101114] transition-colors hover:bg-[#5cf09f] focus-visible:ring-2 focus-visible:ring-white disabled:cursor-not-allowed disabled:opacity-60"
+          fullWidth
+          size="lg"
+          isLoading={submitting}
         >
-          {submitting ? 'Please wait…' : mode === 'register' ? 'Create account' : 'Sign in'}
-        </button>
+          {mode === 'register' ? 'Create student account' : 'Sign in to Digital ACE'}
+        </Button>
       </form>
     </div>
   );

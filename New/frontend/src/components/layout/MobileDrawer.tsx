@@ -10,19 +10,37 @@ interface MobileDrawerProps {
 
 export function MobileDrawer({ open, menuRef, onClose }: MobileDrawerProps) {
   const panelRef = useRef<HTMLDivElement>(null);
+  const previousActiveElement = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
-    if (!open) return;
+    if (!open) {
+      previousActiveElement.current?.focus();
+      return;
+    }
+
+    previousActiveElement.current = document.activeElement as HTMLElement;
+    document.body.style.overflow = 'hidden';
 
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') onClose();
-      handleFocusTrap(event, panelRef.current, document.activeElement);
+      if (event.key === 'Escape') {
+        onClose();
+        return;
+      }
+      if (event.key === 'Tab' && panelRef.current) {
+        handleFocusTrap(event, panelRef.current, document.activeElement);
+      }
     };
 
     document.addEventListener('keydown', handleKeyDown);
-    panelRef.current?.querySelector<HTMLElement>('button, a')?.focus();
 
-    return () => document.removeEventListener('keydown', handleKeyDown);
+    requestAnimationFrame(() => {
+      panelRef.current?.querySelector<HTMLElement>('button, a')?.focus();
+    });
+
+    return () => {
+      document.body.style.overflow = '';
+      document.removeEventListener('keydown', handleKeyDown);
+    };
   }, [open, onClose]);
 
   if (!open) return null;
@@ -34,7 +52,7 @@ export function MobileDrawer({ open, menuRef, onClose }: MobileDrawerProps) {
         aria-label="Close navigation"
         tabIndex={-1}
         onClick={onClose}
-        className="absolute inset-0 bg-text/40"
+        className="absolute inset-0 bg-text/40 animate-in fade-in duration-200"
       />
       <div
         ref={panelRef}
@@ -42,18 +60,22 @@ export function MobileDrawer({ open, menuRef, onClose }: MobileDrawerProps) {
         role="dialog"
         aria-modal="true"
         aria-label="Navigation"
-        className="absolute inset-y-0 left-0 w-[280px] max-w-[85vw] border-r border-border bg-surface"
+        className="absolute inset-y-0 left-0 w-[280px] max-w-[85vw] border-r border-border bg-surface animate-in slide-in-from-left-full duration-200"
       >
-        <button
-          type="button"
-          onClick={() => {
-            onClose();
-            menuRef.current?.focus();
-          }}
-          className="m-4 h-11 rounded-control border border-border px-4 font-semibold"
-        >
-          Close
-        </button>
+        <div className="flex items-center justify-between p-4 border-b border-border">
+          <span className="font-display text-title-md text-text">Navigation</span>
+          <button
+            type="button"
+            onClick={() => {
+              onClose();
+              menuRef.current?.focus();
+            }}
+            className="p-2 rounded-full text-muted hover:text-text hover:bg-surface-container-low transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focal"
+            aria-label="Close navigation"
+          >
+            <span className="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
         <Sidebar onNavigate={onClose} />
       </div>
     </div>

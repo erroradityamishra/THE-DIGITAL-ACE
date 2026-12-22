@@ -1,119 +1,190 @@
-import { useRef, useState, type FormEvent } from 'react';
+import { useEffect, useState } from 'react';
 import { useAuth } from '../../app/AuthProvider';
 import { apiFetch } from '../../lib/api';
-import { AsyncErrorState } from './AsyncErrorState';
-import { isApprovedResourceUrl, MAX_MENTOR_MESSAGE_LENGTH, validateMentorMessage } from './presentation';
-import type { MentorResponse } from './mentor.types';
+import { MentorChat } from './MentorChat';
+import { MentorSidebar } from './MentorSidebar';
+import type { Conversation, MentorResponse, Message } from './mentor.types';
+import type { RoadmapResponse } from './roadmap.types';
+import { FALLBACK_SOURCES, localAnswer } from './mentorRules';
+
+const STORAGE_KEY = 'digital-ace:mentor-conversations';
+
+function createId(): string {
+  return `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+}
+
+function loadConversations(): Conversation[] {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      const parsed: unknown = JSON.parse(saved);
+      if (Array.isArray(parsed)) {
+        return parsed.filter((item): item is Conversation =>
+          Boolean(item && typeof item === 'object' && 'id' in item && 'messages' in item),
+        );
+      }
+    }
+  } catch {
+    // Ignore corrupted storage and seed a fresh welcome session.
+  }
+  const now = Date.now();
+  return [{
+    id: createId(),
+    title: 'Welcome to AI Mentor',
+    context: 'Getting started',
+    createdAt: now,
+    updatedAt: now,
+    messages: [{
+      id: createId(),
+      role: 'assistant',
+      timestamp: now,
+      content: 'Hi! I am your AI academic mentor. Ask me about SQL, Python, dashboards, or your learning roadmap, and I will point you to approved resources.',
+      sources: FALLBACK_SOURCES,
+    }],
+  }];
+}
 
 export function AIMentorPage() {
   const { getAccessToken } = useAuth();
-  const questionRef = useRef<HTMLTextAreaElement>(null);
-  const [message, setMessage] = useState('');
-  const [answer, setAnswer] = useState<MentorResponse | null>(null);
-  const [loading, setLoading] = useState(false);
-  const [validationError, setValidationError] = useState<string | null>(null);
-  const [requestError, setRequestError] = useState<string | null>(null);
+  const [conversations, setConversations] = useState<Conversation[]>(loadConversations);
+  const [activeConversationId, setActiveConversationId] = useState<string | null>(
+    () => conversations[0]?.id ?? null,
+  );
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [lastQuestion, setLastQuestion] = useState<string | null>(null);
+  const [pathStage, setPathStage] = useState<string | null>(null);
 
-  const askMentor = async (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    const error = validateMentorMessage(message);
-    setValidationError(error);
-    setRequestError(null);
-    if (error) {
-      questionRef.current?.focus();
-      return;
-    }
+  useEffect(() => {
+    let active = true;
+    apiFetch<RoadmapResponse>('/api/roadmap', getAccessToken)
+      .then((roadmap) => {
+        if (active) setPathStage(roadmap.next_action?.title ?? roadmap.steps[0]?.title ?? null);
+      })
+      .catch(() => {
+        // Mentor still works without a loaded roadmap.
+      });
+    return () => { active = false; };
+  }, [getAccessToken]);
 
-    setAnswer(null);
-    setLoading(true);
+  useEffect(() => {
     try {
-      const result = await apiFetch<MentorResponse>('/api/mentor/chat', getAccessToken, {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(conversations));
+    } catch {
+      // Ignore storage failures in private browsing.
+    }
+  }, [conversations]);
+
+  const activeConversation = conversations.find((item) => item.id === activeConversationId) ?? null;
+
+  const appendMessage = (conversationId: string, message: Message) => {
+    setConversations((current) => current.map((item) =>
+      item.id === conversationId
+        ? { ...item, messages: [...item.messages, message], updatedAt: Date.now() }
+        : item,
+    ));
+  };
+
+  const sendMessage = async (content: string, targetId?: string | null) => {
+    const conversationId = targetId ?? activeConversationId;
+    if (!conversationId) return;
+
+    const userMessage: Message = {
+      id: createId(),
+      role: 'user',
+      content,
+      timestamp: Date.now(),
+    };
+    appendMessage(conversationId, userMessage);
+    setLastQuestion(content);
+    setIsLoading(true);
+    setError(null);
+
+    let response: MentorResponse;
+    try {
+      response = await apiFetch<MentorResponse>('/api/mentor/chat', getAccessToken, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message: message.trim() }),
+        body: JSON.stringify({ message: content, path_stage: pathStage }),
       });
-      setAnswer(result);
-    } catch (requestFailure: unknown) {
-      setRequestError(requestFailure instanceof Error ? requestFailure.message : 'The AI Mentor is unavailable right now. Try again later.');
-    } finally {
-      setLoading(false);
+    } catch {
+      // Frontend-only fallback keeps the study session useful without a backend.
+      response = localAnswer(content, pathStage);
     }
+
+    appendMessage(conversationId, {
+      id: createId(),
+      role: 'assistant',
+      content: response.answer,
+      timestamp: Date.now(),
+      sources: response.sources,
+    });
+    setIsLoading(false);
+  };
+
+  const handleNewConversation = () => {
+    const now = Date.now();
+    const conversation: Conversation = {
+      id: createId(),
+      title: 'New study session',
+      context: 'General',
+      createdAt: now,
+      updatedAt: now,
+      messages: [],
+    };
+    setConversations((current) => [conversation, ...current]);
+    setActiveConversationId(conversation.id);
+    setError(null);
+  };
+
+  const handleDeleteConversation = (id: string) => {
+    const next = conversations.filter((item) => item.id !== id);
+    setConversations(next);
+    if (activeConversationId === id) setActiveConversationId(next[0]?.id ?? null);
+  };
+
+  const handleRenameConversation = (id: string, title: string) => {
+    setConversations((current) => current.map((item) => item.id === id ? { ...item, title } : item));
+  };
+
+  const handleUseSuggestedPrompt = (prompt: string) => {
+    if (!activeConversation) handleNewConversation();
+    setConversations((current) => current.map((item) =>
+      item.id === activeConversationId
+        ? { ...item, context: prompt.replace(/^(Explain|Help me understand|Suggest|Explain my)\s+/i, '').slice(0, 32) }
+        : item,
+    ));
   };
 
   return (
-    <div className="mx-auto max-w-4xl space-y-6">
-      <header className="space-y-2">
-        <p className="text-sm font-semibold uppercase tracking-[0.18em] text-muted">Grounded learning support</p>
-        <h1 className="text-3xl font-bold sm:text-4xl">AI Mentor</h1>
-        <p className="max-w-2xl text-sm text-muted">Ask a learning question. Answers and source links come from the approved resource catalogue.</p>
-      </header>
-
-      <form onSubmit={askMentor} className="space-y-4 rounded-card border border-border bg-surface p-5 sm:p-6" aria-labelledby="mentor-question-title">
-        <h2 id="mentor-question-title" className="text-xl font-semibold">What are you working through?</h2>
-        <label htmlFor="mentor-question" className="block text-sm font-semibold">Your question</label>
-        <textarea
-          id="mentor-question"
-          ref={questionRef}
-          value={message}
-          onChange={(event) => {
-            setMessage(event.target.value);
-            setValidationError(null);
-          }}
-          maxLength={MAX_MENTOR_MESSAGE_LENGTH}
-          rows={5}
-          aria-invalid={Boolean(validationError)}
-          aria-describedby={`mentor-question-help${validationError ? ' mentor-question-error' : ''}`}
-          className="block w-full resize-y rounded-card border border-border bg-surface p-4 text-sm focus-visible:ring-2 focus-visible:ring-focal"
-          placeholder="For example: When should I use a LEFT JOIN?"
-        />
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <p id="mentor-question-help" className="text-xs text-muted">Do not include private or sensitive information. Maximum {MAX_MENTOR_MESSAGE_LENGTH} characters.</p>
-          <span className="text-xs tabular-nums text-muted" aria-live="polite">{message.length}/{MAX_MENTOR_MESSAGE_LENGTH}</span>
-        </div>
-        {validationError ? <p id="mentor-question-error" role="alert" className="text-sm text-danger">{validationError}</p> : null}
-        <button type="submit" disabled={loading} className="h-11 rounded-control bg-mint px-5 font-semibold text-text disabled:cursor-not-allowed disabled:opacity-60 focus-visible:ring-2 focus-visible:ring-focal">
-          {loading ? 'Asking…' : 'Ask AI Mentor'}
-        </button>
-      </form>
-
-      {loading ? <p role="status" aria-live="polite" aria-busy="true" className="py-4 text-muted">Preparing an answer from approved learning sources…</p> : null}
-      {!loading && requestError ? <AsyncErrorState title="The AI Mentor could not respond" message={requestError} /> : null}
-      {!loading && !requestError && answer ? (
-        <article className="rounded-card border border-border bg-surface p-5 sm:p-6" aria-labelledby="mentor-answer-title">
-          <h2 id="mentor-answer-title" className="text-xl font-semibold">Mentor response</h2>
-          <p className="mt-4 whitespace-pre-wrap text-sm leading-7">{answer.answer}</p>
-          <section className="mt-6 border-t border-border pt-5" aria-labelledby="mentor-sources-title">
-            <h3 id="mentor-sources-title" className="text-lg font-semibold">Approved sources</h3>
-            {answer.sources.length > 0 ? (
-              <ul className="mt-3 grid gap-3 sm:grid-cols-2">
-                {answer.sources.map((source, index) => (
-                  <li key={`${source.url}-${index}`}>
-                    <article className="h-full rounded-card border border-border p-4">
-                      <h4 className="font-semibold">{source.title}</h4>
-                      {source.provider ? <p className="mt-1 text-sm text-muted">{source.provider}</p> : null}
-                      {isApprovedResourceUrl(source.url) ? (
-                        <a href={source.url} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block break-all text-sm font-semibold underline focus-visible:ring-2 focus-visible:ring-focal">
-                          Open approved source<span className="sr-only">: {source.title} (opens in a new tab)</span>
-                        </a>
-                      ) : (
-                        <p className="mt-3 text-sm text-muted">No approved link is available for this source.</p>
-                      )}
-                    </article>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p className="mt-2 text-sm text-muted">No approved sources were returned with this answer.</p>
-            )}
-          </section>
-        </article>
-      ) : null}
-      {!loading && !requestError && !answer ? (
-        <section className="rounded-card border border-border bg-surface p-5" aria-labelledby="mentor-empty-title">
-          <h2 id="mentor-empty-title" className="text-lg font-semibold">Your answer will appear here</h2>
-          <p className="mt-2 text-sm text-muted">Ask a question to receive an explanation and any matching approved sources.</p>
-        </section>
-      ) : null}
+    <div className="mx-auto max-w-6xl grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <MentorSidebar
+        conversations={conversations}
+        activeConversationId={activeConversationId}
+        onNewConversation={handleNewConversation}
+        onSelectConversation={(id) => { setActiveConversationId(id); setError(null); }}
+        onDeleteConversation={handleDeleteConversation}
+        onRenameConversation={handleRenameConversation}
+      />
+      <MentorChat
+        conversation={activeConversation}
+        isLoading={isLoading}
+        error={error}
+        onSendMessage={(content) => {
+          if (activeConversation) void sendMessage(content);
+          else {
+            const now = Date.now();
+            const fresh: Conversation = {
+              id: createId(), title: content.slice(0, 40), createdAt: now, updatedAt: now, messages: [],
+            };
+            setConversations((current) => [fresh, ...current]);
+            setActiveConversationId(fresh.id);
+            void sendMessage(content, fresh.id);
+          }
+        }}
+        onRetry={() => { if (lastQuestion) void sendMessage(lastQuestion); }}
+        onUseSuggestedPrompt={handleUseSuggestedPrompt}
+      />
     </div>
   );
 }
