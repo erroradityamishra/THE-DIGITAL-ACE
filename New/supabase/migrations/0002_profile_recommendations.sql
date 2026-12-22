@@ -94,7 +94,8 @@ create table if not exists public.resources (
   is_free boolean not null default true,
   estimated_hours smallint not null check (estimated_hours > 0),
   status text not null default 'active' check (status in ('active', 'inactive', 'broken', 'unverified')),
-  last_verified_at date
+  last_verified_at date,
+  content_snippet text
 );
 
 revoke all on public.roadmap_templates from anon;
@@ -136,13 +137,13 @@ on conflict (template_id, skill_key) do nothing;
 
 insert into public.resources (
   title, provider, canonical_url, skill_tags, goal_tags,
-  level, format, is_free, estimated_hours, status, last_verified_at
+  level, format, is_free, estimated_hours, status, last_verified_at, content_snippet
 ) values
-  ('Python tutorial', 'Python Software Foundation', 'https://docs.python.org/3/tutorial/', array['python-data-analysis']::text[], array['data_analyst']::text[], 'beginner', 'article', true, 12, 'active', '2026-12-21'),
-  ('SQLBolt — Learn SQL', 'SQLBolt', 'https://sqlbolt.com/', array['sql']::text[], array['data_analyst']::text[], 'beginner', 'interactive', true, 10, 'active', '2026-12-21'),
-  ('Power BI training', 'Microsoft Learn', 'https://learn.microsoft.com/en-us/training/powerplatform/power-bi/', array['dashboarding']::text[], array['data_analyst']::text[], 'beginner', 'course', true, 8, 'active', '2026-12-21'),
-  ('Excel help', 'Microsoft Support', 'https://support.microsoft.com/en-us/excel', array['spreadsheet-fundamentals']::text[], array['data_analyst']::text[], 'beginner', 'article', true, 6, 'active', '2026-12-21'),
-  ('Learn React', 'React', 'https://react.dev/learn', array['react']::text[], array['web_developer']::text[], 'intermediate', 'course', true, 12, 'active', '2026-12-21'),
-  ('JavaScript Guide', 'MDN', 'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide', array['javascript']::text[], array['web_developer']::text[], 'beginner', 'article', true, 12, 'active', '2026-12-21'),
-  ('Learn web development', 'MDN', 'https://developer.mozilla.org/en-US/docs/Learn', array['html-css']::text[], array['web_developer']::text[], 'beginner', 'course', true, 8, 'active', '2026-12-21')
+  ('Python tutorial', 'Python Software Foundation', 'https://docs.python.org/3/tutorial/', array['python-data-analysis']::text[], array['data_analyst']::text[], 'beginner', 'article', true, 12, 'active', '2026-12-21', 'Python is an easy to learn, powerful programming language.'),
+  ('SQLBolt — Learn SQL', 'SQLBolt', 'https://sqlbolt.com/', array['sql']::text[], array['data_analyst']::text[], 'beginner', 'interactive', true, 10, 'active', '2026-12-21', 'Welcome to SQLBolt, a series of interactive lessons and exercises designed to help you quickly learn SQL right in your browser.'),
+  ('Power BI training', 'Microsoft Learn', 'https://learn.microsoft.com/en-us/training/powerplatform/power-bi/', array['dashboarding']::text[], array['data_analyst']::text[], 'beginner', 'course', true, 8, 'active', '2026-12-21', 'Learn how to connect to and visualize data, growing skills'),
+  ('Excel help', 'Microsoft Support', 'https://support.microsoft.com/en-us/excel', array['spreadsheet-fundamentals']::text[], array['data_analyst']::text[], 'beginner', 'article', true, 6, 'active', '2026-12-21', 'Find a value in a table or range by row and return a matching result.'),
+  ('Learn React', 'React', 'https://react.dev/learn', array['react']::text[], array['web_developer']::text[], 'intermediate', 'course', true, 12, 'active', '2026-12-21', 'React apps are made out of components. A component is a piece of the UI (user interface) that has its own logic and appearance.'),
+  ('JavaScript Guide', 'MDN', 'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide', array['javascript']::text[], array['web_developer']::text[], 'beginner', 'article', true, 12, 'active', '2026-12-21', 'The JavaScript Guide shows you how to use JavaScript and gives an overview of the language.'),
+  ('Learn web development', 'MDN', 'https://developer.mozilla.org/en-US/docs/Learn', array['html-css']::text[], array['web_developer']::text[], 'beginner', 'course', true, 8, 'active', '2026-12-21', 'This resource provides a structured set of tutorials teaching the essential skills and practices for being a successful front-end developer, along with challenges and further recommended resources.')
 on conflict (canonical_url) do nothing;

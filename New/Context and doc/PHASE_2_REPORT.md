@@ -6,7 +6,7 @@
 
 Phase 2 delivers the learner profile and recommendation flow together, following `Context and doc/phase.md`. A signed-in learner can save the seven profile preferences and request deterministic, explainable recommendations from the seeded verified-resource catalogue.
 
-**Original Phase 2 verdict: FRONTEND SLICE PASS; BACKEND LIVE-SAVE FIX DEFERRED.** The original report identified a possible existing-profile resave conflict with immutable-key grants. The Phase 3 Resource Library release includes the targeted backend resave correction without broadening grants or changing profile identity fields; see `Context and doc/PHASE_3_REPORT.md`. A live Supabase-backed saved-profile-to-recommendation journey was not exercised, so this is not a live deployment sign-off.
+**Exit-criteria verdict: IMPLEMENTATION AND AUTOMATED CHECKS PASS; LIVE SUPABASE SAVE UNVERIFIED.** The integration pass completed the deferred profile-resave fix using read-first insert/update behavior: new profile/preferences rows are inserted, while existing preferences are patched using the profile ID only as a filter and mutable fields only in the body. No immutable grants were broadened. Integration tests verify initial save, resave, malformed rows, and the recommendations contract. A live Supabase-backed saved-profile-to-recommendation journey was not exercised, so this is not a live deployment sign-off.
 
 ## Files and features
 
@@ -15,7 +15,7 @@ Phase 2 delivers the learner profile and recommendation flow together, following
 - `backend/app/services/recommender.py`: deterministic scoring and hard filters; `backend/app/api/routes/recommendations.py`: authenticated recommendations endpoint and selected roadmap template.
 - `frontend/src/features/profile/`: profile form, validation, and save/error states.
 - `frontend/src/features/recommendations/`: typed recommendation view, score reasons, and loading/empty/error/success states.
-- Route/dashboard wiring and tests are included in the Phase 2 implementation. The Resource Library route is real in the current release; AI Mentor and Roadmap/Progress remain placeholders until Phase 4 or later.
+- Route/dashboard wiring and tests are included in the Phase 2 implementation. Phase 3 routes and screens are delivered separately; see `Context and doc/PHASE_3_REPORT.md`.
 
 ## Scoring decisions
 
@@ -61,9 +61,13 @@ Fetched each exact URL on 2026-12-21. The returned page content matched the inte
 
 ## Open gaps and limits
 
-- The migration was not applied to a live Supabase project; live PostgREST persistence, authentication integration, and RLS enforcement remain unverified. Backend tests use mocked data access.
-- The existing-profile resave path is fixed in the current release and continues to use the existing grants. Verify it against a live Supabase project before relying on live persistence.
+- The migrations were not applied to a live Supabase project; live PostgREST persistence, authentication integration, and RLS enforcement remain unverified. Backend tests use mocked data access.
+- The profile resave path is covered by automated tests against the restricted migration grants, but live permission behavior remains to be verified in Supabase.
 - No real-browser run or screenshots were produced; responsive behavior and visual states were not checked at target viewport sizes.
 - Design PNG parity was not visually verified in this session.
-- Git was unavailable; no commits were made and no Git-based diff/review verification is claimed.
+- Integration is on `feat/phase3-integration`; it has not been merged to `main`.
 - The earlier project questions about delivery timeline, MSE-1 vs MSE-2 course label, and official roster/leader mapping remain open; they do not block this Phase 2 implementation.
+
+## Integration follow-up (2026-12-22)
+
+The Phase 3 integration completed the deferred persistence path. `PUT /api/profile` inserts profile/preferences rows when absent and patches only mutable preference fields when present; `profile_id` is used as a filter, not sent in the update body. The migration grants were not broadened. Regression tests cover first save, resave, preservation of profile fields, and malformed profile/preference responses. The integrated branch passed 83 backend tests; the Phase 3 Lite branch verification is listed in `Context and doc/PHASE_3_REPORT.md`.

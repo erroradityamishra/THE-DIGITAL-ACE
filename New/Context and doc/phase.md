@@ -55,54 +55,43 @@ Capture only fields used by the recommender:
 
 **Exit criteria:** a saved learner profile returns a stable, explainable ranked list and the top results open valid resources.
 
-## Phase 3 — Resource Library release slice (Week 3)
-
-**Current Phase 3 scope: Resource Library + the Phase 2 profile-resave fix.** This is the lean release slice; it does not claim that every originally planned Phase 3 feature is complete.
+## Phase 3 — Resource Library (Week 3, Lite release)
 
 **Page 4: Resource Library**
 
-- Search and filter approved resources by topic, skill, level, format and cost.
-- Show provider details and allow only verified catalogue links.
-- Keep filtering grounded in the saved catalogue; do not add fallback or invented resource data.
+- Search and filter resources by topic, skill, level, format and cost.
+- Show provider labels and verified outbound links only.
+- Keep loading, empty, error, and success states honest; never invent catalogue entries.
 
-**Phase 2 persistence correction included in this release**
+**Deferred from this release:** AI Mentor and Roadmap/Progress are shown as planned Phase 4 placeholders. Their existing code and migrations are preserved but not registered or required for this release. Do not apply migrations `0003_student_progress.sql` or `0004_resource_content_snippets.sql` yet.
 
-- Allow existing learner preferences to be resaved without changing immutable profile identity fields or broadening database grants.
+**Exit criteria:** an authenticated student can browse and filter the approved catalogue and open verified resource links; Phase 2 profile and recommendations remain available.
 
-**Deferred to Phase 4 or later**
+## Phase 4 — AI Mentor, Roadmap/Progress, validation, deployment and final demonstration (later)
 
-- AI Mentor and its backend endpoint.
-- Roadmap view and persisted progress tracking.
-- Their routes remain honest Phase 4 placeholders in this release; their implementation is retained on `feat/phase3-integration` and is not part of this branch.
+Complete the deferred features before final deployment/evaluation:
 
-**Exit criteria for this release slice:** a signed-in student can load and filter the approved Resource Library, and profile persistence regression tests cover resaving existing preferences. Live Supabase/RLS behavior remains unverified.
+- Enable `POST /api/mentor/chat` through FastAPI only after live Gemini configuration and grounding evaluation are ready; retrieve approved, fresh content, cite sources, and fail safely.
+- Enable roadmap completion persistence only after applying and live-verifying owner-only, selected-roadmap RLS policies.
+- Run functional tests for login, profile, ranking, resources, AI, progress, and error states.
+- Compare two candidate LLM configurations on the same fixed evaluation questions; check hallucinations, source faithfulness, bias, language clarity, response time and cost.
+- Test with at least five target students using consented feedback and anonymised task outcomes.
+- Fix critical issues and accessibility/responsive defects; deploy frontend, FastAPI backend and database only after production URLs and CORS are verified.
+- Prepare architecture diagram, PRD traceability, prompt examples, test evidence, feedback summary, and demo script. Replace placeholder metrics/quotes with measured results or remove them.
 
-## Phase 4 — Deferred features, testing, validation, deployment and final demonstration (Week 4 or later)
-
-- Implement and validate the deferred AI Mentor and Roadmap/Progress features before claiming their end-to-end loop is complete.
-
-- Run functional tests for login, profile, ranking, resources, AI, progress and error states.
-- Compare two candidate LLM configurations on the same fixed evaluation questions.
-- Check hallucinations, source faithfulness, bias, language clarity, response time and cost.
-- Test with at least five target students; collect consented feedback and anonymised task outcomes.
-- Fix critical issues and accessibility/responsive defects.
-- Deploy frontend, FastAPI backend and database; test production URLs and CORS.
-- Prepare architecture diagram, PRD traceability, prompt examples, test evidence, feedback summary and demo script.
-- Replace every placeholder metric/quote with measured results or remove it.
-
-**Exit criteria:** live or demonstrable deployed app, reproducible setup instructions, test report, real-user feedback and honest final metrics.
+**Exit criteria:** full learner loop can use profile → resources → grounded mentor → persisted progress after reload, and the deployed/demonstrable app has reproducible setup, test evidence, consented user feedback, and honest metrics.
 
 ## Suggested page order (what to ask the coding agent to build)
 
 | Order | Page / module | Build dependency | Status |
 |---:|---|---|---|
-| 1 | Login / Register | Auth provider and route protection | Complete |
-| 2 | Dashboard | Authenticated layout and navigation | Complete |
-| 3 | Student Requirements / Learning Profile | Profile schema and validation | Complete |
-| 4 | Recommendations / roadmap templates | Roadmap templates + Python scoring API | Phase 2 complete; roadmap screen deferred |
-| 5 | Resource Library | Curated resource catalogue | Current Phase 3 release slice |
-| 6 | AI Mentor | Backend provider adapter + resource retrieval | Deferred to Phase 4 or later |
-| 7 | Roadmap and Progress UI | Roadmap steps + progress persistence | Deferred to Phase 4 or later |
+| 1 | Login / Register | Auth provider and route protection | P0 |
+| 2 | Dashboard | Authenticated layout and navigation | P0 |
+| 3 | Student Requirements / Learning Profile | Profile schema and validation | P0 |
+| 4 | Recommendation results | Roadmap templates + Python scoring API | P0 — Phase 2 complete |
+| 5 | Resource Library | Curated resource catalogue | P0 — Phase 3 Lite active |
+| 6 | AI Mentor | Backend provider adapter + grounded resource retrieval | Deferred to Phase 4 |
+| 7 | Roadmap and Progress | Selected roadmap + owner-scoped persistence | Deferred to Phase 4 |
 | 8 | Study Planner / reminders | Profile + progress | P1 |
 | 9 | Collaboration Hub | Real-time infrastructure and moderation | Later |
 | 10 | Advanced analytics / admin | Real usage data | Later |

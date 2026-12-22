@@ -15,7 +15,7 @@ export function PlaceholderPage({ title, phase }: PlaceholderPageProps) {
       <section className="rounded-card border border-border bg-surface p-6">
         <p className="text-base font-semibold">Planned for Phase {phase}</p>
         <p className="mt-2 text-sm text-muted">
-          This screen is not built yet. The protected shell and navigation are ready; no placeholder data is shown.
+          This feature is unavailable in this release and is deferred. No placeholder data is shown.
         </p>
         <Link className="mt-6 inline-flex h-11 items-center rounded-control border border-border px-5 font-semibold" to="/dashboard">
           Back to dashboard

@@ -1,5 +1,5 @@
 import unittest
-from datetime import date, datetime, timedelta, timezone
+from datetime import datetime, timedelta, timezone
 from unittest.mock import AsyncMock, patch
 
 from fastapi.testclient import TestClient
@@ -10,10 +10,7 @@ from app.models.user import AuthenticatedUser
 
 
 USER = AuthenticatedUser(id='11111111-1111-4111-8111-111111111111', email='student@example.com')
-
-
-def utc_today() -> date:
-    return datetime.now(timezone.utc).date()
+UTC_TODAY = datetime.now(timezone.utc).date()
 
 
 def resource(resource_id='resource-1', **overrides):
@@ -29,7 +26,7 @@ def resource(resource_id='resource-1', **overrides):
         'is_free': True,
         'estimated_hours': 10,
         'status': 'active',
-        'last_verified_at': utc_today().isoformat(),
+        'last_verified_at': UTC_TODAY.isoformat(),
         **overrides,
     }
 
@@ -62,7 +59,7 @@ class ResourcesApiTest(unittest.TestCase):
             resource(),
             resource('inactive', status='inactive'),
             resource('unverified', last_verified_at=None),
-            resource('stale', last_verified_at=(utc_today() - timedelta(days=366)).isoformat()),
+            resource('stale', last_verified_at=(UTC_TODAY - timedelta(days=366)).isoformat()),
         ])
 
         self.assertEqual(response.status_code, 200)
@@ -78,7 +75,7 @@ class ResourcesApiTest(unittest.TestCase):
             'format': 'interactive',
             'cost': 'free',
             'estimated_hours': 10,
-            'last_verified_at': utc_today().isoformat(),
+            'last_verified_at': UTC_TODAY.isoformat(),
         })
         self.assertEqual(mock_client.select.await_args.args, ('resources',))
         self.assertEqual(mock_client.select.await_args.kwargs['params']['status'], 'eq.active')

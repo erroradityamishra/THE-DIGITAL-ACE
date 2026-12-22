@@ -6,6 +6,8 @@ export interface ResourceFilters {
   cost: string;
 }
 
+export const MAX_MENTOR_MESSAGE_LENGTH = 1000;
+
 const APPROVED_RESOURCE_URLS = new Set([
   'https://docs.python.org/3/tutorial/',
   'https://sqlbolt.com/',
@@ -24,6 +26,15 @@ export function buildResourcePath(filters: ResourceFilters): string {
   }
   const query = params.toString();
   return query ? `/api/resources?${query}` : '/api/resources';
+}
+
+export function validateMentorMessage(message: string): string | null {
+  const normalized = message.trim();
+  if (!normalized) return 'Enter a question for the AI Mentor.';
+  if (normalized.length > MAX_MENTOR_MESSAGE_LENGTH) {
+    return 'Keep your question to 1,000 characters or fewer.';
+  }
+  return null;
 }
 
 export function isApprovedResourceUrl(url: string): boolean {

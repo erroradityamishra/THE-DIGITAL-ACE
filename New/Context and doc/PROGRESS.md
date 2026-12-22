@@ -2,14 +2,8 @@
 
 ## Current phase
 Phase 1 — Login and application shell: **COMPLETE — independently re-reviewed, no remaining findings**
-Phase 2 — Learning profile + explainable recommender: **COMPLETE for this release, including existing-profile resave fix; live Supabase behavior remains unverified**
-Phase 3 — **CURRENT RELEASE SLICE: Resource Library** (authenticated backend route, filters, verified links, frontend page, and regression tests)
-
-### Lean release scope
-- Included: Resource Library frontend/backend and the Phase 2 profile-resave correction.
-- Deferred to Phase 4 or later: AI Mentor, Roadmap, and persisted Progress. `/mentor`, `/roadmap`, and `/progress` are honest placeholders in `release/phase3-resources`.
-- The full Mentor and Roadmap/Progress implementation remains on `feat/phase3-integration`; it is not deleted or included in this release branch.
-- No fake fallback data is used. Live Supabase/RLS and browser behavior are not claimed as verified.
+Phase 2 — Learning profile + explainable recommender: **COMPLETE — grant-safe first and subsequent saves verified by tests** (plan: `docs/superpowers/plans/2026-12-21-phase2-profile-recommendations.md`)
+Phase 3 Lite — Resource Library: **COMPLETE — automated checks pass; live Supabase/browser checks remain** (Mentor/Roadmap/Progress deferred to Phase 4; report: `Context and doc/PHASE_3_REPORT.md`)
 
 ## Decisions
 - 2026-05-08: Proceeding phase-by-phase per user instruction. Stack defaults to `architecture.md` (React+Vite+TS+Tailwind, FastAPI+Pydantic, PostgreSQL/Supabase, Supabase Auth, Gemini backend-only). User confirmed backend stays.
@@ -24,6 +18,7 @@ Phase 3 — **CURRENT RELEASE SLICE: Resource Library** (authenticated backend r
 - 2026-12-21: Phase 2 data access uses the verified user's bearer token with Supabase PostgREST; ownership is intended to be enforced by RLS. Live Supabase/RLS behavior remains unverified because no live project was exercised.
 - 2026-12-21: Seven seeded resource URLs re-fetched and matched their intended learning/support pages; detailed page confirmations are in `Context and doc/PHASE_2_REPORT.md`.
 - 2026-12-21: Git unavailable; no commits made. Phase 2 execution ledger: `.superpowers/sdd/2026-12-21-phase2-profile-recommendations/progress.md`.
+- 2026-12-22: User approved Phase 3 Lite on isolated `feat/phase3-lite`: Resource Library remains active; Mentor and Roadmap/Progress are deferred to Phase 4. Their code/migrations are preserved but not mounted/applied.
 
 ## Completed
 ### Phase 0 — Foundation
@@ -46,18 +41,16 @@ Phase 3 — **CURRENT RELEASE SLICE: Resource Library** (authenticated backend r
 - Phase 2 final verification passed: backend unittest 38/38; compileall; Vitest 8 files/26 tests; frontend build and lint; npm audit reported 0 vulnerabilities. All seven seeded resource URLs were re-fetched and matched their intended pages.
 - Detailed report: `Context and doc/PHASE_2_REPORT.md`. Automated checks passed; live Supabase/RLS and browser/visual behavior remain unverified.
 
-### Phase 3 — Resource Library release slice
-- Added authenticated `GET /api/resources` with topic, skill, level, format, and cost filters; only active, fresh, validated catalogue records are returned.
-- Added the protected Resource Library page with loading, empty, retry/error, result, and approved-link states.
-- Fixed profile resaves to update mutable preferences without changing immutable profile identity fields or expanding grants.
-- AI Mentor and Roadmap/Progress are explicitly deferred to Phase 4 or later. Their protected routes are honest placeholders on this release branch; implementation remains on `feat/phase3-integration`.
-- Detailed reduced-scope report: `Context and doc/PHASE_3_REPORT.md`. Live Supabase/RLS and browser behavior remain unverified.
+### Phase 3 Lite — Resource Library active; Mentor and Progress deferred
+- Active in this release: authenticated Resource Library filtering with verified catalogue links; Phase 2 profile and recommendations remain active.
+- AI Mentor and Roadmap/Progress code, tests, and migrations are preserved but not mounted or linked as active features. Their frontend routes show Phase 4 placeholders, and backend router registrations are disabled.
+- Do not apply migrations 0003 or 0004 for Phase 3 Lite. The full Phase 3 implementation/report remains on `feat/phase3-integration` for later reactivation.
+- Detailed active-scope report: `Context and doc/PHASE_3_REPORT.md`; full implementation record: `.superpowers/sdd/2026-12-21-phase3-integration-report.md`.
 
 ## Open questions / gaps
-- Phase 2 migration is not applied to a live Supabase project; live persistence, auth integration, and RLS enforcement are unverified.
-- No real-browser or target viewport responsive/visual checks were performed; no browser screenshots were produced.
-- Phase 2 visual parity against design PNGs was not verified.
-- This release is tracked on `release/phase3-resources`; no separate independent code review was run.
+- Active migrations 0001–0002 have not been applied to live Supabase; profile/resource PostgREST persistence and RLS remain unverified. Migrations 0003–0004 are deferred and must not be applied for Phase 3 Lite.
+- Mentor and Progress are intentionally inactive, not release blockers. Before Phase 4 reactivation, live Gemini grounding, process-local rate limiting, progress RLS, and migration behavior must be tested.
+- No real-browser or target-viewport responsive/visual checks were performed; visual parity against design PNGs remains unverified.
 - Confirm timeline (4-week compressed per phase.md vs PRD 4-6 week).
 - Confirm course label (MSE-1 vs MSE-2).
 - Confirm official roster/leader mapping or placeholder/admin-managed data.
@@ -76,5 +69,8 @@ Phase 3 — **CURRENT RELEASE SLICE: Resource Library** (authenticated backend r
 - 2026-12-21 Phase 2 final verification (commands run from `backend/` and `frontend/` respectively): backend `.\.venv\Scripts\python -m unittest discover -s tests -p "test_*.py" -v` → 38 tests, OK; `.\.venv\Scripts\python -m compileall app` → exit 0.
 - 2026-12-21 Phase 2 final verification: frontend `npx vitest run` → 8 files/26 tests passed; `npm run build` → PASS (103 modules transformed); `npm run lint` → PASS; `npm audit --audit-level=high` → 0 vulnerabilities.
 - 2026-12-21: Re-fetched all seven Phase 2 seeded URLs; each returned the intended learning/support resource. See `Context and doc/PHASE_2_REPORT.md` for individual confirmations.
-- 2026-12-22 Phase 3 release verification: focused backend `python -m unittest tests.test_recommendations_api tests.test_profile_api tests.test_resources_api -v` → 24 tests, OK; full `python -m unittest discover -s tests -p "test_*.py" -v` → 51 tests, OK; `python -m compileall app` → passed. The recommendations helper now merges row overrides, malformed saved preferences return 502, and a wrong-goal eligible resource appears with `breakdown.goal == 0`. Release report: `Context and doc/PHASE_3_REPORT.md`.
-- 2026-12-22 Phase 3 release verification: frontend `npm test -- --run` → 10 files/33 tests passed; `npm run build` → passed (106 modules); `npm run lint` → passed; `npm audit --audit-level=high` → 0 vulnerabilities. This includes route regression checks for honest deferred placeholders and real `/resources`. No live Supabase/RLS claims.
+- 2026-12-22 Phase 3 review fixes: backend focused mentor/progress/migration suite → 38 tests, OK; full `.\\.venv\\Scripts\\python.exe -m unittest discover -s tests -p 'test_*.py' -v` → 83 tests, OK; `.\\.venv\\Scripts\\python.exe -m compileall app` → exit 0.
+- 2026-12-22 Phase 3 frontend no-break verification: `npm exec vitest run` → 9 files/30 tests passed; `npm run build` → PASS (108 modules); `npm run lint` → PASS; `npm audit --audit-level=high` → 0 vulnerabilities.
+- 2026-12-22: Full Phase 3 integration branch checks: backend 83 tests, frontend 9 files/30 tests, build/lint/audit passed; see the integration report. Mentor and Progress are deferred on this Lite branch.
+- 2026-12-22 Phase 3 Lite: backend `python -m unittest discover -s tests -p "test_*.py" -v` → 84 tests, OK; `python -m compileall app` → exit 0. Frontend `npm exec vitest run` → 9 files/30 tests passed; `npm run build` → 106 modules, PASS; `npm run lint` → PASS; `npm audit --audit-level=high` → 0 vulnerabilities.
+- 2026-12-22: Phase 3 Lite scope and live gaps: `Context and doc/PHASE_3_REPORT.md`; full implementation history remains on `feat/phase3-integration`.

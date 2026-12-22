@@ -120,11 +120,13 @@ async def get_recommendations(
         hours = row.get('estimated_hours')
         if isinstance(hours, bool) or not isinstance(hours, int) or hours < 1:
             raise HTTPException(status_code=502, detail='Invalid resources response')
+    resources = resource_rows
+
     generated_at = datetime.now(timezone.utc)
     items = recommend(
         preferences.model_dump(),
         steps,
-        resource_rows,
+        resources,
         now=generated_at,
     )
     return {
