@@ -100,7 +100,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const signIn = useCallback(
     async (email: string, password: string) => {
       if (!supabase && useMockApi) {
-        if (!email.includes('@') || password.length < 6) throw new Error('Enter a valid email and a password of at least 6 characters.');
+        if (!email.includes('@') || !password) throw new Error('Enter a valid email and a password.');
         localStorage.setItem(MOCK_SESSION_KEY, email);
         setSession(createMockSession(email));
         return;

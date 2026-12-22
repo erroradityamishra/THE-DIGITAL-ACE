@@ -1,185 +1,128 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { useAuth } from '../../app/AuthProvider';
+import { useTheme } from '../../app/ThemeProvider';
 import { AuthForm } from './AuthForm';
-import { resolveAuthRedirect, type AuthRedirectState } from './redirect';
 import type { AuthMode } from './validation';
 import { Button } from '../../components/ui/Button';
 
 export function AuthPage() {
   const location = useLocation();
   const navigate = useNavigate();
-  const { loading, user } = useAuth();
+  const { resolvedTheme, setTheme } = useTheme();
   const mode: AuthMode = location.pathname === '/register' ? 'register' : 'login';
   const [activeTab, setActiveTab] = useState<AuthMode>(mode);
-  const [isDark, setIsDark] = useState(false);
-
-  useEffect(() => {
-    if (!loading && user) {
-      navigate(resolveAuthRedirect(location.state as AuthRedirectState | null), { replace: true });
-    }
-  }, [loading, user, navigate, location.state]);
+  const isDark = resolvedTheme === 'dark';
 
   useEffect(() => {
     setActiveTab(mode);
   }, [mode]);
 
-  useEffect(() => {
-    if (isDark) {
-      document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-    }
-  }, [isDark]);
-
+  // shortcut: demo mode starts signed in; /login stays reachable so the sign-in form is usable without signing out
   const switchTab = (tab: AuthMode) => {
     setActiveTab(tab);
     navigate(tab === 'register' ? '/register' : '/login', { replace: true });
   };
 
   return (
-    <main id="main-content" className="min-h-screen bg-bg text-text" style={{ background: isDark ? '#090D0C' : '#FAFAFA' }}>
-      <div className="mx-auto grid min-h-screen max-w-6xl lg:grid-cols-2">
-        {/* Left Brand Panel - Dark Focal Card */}
-        <section className="relative flex flex-col justify-between gap-8 p-8 lg:p-12 bg-focal text-surface overflow-hidden">
-          <div className="flex items-center justify-between relative z-10">
-            <Link to="/" className="inline-flex items-center gap-2.5" aria-label="Digital ACE Home">
-              <div className="w-9 h-9 rounded-full bg-mint text-navy flex items-center justify-center">
-                <span className="material-symbols-outlined text-[20px]" aria-hidden="true">explore</span>
-              </div>
-              <div className="flex flex-col">
-                <span className="font-display text-title-md text-surface tracking-tight">DIGITAL ACE</span>
-                <span className="font-label text-label-sm text-mint">Discover Your Potential</span>
-              </div>
-            </Link>
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={() => setIsDark(!isDark)}
-              aria-label="Toggle dark mode"
+    <main
+      id="main-content"
+      className="auth-gemini relative flex min-h-screen items-center justify-center overflow-hidden px-4 py-10 sm:px-6"
+    >
+      <div className="auth-gemini__aurora" aria-hidden="true">
+        <span className="auth-gemini__orb auth-gemini__orb--one" />
+        <span className="auth-gemini__orb auth-gemini__orb--two" />
+      </div>
+
+      <div className="auth-gemini__card relative z-10 w-full max-w-[440px]">
+        <div className="flex items-center justify-between gap-3">
+          <Link to="/" className="inline-flex items-center gap-2.5 rounded-full" aria-label="Digital ACE Home">
+            <span className="w-9 h-9 rounded-full bg-mint text-text flex items-center justify-center">
+              <span className="material-symbols-outlined text-[20px]" aria-hidden="true">explore</span>
+            </span>
+            <span className="flex flex-col">
+              <span className="font-display text-title-md text-text leading-none tracking-tight">DIGITAL ACE</span>
+              <span className="font-label text-label-sm text-muted mt-0.5">Discover Your Potential</span>
+            </span>
+          </Link>
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => setTheme(isDark ? 'light' : 'dark')}
+            aria-label="Toggle dark mode"
+            className="w-9 h-9 p-0 rounded-full"
+          >
+            <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
+              {isDark ? 'light_mode' : 'dark_mode'}
+            </span>
+          </Button>
+        </div>
+
+        <div
+          className="auth-gemini__tabs relative mt-8 grid grid-cols-2"
+          role="tablist"
+          aria-label="Authentication mode"
+        >
+          <span
+            aria-hidden="true"
+            className={`auth-gemini__tab-indicator ${activeTab === 'register' ? 'translate-x-full' : ''}`}
+          />
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === 'login'}
+            onClick={() => switchTab('login')}
+            className={`relative z-10 py-2 rounded-full font-label text-label-md transition-colors duration-surface-enter ${
+              activeTab === 'login' ? 'text-surface' : 'text-muted hover:text-text'
+            }`}
+          >
+            Sign in
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === 'register'}
+            onClick={() => switchTab('register')}
+            className={`relative z-10 py-2 rounded-full font-label text-label-md transition-colors duration-surface-enter ${
+              activeTab === 'register' ? 'text-surface' : 'text-muted hover:text-text'
+            }`}
+          >
+            Create account
+          </button>
+        </div>
+
+        <section key={activeTab} className="auth-gemini__panel mt-7">
+          <div className="flex flex-col gap-3">
+            <span className="self-start px-3 py-1 rounded-full border border-border bg-bg/80 font-mono text-mono-sm text-muted">
+              AI-POWERED · STUDENT FIRST
+            </span>
+            <h1 className="font-display text-headline-lg text-text text-balance">
+              {activeTab === 'login' ? (
+                <>Welcome back to <span className="auth-gemini__accent">Digital ACE</span></>
+              ) : (
+                <>Start your <span className="auth-gemini__accent">learning path</span></>
+              )}
+            </h1>
+            <p className="font-body text-body-md text-muted text-pretty">
+              {activeTab === 'login'
+                ? 'Sign in with your university email to continue your roadmap.'
+                : 'Set up your student profile to receive a personalized learning roadmap.'}
+            </p>
+          </div>
+
+          <div className="mt-6">
+            <AuthForm mode={activeTab} />
+          </div>
+
+          <p className="mt-6 font-body text-body-sm text-muted text-center">
+            {activeTab === 'login' ? 'New to Digital ACE?' : 'Already have an account?'}{' '}
+            <button
+              type="button"
+              onClick={() => switchTab(activeTab === 'login' ? 'register' : 'login')}
+              className="text-emerald-primary font-label text-label-md hover:underline"
             >
-              <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
-                {isDark ? 'light_mode' : 'dark_mode'}
-              </span>
-            </Button>
-          </div>
-
-          <div className="flex flex-col gap-6 max-w-lg relative z-10">
-            <div className="rounded-lg overflow-hidden border border-white/15 bg-white/5">
-              <div className="w-full h-56 bg-gradient-to-br from-emerald-primary/20 to-emerald-deep/20 flex items-center justify-center">
-                <span className="material-symbols-outlined text-[80px] text-emerald-primary/50" aria-hidden="true">explore</span>
-              </div>
-            </div>
-
-            <div className="flex flex-col gap-3">
-              <span className="self-start px-3 py-1 rounded-full bg-mint/15 border border-mint/30 text-mint font-mono text-mono-sm">
-                AI-POWERED · STUDENT FIRST
-              </span>
-              <h1 className="font-display text-display-lg-mobile lg:text-display-lg text-surface text-balance">
-                Your future starts with the right direction.
-              </h1>
-              <p className="font-body text-body-lg text-white/75 text-pretty">
-                Digital ACE understands where you are, identifies where you want to go, and guides you with
-                structured learning roadmaps and AI-assisted academic mentorship.
-              </p>
-            </div>
-
-            <ul className="flex flex-wrap gap-2.5 pt-1">
-              <li className="px-3.5 py-2 rounded-full bg-white/10 border border-white/15 flex items-center gap-2">
-                <span className="material-symbols-outlined text-mint text-[16px]" aria-hidden="true">route</span>
-                <span className="font-label text-label-md text-surface">Personalized Learning</span>
-              </li>
-              <li className="px-3.5 py-2 rounded-full bg-white/10 border border-white/15 flex items-center gap-2">
-                <span className="material-symbols-outlined text-mint text-[16px]" aria-hidden="true">auto_awesome</span>
-                <span className="font-label text-label-md text-surface">Smart Recommendations</span>
-              </li>
-              <li className="px-3.5 py-2 rounded-full bg-white/10 border border-white/15 flex items-center gap-2">
-                <span className="material-symbols-outlined text-mint text-[16px]" aria-hidden="true">work_outline</span>
-                <span className="font-label text-label-md text-surface">Career Direction</span>
-              </li>
-            </ul>
-          </div>
-
-          <p className="font-body text-body-sm text-white/60 relative z-10">
-            Built for undergraduate &amp; postgraduate students in technology, analytics, and AI.
+              {activeTab === 'login' ? 'Create a student account' : 'Sign in'}
+            </button>
           </p>
-        </section>
-
-        {/* Right Form Panel */}
-        <section className="flex items-center justify-center p-6 sm:p-12 bg-bg">
-          <div className="w-full max-w-md flex flex-col gap-6">
-            {/* Auth Mode Switcher */}
-            <div className="inline-flex p-1 rounded-full bg-surface dark:bg-surface-container border border-border dark:border-outline-variant self-start" role="tablist" aria-label="Authentication mode">
-              <button
-                type="button"
-                role="tab"
-                aria-selected={activeTab === 'login'}
-                onClick={() => switchTab('login')}
-                className={`px-4 py-1.5 rounded-full font-label text-label-md transition-colors duration-state-change ${
-                  activeTab === 'login'
-                    ? 'bg-focal text-surface'
-                    : 'text-muted hover:text-text'
-                }`}
-              >
-                Sign in
-              </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected={activeTab === 'register'}
-                onClick={() => switchTab('register')}
-                className={`px-4 py-1.5 rounded-full font-label text-label-md transition-colors duration-state-change ${
-                  activeTab === 'register'
-                    ? 'bg-focal text-surface'
-                    : 'text-muted hover:text-text'
-                }`}
-              >
-                Create account
-              </button>
-            </div>
-
-            {/* Sign In Panel */}
-            {activeTab === 'login' && (
-              <section className="flex flex-col gap-6 animate-in fade-in duration-200">
-                <div className="flex flex-col gap-1.5">
-                  <h2 className="font-headline text-headline-lg text-text">Welcome back</h2>
-                  <p className="font-body text-body-md text-muted">
-                    Sign in with your university email or student ID to continue your roadmap.
-                  </p>
-                </div>
-
-                <AuthForm mode="login" />
-
-                <p className="font-body text-body-sm text-muted text-center">
-                  New to Digital ACE?{' '}
-                  <button type="button" onClick={() => switchTab('register')} className="text-emerald-primary font-label text-label-md hover:underline ml-1">
-                    Create a student account
-                  </button>
-                </p>
-              </section>
-            )}
-
-            {/* Register Panel */}
-            {activeTab === 'register' && (
-              <section className="flex flex-col gap-6 animate-in fade-in duration-200" hidden={activeTab !== 'register'}>
-                <div className="flex flex-col gap-1.5">
-                  <h2 className="font-headline text-headline-lg text-text">Create your account</h2>
-                  <p className="font-body text-body-md text-muted">
-                    Set up your student profile to receive a personalized learning roadmap.
-                  </p>
-                </div>
-
-                <AuthForm mode="register" />
-
-                <p className="font-body text-body-sm text-muted text-center">
-                  Already have an account?{' '}
-                  <button type="button" onClick={() => switchTab('login')} className="text-emerald-primary font-label text-label-md hover:underline ml-1">
-                    Sign in
-                  </button>
-                </p>
-              </section>
-            )}
-          </div>
         </section>
       </div>
     </main>
