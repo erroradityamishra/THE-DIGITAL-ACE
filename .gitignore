@@ -1,10 +1,46 @@
-# ponytail is a separate upstream project checked out here, not part of the Digital Ace app
-ponytail/
-node_modules/
+# Local-only directories (not part of the deployed frontend)
+New/
+.github/
 .worktrees/
-# local agent tooling
-.opencode/
+ponytail/
 .gitnexus/
-New/conv/
-# build cache
+.opencode/
+assets/
+test/
+tailwind.input.css
+UI-SPEC.md
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Env/secrets
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Node
+node_modules/
+dist/
+*.log
 *.tsbuildinfo
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+
+# Build/test
+coverage/
+.playwright-report/
+test-results/
+
+# Supabase local
+supabase/.temp/
