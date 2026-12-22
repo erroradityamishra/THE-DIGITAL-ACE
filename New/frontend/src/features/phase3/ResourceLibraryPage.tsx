@@ -5,18 +5,9 @@ import { apiFetch } from '../../lib/api';
 import { AsyncErrorState } from './AsyncErrorState';
 import { buildResourcePath, isApprovedResourceUrl, type ResourceFilters } from './presentation';
 import type { ResourceResponse } from './resources.types';
+import { TOPICS, SKILLS, LEVELS, FORMATS } from './constants';
 
 const EMPTY_FILTERS: ResourceFilters = { topic: '', skill: '', level: '', format: '', cost: '' };
-const TOPICS = [
-  { value: 'data_analyst', label: 'Data Analyst' },
-  { value: 'web_developer', label: 'Web Developer' },
-];
-const SKILLS = [
-  'spreadsheet-fundamentals', 'sql', 'python-data-analysis', 'dashboarding', 'portfolio-project',
-  'html-css', 'javascript', 'react', 'api-integration', 'deploy-project',
-];
-const LEVELS = ['beginner', 'intermediate', 'advanced'];
-const FORMATS = ['video', 'article', 'course', 'interactive', 'any'];
 
 export function ResourceLibraryPage() {
   const { getAccessToken } = useAuth();

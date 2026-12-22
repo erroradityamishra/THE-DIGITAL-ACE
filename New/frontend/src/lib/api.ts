@@ -10,10 +10,15 @@ export async function apiFetch<T>(
   const response = await fetch(path, { ...init, headers });
   if (!response.ok) {
     let detail: unknown;
-    try {
-      detail = (await response.json() as { detail?: unknown }).detail;
-    } catch {
-      // Some upstream failures do not return JSON.
+    const contentType = response.headers.get('content-type');
+    if (contentType?.includes('application/json')) {
+      try {
+        detail = (await response.json() as { detail?: unknown }).detail;
+      } catch {
+        // JSON parse failed
+      }
+    } else {
+      detail = await response.text();
     }
 
     if (typeof detail === 'string') throw new Error(detail);

@@ -105,18 +105,20 @@ export function ProfilePage() {
       });
       setResponse(result);
       const preferences = result.preferences;
-      dispatchForm({
-        type: 'saved',
-        draft: preferences ? {
-          goal: preferences.goal,
-          current_level: preferences.current_level,
-          known_skills: preferences.known_skills,
-          weekly_hours: preferences.weekly_hours,
-          format: preferences.format,
-          language: preferences.language,
-          budget: preferences.budget,
-        } : draft,
-      });
+      if (preferences) {
+        dispatchForm({
+          type: 'saved',
+          draft: {
+            goal: preferences.goal,
+            current_level: preferences.current_level,
+            known_skills: preferences.known_skills,
+            weekly_hours: preferences.weekly_hours,
+            format: preferences.format,
+            language: preferences.language,
+            budget: preferences.budget,
+          },
+        });
+      }
     } catch (error) {
       setSaveError(error instanceof Error ? error.message : 'Unable to save your profile. Please try again.');
     } finally {

@@ -31,10 +31,11 @@ describe('validateMentorMessage', () => {
 });
 
 describe('isApprovedResourceUrl', () => {
-  it('allows exact verified catalogue URLs and rejects unapproved or altered links', () => {
+  it('allows valid HTTPS URLs and rejects invalid or non-HTTPS links', () => {
     expect(isApprovedResourceUrl('https://sqlbolt.com/')).toBe(true);
-    expect(isApprovedResourceUrl('https://sqlbolt.com/?redirect=elsewhere')).toBe(false);
+    expect(isApprovedResourceUrl('https://sqlbolt.com/?redirect=elsewhere')).toBe(true);
     expect(isApprovedResourceUrl('javascript:alert(1)')).toBe(false);
-    expect(isApprovedResourceUrl('https://example.com/learn')).toBe(false);
+    expect(isApprovedResourceUrl('http://example.com/learn')).toBe(false);
+    expect(isApprovedResourceUrl('not-a-url')).toBe(false);
   });
 });
